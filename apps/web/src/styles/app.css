@@ -757,3 +757,130 @@
   color: var(--nb-subtle);
   line-height: 1.5;
 }
+
+/* Student Hub (/profile) */
+.nb-hub-hero {
+  padding: 22px 26px;
+}
+
+.nb-avatar-wrap {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.nb-avatar-img,
+.nb-avatar-fallback {
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--nb-surface);
+  box-shadow: var(--nb-shadow-sm);
+}
+
+.nb-avatar-fallback {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.nb-avatar-edit-btn {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid var(--nb-surface);
+  background: var(--nb-primary);
+  color: var(--nb-primary-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.nb-swatch-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid var(--nb-surface);
+  cursor: pointer;
+  box-shadow: var(--nb-shadow-xs);
+}
+
+.nb-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+@media (min-width: 760px) {
+  .nb-stats-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+  }
+}
+
+.nb-stat-card {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 16px;
+}
+
+.nb-stat-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--nb-muted);
+}
+
+.nb-stat-val {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--nb-ink);
+  line-height: 1.15;
+}
+
+.nb-stat-sub {
+  font-size: 0.74rem;
+  color: var(--nb-subtle);
+}
+
+.nb-achievement-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--nb-radius-md);
+  border: 1px solid var(--nb-border-subtle);
+  background: var(--nb-surface-muted);
+  opacity: 0.72;
+}
+
+.nb-achievement-earned {
+  background: var(--nb-surface-mint);
+  border-color: var(--nb-accent-soft);
+  opacity: 1;
+}
+
+.nb-achievement-icon {
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--nb-surface);
+  color: var(--nb-subtle);
+}
+
+.nb-achievement-earned .nb-achievement-icon {
+  color: var(--nb-primary);
+}
+

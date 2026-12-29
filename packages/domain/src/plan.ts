@@ -29,6 +29,61 @@ export function getRecentDhakaDateKeys(days: number, now: Date = new Date()): st
   return keys;
 }
 
+/**
+ * Counts consecutive Asia/Dhaka calendar days with logged study minutes (> 0)
+ * ending today (or yesterday if today has no logged minutes yet).
+ * Never fabricates a streak — returns 0 if no recent activity exists.
+ */
+export function computeDhakaStreak(
+  dailyLogs: Record<string, { minutes: number }>,
+  now: Date = new Date(),
+): number {
+  const todayKey = getDhakaDateKey(now);
+  const yesterdayKey = getDhakaDateKey(new Date(now.getTime() - 86_400_000));
+
+  let startOffset = -1;
+  if ((dailyLogs[todayKey]?.minutes ?? 0) > 0) {
+    startOffset = 0;
+  } else if ((dailyLogs[yesterdayKey]?.minutes ?? 0) > 0) {
+    startOffset = 1;
+  } else {
+    return 0;
+  }
+
+  let streak = 0;
+  for (let i = startOffset; i < 365; i++) {
+    const key = getDhakaDateKey(new Date(now.getTime() - i * 86_400_000));
+    if ((dailyLogs[key]?.minutes ?? 0) > 0) {
+      streak += 1;
+    } else {
+      break;
+    }
+  }
+  return streak;
+}
+
+export function computeLifetimeMinutes(
+  dailyLogs: Record<string, { minutes: number }>,
+): number {
+  return Object.values(dailyLogs).reduce((sum, entry) => sum + Math.max(0, entry.minutes || 0), 0);
+}
+
+/**
+ * Calculates whole calendar days between today (Asia/Dhaka) and an exam date string (YYYY-MM-DD).
+ * Returns null if no valid exam date is provided.
+ */
+export function daysUntilDhakaDate(
+  examDate: string | null | undefined,
+  now: Date = new Date(),
+): number | null {
+  if (!examDate || !/^\d{4}-\d{2}-\d{2}$/.test(examDate)) return null;
+  const todayKey = getDhakaDateKey(now);
+  const todayUtc = Date.parse(`${todayKey}T00:00:00Z`);
+  const targetUtc = Date.parse(`${examDate}T00:00:00Z`);
+  if (Number.isNaN(todayUtc) || Number.isNaN(targetUtc)) return null;
+  return Math.round((targetUtc - todayUtc) / 86_400_000);
+}
+
 export function nextSrsInterval(
   currentIntervalDays: number,
   outcome: 'again' | 'good' | 'easy',

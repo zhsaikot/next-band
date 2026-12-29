@@ -1,10 +1,64 @@
-import React from 'react';
-import { Download, RotateCcw } from 'lucide-react';
+import React, { useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
+import {
+  ArrowLeft,
+  Camera,
+  Download,
+  Moon,
+  RotateCcw,
+  ShieldCheck,
+  Sun,
+  Trash2,
+} from 'lucide-react';
+import type { AudioStorageMode, ExamTrack, LanguagePreference } from '@nextband/domain';
 import { Badge, Button, Card } from '@nextband/ui';
 import { useAppStore } from '../../app/store.tsx';
 
+const AVATAR_SWATCHES = ['#065D55', '#18578E', '#59429C', '#985020', '#344054'];
+
 export const ProfileSettingsPage: React.FC = () => {
-  const { profile, updateProfile, attempts, exportDataJson, resetDemoData } = useAppStore();
+  const {
+    profile,
+    updateProfile,
+    attempts,
+    completedLessonIds,
+    reviewItems,
+    exportDataJson,
+    resetDemoData,
+  } = useAppStore();
+
+  const [avatarError, setAvatarError] = useState<string | null>(null);
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
+
+  const initials =
+    profile.displayName
+      .trim()
+      .split(/\s+/)
+      .slice(0, 2)
+      .map((part) => part[0]?.toUpperCase() ?? '')
+      .join('') || 'NB';
+
+  const handleAvatarUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setAvatarError(null);
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (!file.type.startsWith('image/')) {
+      setAvatarError('Please select a valid image file (PNG, JPG, or WebP).');
+      return;
+    }
+    if (file.size > 400_000) {
+      setAvatarError('Image must be under 400 KB for local browser storage.');
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === 'string') {
+        updateProfile({ avatarDataUrl: reader.result });
+      }
+    };
+    reader.readAsDataURL(file);
+    e.target.value = '';
+  };
 
   const handleExport = () => {
     const blob = new Blob([exportDataJson()], { type: 'application/json' });
@@ -16,27 +70,166 @@ export const ProfileSettingsPage: React.FC = () => {
     URL.revokeObjectURL(url);
   };
 
+  // Authentication is not connected yet — keep logout/account management hidden until auth exists
+  const isAuthenticated = false;
+
   return (
-    <div className="nb-stack-lg" style={{ maxWidth: 740 }}>
-      <div className="nb-stack" style={{ gap: 6 }}>
-        <h1>Profile &amp; Settings</h1>
-        <p style={{ color: 'var(--nb-muted)' }}>
-          Manage your exam track, Bangla explanation preference, accessibility text zoom, and
-          local demo data.
-        </p>
+    <div className="nb-stack-lg" style={{ maxWidth: 780 }}>
+      <div className="nb-row-between">
+        <div className="nb-stack-sm" style={{ gap: 4 }}>
+          <Link to="/profile" className="nb-btn nb-btn-ghost nb-btn-sm" style={{ alignSelf: 'flex-start', paddingLeft: 0 }}>
+            <ArrowLeft size={15} /> Back to Student Hub
+          </Link>
+          <h1>Settings</h1>
+          <p style={{ color: 'var(--nb-muted)', fontSize: '0.92rem' }}>
+            Organize your account details, study preferences, language, appearance, accessibility,
+            and privacy controls.
+          </p>
+        </div>
       </div>
 
+      {/* 1. Personal Account */}
       <Card className="nb-stack">
-        <h2>Study Preferences</h2>
+        <div className="nb-row-between">
+          <h2>Personal Account</h2>
+          <Badge tone="neutral">Local demo workspace</Badge>
+        </div>
+
+        <div className="nb-row" style={{ gap: 16 }}>
+          {profile.avatarDataUrl ? (
+            <img
+              src={profile.avatarDataUrl}
+              alt={`${profile.displayName} avatar`}
+              className="nb-avatar-img"
+              style={{ width: 64, height: 64 }}
+            />
+          ) : (
+            <div
+              className="nb-avatar-fallback"
+              style={{
+                width: 64,
+                height: 64,
+                fontSize: '1.35rem',
+                background: profile.avatarColor ?? '#065D55',
+              }}
+              aria-hidden="true"
+            >
+              {initials}
+            </div>
+          )}
+
+          <div className="nb-stack-sm" style={{ gap: 6 }}>
+            <div className="nb-row" style={{ gap: 8 }}>
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept="image/png,image/jpeg,image/webp"
+                onChange={handleAvatarUpload}
+                style={{ display: 'none' }}
+              />
+              <Button
+                variant="secondary"
+                size="sm"
+                onClick={() => fileInputRef.current?.click()}
+              >
+                <Camera size={14} /> Upload photo
+              </Button>
+              {profile.avatarDataUrl && (
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => updateProfile({ avatarDataUrl: null })}
+                >
+                  <Trash2 size={14} /> Remove photo
+                </Button>
+              )}
+            </div>
+            <div className="nb-row" style={{ gap: 6 }}>
+              {AVATAR_SWATCHES.map((swatch) => (
+                <button
+                  key={swatch}
+                  type="button"
+                  className="nb-swatch-btn"
+                  style={{
+                    background: swatch,
+                    outline: (profile.avatarColor ?? '#065D55') === swatch ? '2.5px solid var(--nb-accent)' : 'none',
+                    outlineOffset: 2,
+                  }}
+                  aria-label={`Set avatar color ${swatch}`}
+                  aria-pressed={(profile.avatarColor ?? '#065D55') === swatch}
+                  onClick={() => updateProfile({ avatarColor: swatch })}
+                />
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {avatarError && (
+          <Badge tone="warning" style={{ alignSelf: 'flex-start' }}>
+            {avatarError}
+          </Badge>
+        )}
 
         <div className="nb-grid-2">
-          <label className="nb-stack" style={{ gap: 6 }}>
-            <span style={{ fontSize: '0.85rem', fontWeight: 600 }}>Exam Track</span>
+          <label className="nb-stack-sm" style={{ gap: 5 }}>
+            <span style={{ fontSize: '0.84rem', fontWeight: 600 }}>Display Name</span>
+            <input
+              type="text"
+              className="nb-text-input"
+              value={profile.displayName}
+              maxLength={50}
+              onChange={(e) => updateProfile({ displayName: e.target.value })}
+            />
+          </label>
+
+          <label className="nb-stack-sm" style={{ gap: 5 }}>
+            <span style={{ fontSize: '0.84rem', fontWeight: 600 }}>Location (optional)</span>
+            <input
+              type="text"
+              className="nb-text-input"
+              value={profile.location ?? ''}
+              maxLength={50}
+              placeholder="e.g., Dhaka, Bangladesh"
+              onChange={(e) => updateProfile({ location: e.target.value })}
+            />
+          </label>
+        </div>
+
+        <label className="nb-stack-sm" style={{ gap: 5 }}>
+          <span style={{ fontSize: '0.84rem', fontWeight: 600 }}>Study Focus Bio (optional)</span>
+          <input
+            type="text"
+            className="nb-text-input"
+            value={profile.bio ?? ''}
+            maxLength={100}
+            placeholder="e.g., Targeting Academic Band 7.0 for university admission"
+            onChange={(e) => updateProfile({ bio: e.target.value })}
+          />
+        </label>
+
+        {isAuthenticated ? (
+          <Button variant="secondary" size="sm" style={{ alignSelf: 'flex-start' }}>
+            Sign out
+          </Button>
+        ) : (
+          <p className="nb-disclaimer">
+            No sign-in session is active in this demo workspace. Logout and cloud account
+            management will appear once Supabase Auth is connected on a dedicated authenticated origin.
+          </p>
+        )}
+      </Card>
+
+      {/* 2. Study Preferences */}
+      <Card className="nb-stack">
+        <h2>Study Preferences</h2>
+        <div className="nb-grid-2">
+          <label className="nb-stack-sm" style={{ gap: 5 }}>
+            <span style={{ fontSize: '0.84rem', fontWeight: 600 }}>Exam Track</span>
             <select
               className="nb-text-input"
               value={profile.track}
               onChange={(e) =>
-                updateProfile({ track: e.target.value as 'academic' | 'general_training' })
+                updateProfile({ track: e.target.value as ExamTrack })
               }
             >
               <option value="academic">Academic</option>
@@ -44,8 +237,8 @@ export const ProfileSettingsPage: React.FC = () => {
             </select>
           </label>
 
-          <label className="nb-stack" style={{ gap: 6 }}>
-            <span style={{ fontSize: '0.85rem', fontWeight: 600 }}>Daily Goal</span>
+          <label className="nb-stack-sm" style={{ gap: 5 }}>
+            <span style={{ fontSize: '0.84rem', fontWeight: 600 }}>Daily Goal</span>
             <select
               className="nb-text-input"
               value={profile.dailyMinutes}
@@ -62,39 +255,109 @@ export const ProfileSettingsPage: React.FC = () => {
             </select>
           </label>
 
-          <label className="nb-stack" style={{ gap: 6 }}>
-            <span style={{ fontSize: '0.85rem', fontWeight: 600 }}>Explanation Language</span>
+          <label className="nb-stack-sm" style={{ gap: 5 }}>
+            <span style={{ fontSize: '0.84rem', fontWeight: 600 }}>Target Band (optional)</span>
             <select
               className="nb-text-input"
-              value={profile.language}
+              value={profile.targetBand ?? ''}
               onChange={(e) =>
                 updateProfile({
-                  language: e.target.value as 'bilingual' | 'en',
+                  targetBand: e.target.value ? Number(e.target.value) : null,
                 })
               }
             >
-              <option value="bilingual">EN + বাংলা (Bilingual)</option>
-              <option value="en">English Only</option>
+              <option value="">Not set</option>
+              {[5.0, 5.5, 6.0, 6.5, 7.0, 7.5, 8.0, 8.5, 9.0].map((b) => (
+                <option key={b} value={b}>
+                  Band {b.toFixed(1)}
+                </option>
+              ))}
             </select>
           </label>
 
-          <label className="nb-stack" style={{ gap: 6 }}>
-            <span style={{ fontSize: '0.85rem', fontWeight: 600 }}>Appearance</span>
-            <select
+          <label className="nb-stack-sm" style={{ gap: 5 }}>
+            <span style={{ fontSize: '0.84rem', fontWeight: 600 }}>Exam Date (optional)</span>
+            <input
+              type="date"
               className="nb-text-input"
-              value={profile.theme}
+              value={profile.examDate ?? ''}
               onChange={(e) =>
-                updateProfile({ theme: e.target.value as 'light' | 'dark' })
+                updateProfile({ examDate: e.target.value || null })
               }
-            >
-              <option value="light">Warm Light</option>
-              <option value="dark">Calm Dark</option>
-            </select>
+            />
           </label>
         </div>
+      </Card>
 
-        <label className="nb-stack" style={{ gap: 6 }}>
-          <span style={{ fontSize: '0.85rem', fontWeight: 600 }}>
+      {/* 3. Language */}
+      <Card className="nb-stack">
+        <h2>Language</h2>
+        <div className="nb-choice-grid">
+          <button
+            type="button"
+            className="nb-choice-btn"
+            aria-pressed={profile.language !== 'en'}
+            onClick={() => updateProfile({ language: 'bilingual' as LanguagePreference })}
+          >
+            <strong>EN + বাংলা (Bilingual)</strong>
+            <span className="nb-bn" lang="bn" style={{ fontSize: '0.82rem', color: 'var(--nb-muted)' }}>
+              ইংরেজি প্রশ্ন ও সহজ বাংলা ব্যাখ্যা একসাথে দেখুন।
+            </span>
+          </button>
+          <button
+            type="button"
+            className="nb-choice-btn"
+            aria-pressed={profile.language === 'en'}
+            onClick={() => updateProfile({ language: 'en' as LanguagePreference })}
+          >
+            <strong>English Only</strong>
+            <span style={{ fontSize: '0.82rem', color: 'var(--nb-muted)' }}>
+              Full English explanations for exam immersion.
+            </span>
+          </button>
+        </div>
+      </Card>
+
+      {/* 4. Appearance */}
+      <Card className="nb-stack">
+        <h2>Appearance</h2>
+        <div className="nb-choice-grid">
+          <button
+            type="button"
+            className="nb-choice-btn"
+            aria-pressed={profile.theme === 'light'}
+            onClick={() => updateProfile({ theme: 'light' })}
+          >
+            <span className="nb-row" style={{ gap: 6 }}>
+              <Sun size={16} color="var(--nb-primary)" />
+              <strong>Warm Light (Default)</strong>
+            </span>
+            <span style={{ fontSize: '0.82rem', color: 'var(--nb-muted)' }}>
+              Clean alabaster &amp; teal palette optimized for daytime reading.
+            </span>
+          </button>
+          <button
+            type="button"
+            className="nb-choice-btn"
+            aria-pressed={profile.theme === 'dark'}
+            onClick={() => updateProfile({ theme: 'dark' })}
+          >
+            <span className="nb-row" style={{ gap: 6 }}>
+              <Moon size={16} color="var(--nb-primary)" />
+              <strong>Calm Dark</strong>
+            </span>
+            <span style={{ fontSize: '0.82rem', color: 'var(--nb-muted)' }}>
+              Low-glare slate surface for late-night practice sessions.
+            </span>
+          </button>
+        </div>
+      </Card>
+
+      {/* 5. Accessibility */}
+      <Card className="nb-stack">
+        <h2>Accessibility</h2>
+        <label className="nb-stack-sm" style={{ gap: 6 }}>
+          <span className="nb-tabular" style={{ fontSize: '0.86rem', fontWeight: 600 }}>
             Passage Text Zoom ({Math.round(profile.textScale * 100)}%)
           </span>
           <input
@@ -106,19 +369,58 @@ export const ProfileSettingsPage: React.FC = () => {
             onChange={(e) => updateProfile({ textScale: Number(e.target.value) })}
           />
         </label>
+
+        <div className="nb-evidence-quote nb-passage-text" style={{ margin: 0 }}>
+          Sample passage line: &ldquo;Consistent reading practice builds speed, comprehension,
+          and confidence with paraphrases.&rdquo;
+        </div>
+
+        <label className="nb-option-row" style={{ alignItems: 'center' }}>
+          <input
+            type="checkbox"
+            checked={profile.lowDataMode}
+            onChange={(e) => updateProfile({ lowDataMode: e.target.checked })}
+          />
+          <div>
+            <strong style={{ display: 'block', fontSize: '0.9rem' }}>Low-data mode</strong>
+            <span style={{ fontSize: '0.8rem', color: 'var(--nb-muted)' }}>
+              Prefer lightweight WebP assets and 48–64 kbps speech audio when audio modules are added.
+            </span>
+          </div>
+        </label>
       </Card>
 
+      {/* 6. Data & Privacy */}
       <Card className="nb-stack">
         <div className="nb-row-between">
-          <h2>Data &amp; Privacy</h2>
+          <div className="nb-row" style={{ gap: 8 }}>
+            <ShieldCheck size={18} color="var(--nb-primary)" />
+            <h2>Data &amp; Privacy</h2>
+          </div>
           <Badge tone="neutral" className="nb-tabular">
-            {attempts.length} recorded attempt{attempts.length === 1 ? '' : 's'}
+            {attempts.length} attempt{attempts.length === 1 ? '' : 's'} · {completedLessonIds.length} lesson{completedLessonIds.length === 1 ? '' : 's'} · {reviewItems.length} review item{reviewItems.length === 1 ? '' : 's'}
           </Badge>
         </div>
-        <p style={{ fontSize: '0.9rem', color: 'var(--nb-muted)' }}>
-          This vertical slice stores your progress locally in this browser. Phase 2 adds Supabase
-          Auth, PostgreSQL Row-Level Security (RLS), and cross-device sync.
+
+        <label className="nb-stack-sm" style={{ gap: 5 }}>
+          <span style={{ fontSize: '0.84rem', fontWeight: 600 }}>Speaking Audio Privacy</span>
+          <select
+            className="nb-text-input"
+            value={profile.audioStorage}
+            onChange={(e) =>
+              updateProfile({ audioStorage: e.target.value as AudioStorageMode })
+            }
+          >
+            <option value="local_only">Local device only (never uploaded)</option>
+            <option value="cloud_opt_in">Private cloud sync (opt-in once Supabase connects)</option>
+          </select>
+        </label>
+
+        <p style={{ fontSize: '0.88rem', color: 'var(--nb-muted)' }}>
+          All study data currently stays in this browser&apos;s local storage. Exporting downloads
+          a full JSON backup; resetting clears local demo data permanently.
         </p>
+
         <div className="nb-row">
           <Button variant="secondary" onClick={handleExport}>
             <Download size={15} /> Export JSON

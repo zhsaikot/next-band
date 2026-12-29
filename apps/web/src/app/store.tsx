@@ -41,6 +41,7 @@ export interface WritingDraftRecord {
 interface PersistedState {
   profile: UserProfile;
   completedLessonIds: string[];
+  savedLessonIds: string[];
   attempts: AttemptResult[];
   activeDraft: ActiveDraft | null;
   reviewItems: ReviewItem[];
@@ -65,11 +66,16 @@ const DEFAULT_PROFILE: UserProfile = {
   lowDataMode: true,
   textScale: 1,
   theme: 'light',
+  bio: '',
+  location: '',
+  avatarColor: '#065D55',
+  avatarDataUrl: null,
 };
 
 const DEFAULT_STATE: PersistedState = {
   profile: DEFAULT_PROFILE,
   completedLessonIds: [],
+  savedLessonIds: [],
   attempts: [],
   activeDraft: null,
   reviewItems: [],
@@ -103,6 +109,7 @@ function loadState(): PersistedState {
       ...DEFAULT_STATE,
       ...parsed,
       profile: { ...DEFAULT_PROFILE, ...(parsed.profile ?? {}) },
+      savedLessonIds: parsed.savedLessonIds ?? [],
       dailyLogs,
       writingDrafts: parsed.writingDrafts ?? {},
       speakingSessionCount: parsed.speakingSessionCount ?? 0,
@@ -128,6 +135,7 @@ interface AppStoreContextValue extends PersistedState {
   updateProfile: (patch: Partial<UserProfile>) => void;
   toggleTheme: () => void;
   completeLesson: (lessonId: string, minutes: number) => void;
+  toggleSavedLesson: (lessonId: string) => void;
   logMinutesToday: (minutes: number, taskId?: string) => void;
   saveDraft: (draft: ActiveDraft | null) => void;
   recordAttempt: (result: AttemptResult) => void;
@@ -249,6 +257,21 @@ export const AppStoreProvider: React.FC<{ children: React.ReactNode }> = ({ chil
             already ? 0 : minutes,
             lessonId === 'lesson-r-tfng-01' ? 'task-lesson' : undefined,
           ),
+        };
+      });
+    },
+    [mutateWithPersist],
+  );
+
+  const toggleSavedLesson = useCallback(
+    (lessonId: string) => {
+      mutateWithPersist((prev) => {
+        const exists = prev.savedLessonIds.includes(lessonId);
+        return {
+          ...prev,
+          savedLessonIds: exists
+            ? prev.savedLessonIds.filter((id) => id !== lessonId)
+            : [...prev.savedLessonIds, lessonId],
         };
       });
     },
@@ -419,6 +442,7 @@ export const AppStoreProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         updateProfile,
         toggleTheme,
         completeLesson,
+        toggleSavedLesson,
         logMinutesToday,
         saveDraft,
         recordAttempt,

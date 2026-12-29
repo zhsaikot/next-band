@@ -1,7 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import {
   buildDailyPlan,
+  computeDhakaStreak,
+  computeLifetimeMinutes,
   countWords,
+  daysUntilDhakaDate,
   estimateObjectiveBand,
   getDhakaDateKey,
   getRecentDhakaDateKeys,
@@ -108,5 +111,36 @@ describe('@nextband/domain scoring & SRS', () => {
     });
     expect(partialPlan.find((t) => t.id === 'task-lesson')?.completed).toBe(true);
     expect(partialPlan.find((t) => t.id === 'task-practice')?.completed).toBe(false);
+  });
+
+  it('computes honest consecutive Asia/Dhaka streaks and lifetime minutes', () => {
+    const now = new Date('2026-12-29T06:00:00Z'); // 2026-12-29 12:00 in Dhaka
+    expect(computeDhakaStreak({}, now)).toBe(0);
+    expect(computeLifetimeMinutes({})).toBe(0);
+
+    const logs = {
+      '2026-12-26': { minutes: 15 },
+      '2026-12-27': { minutes: 20 },
+      '2026-12-28': { minutes: 10 },
+      '2026-12-29': { minutes: 5 },
+    };
+    expect(computeDhakaStreak(logs, now)).toBe(4);
+    expect(computeLifetimeMinutes(logs)).toBe(50);
+
+    // Gap on Dec 28 breaks streak to 1 (today only)
+    const gapped = {
+      '2026-12-27': { minutes: 20 },
+      '2026-12-29': { minutes: 5 },
+    };
+    expect(computeDhakaStreak(gapped, now)).toBe(1);
+    expect(computeLifetimeMinutes(gapped)).toBe(25);
+  });
+
+  it('calculates Asia/Dhaka exam date countdown accurately', () => {
+    const now = new Date('2026-12-29T06:00:00Z'); // 2026-12-29 Dhaka
+    expect(daysUntilDhakaDate(null, now)).toBeNull();
+    expect(daysUntilDhakaDate('2026-12-29', now)).toBe(0);
+    expect(daysUntilDhakaDate('2027-01-08', now)).toBe(10);
+    expect(daysUntilDhakaDate('2026-12-20', now)).toBe(-9);
   });
 });

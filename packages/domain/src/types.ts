@@ -28,6 +28,10 @@ export interface UserProfile {
   lowDataMode: boolean;
   textScale: number;
   theme: 'light' | 'dark';
+  bio?: string;
+  location?: string;
+  avatarColor?: string;
+  avatarDataUrl?: string | null;
 }
 
 export interface LessonRetrievalQuestion {
