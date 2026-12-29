@@ -135,7 +135,7 @@ export function buildDailyPlan(params: {
       kind: 'review',
       skill: 'foundation',
       completed: doneSet.has('task-review'),
-      route: '/review',
+      route: dueReviewCount > 0 ? '/review' : '/review?tab=vocab',
       reasonBn: 'স্পেসড রিপিটিশন (১→৩→৭→১৪ দিন) মনে রাখার সবচেয়ে কার্যকর উপায়।',
     },
     {

@@ -55,6 +55,9 @@ export const StudentHubPage: React.FC = () => {
   const [locationInput, setLocationInput] = useState(profile.location ?? '');
   const [avatarColor, setAvatarColor] = useState(profile.avatarColor ?? '#065D55');
   const [avatarError, setAvatarError] = useState<string | null>(null);
+  const [draftAvatar, setDraftAvatar] = useState<string | null>(profile.avatarDataUrl ?? null);
+  const avatarEditVersion = useRef(0);
+  const [pane, setPane] = useState<'overview' | 'activity' | 'saved' | 'achievements'>('overview');
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   const openEdit = () => {
@@ -63,7 +66,14 @@ export const StudentHubPage: React.FC = () => {
     setLocationInput(profile.location ?? '');
     setAvatarColor(profile.avatarColor ?? '#065D55');
     setAvatarError(null);
+    setDraftAvatar(profile.avatarDataUrl ?? null);
+    avatarEditVersion.current += 1;
     setEditing(true);
+  };
+
+  const cancelEdit = () => {
+    avatarEditVersion.current += 1;
+    setEditing(false);
   };
 
   const saveIdentity = (e: React.FormEvent) => {
@@ -74,8 +84,9 @@ export const StudentHubPage: React.FC = () => {
       bio: bioInput.trim(),
       location: locationInput.trim(),
       avatarColor,
+      avatarDataUrl: draftAvatar,
     });
-    setEditing(false);
+    cancelEdit();
   };
 
   const handleAvatarUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -91,9 +102,10 @@ export const StudentHubPage: React.FC = () => {
       return;
     }
     const reader = new FileReader();
+    const version = ++avatarEditVersion.current;
     reader.onload = () => {
-      if (typeof reader.result === 'string') {
-        updateProfile({ avatarDataUrl: reader.result });
+      if (version === avatarEditVersion.current && typeof reader.result === 'string') {
+        setDraftAvatar(reader.result);
       }
     };
     reader.readAsDataURL(file);
@@ -224,7 +236,7 @@ export const StudentHubPage: React.FC = () => {
   ];
 
   return (
-    <div className="nb-stack-lg">
+    <div className="nb-stack-lg nb-student-hub" data-pane={pane}>
       {/* Header */}
       <div className="nb-row-between">
         <div className="nb-stack-sm" style={{ gap: 4 }}>
@@ -234,7 +246,7 @@ export const StudentHubPage: React.FC = () => {
           </p>
         </div>
         <div className="nb-row" style={{ gap: 8 }}>
-          <Button variant="secondary" size="sm" onClick={() => (editing ? setEditing(false) : openEdit())}>
+          <Button variant="secondary" size="sm" onClick={() => (editing ? cancelEdit() : openEdit())}>
             <Pencil size={14} /> {editing ? 'Cancel' : 'Edit Profile'}
           </Button>
           <Link to="/settings" className="nb-btn nb-btn-primary nb-btn-sm">
@@ -273,7 +285,7 @@ export const StudentHubPage: React.FC = () => {
             </button>
           </div>
 
-          <div className="nb-stack-sm" style={{ gap: 6, flex: 1, minWidth: 200 }}>
+          <div className="nb-stack-sm" style={{ gap: 6, flex: 1, minWidth: 0 }}>
             <div className="nb-row" style={{ gap: 8 }}>
               <h2 style={{ fontSize: '1.55rem', letterSpacing: '-0.02em' }}>
                 {profile.displayName}
@@ -298,6 +310,11 @@ export const StudentHubPage: React.FC = () => {
                 Pace: <strong>{profile.dailyMinutes} min/day</strong>
               </span>
             </div>
+            {(!profile.targetBand || !profile.examDate) && (
+              <Link to="/settings" className="nb-btn nb-btn-secondary nb-btn-sm nb-hub-set-goal">
+                <CalendarDays size={14} /> Set target &amp; exam date
+              </Link>
+            )}
           </div>
         </div>
 
@@ -380,6 +397,7 @@ export const StudentHubPage: React.FC = () => {
               </div>
 
               <div className="nb-row" style={{ gap: 8 }}>
+                {draftAvatar && <img src={draftAvatar} alt="Unsaved avatar preview" className="nb-avatar-edit-preview" />}
                 <input
                   ref={fileInputRef}
                   type="file"
@@ -395,12 +413,12 @@ export const StudentHubPage: React.FC = () => {
                 >
                   <Camera size={14} /> Upload photo
                 </Button>
-                {profile.avatarDataUrl && (
+                {draftAvatar && (
                   <Button
                     type="button"
                     variant="ghost"
                     size="sm"
-                    onClick={() => updateProfile({ avatarDataUrl: null })}
+                    onClick={() => { avatarEditVersion.current += 1; setDraftAvatar(null); }}
                   >
                     <Trash2 size={14} /> Remove
                   </Button>
@@ -415,7 +433,7 @@ export const StudentHubPage: React.FC = () => {
             )}
 
             <div className="nb-row" style={{ justifyContent: 'flex-end' }}>
-              <Button type="button" variant="ghost" size="sm" onClick={() => setEditing(false)}>
+              <Button type="button" variant="ghost" size="sm" onClick={cancelEdit}>
                 Cancel
               </Button>
               <Button type="submit" variant="primary" size="sm">
@@ -426,8 +444,15 @@ export const StudentHubPage: React.FC = () => {
         </Card>
       )}
 
+      {/* Mobile sections keep important actions close without hiding content on desktop. */}
+      <nav className="nb-hub-tabs" aria-label="Student Hub sections">
+        {([['overview', 'Overview'], ['activity', 'Activity'], ['saved', 'Saved'], ['achievements', 'Awards']] as const).map(([key, label]) => (
+          <button type="button" key={key} aria-pressed={pane === key} onClick={() => setPane(key)}>{label}</button>
+        ))}
+      </nav>
+
       {/* 4 Real Study Stats */}
-      <div className="nb-stats-grid" aria-label="Real study statistics">
+      <div className="nb-stats-grid nb-hub-overview" aria-label="Real study statistics">
         <Card className="nb-stat-card">
           <div className="nb-row-between">
             <span className="nb-stat-label">Study today</span>
@@ -474,7 +499,7 @@ export const StudentHubPage: React.FC = () => {
       </div>
 
       {/* 4 Pastel Skill Progress Cards */}
-      <section className="nb-stack-sm" style={{ gap: 12 }}>
+      <section className="nb-stack-sm nb-hub-overview" style={{ gap: 12 }}>
         <div className="nb-row-between">
           <h2>Skill Overview</h2>
           <Link to="/progress" className="nb-btn nb-btn-ghost nb-btn-sm">
@@ -499,11 +524,11 @@ export const StudentHubPage: React.FC = () => {
       </section>
 
       {/* Main 2-Column Student Hub Grid */}
-      <div className="nb-today-grid">
+      <div className="nb-today-grid nb-hub-details">
         {/* Left Column */}
         <div className="nb-stack-lg">
           {/* Weekly Study Activity */}
-          <Card className="nb-stack">
+          <Card className="nb-stack nb-hub-activity">
             <div className="nb-row-between">
               <div>
                 <h2>Weekly Study Activity</h2>
@@ -564,7 +589,7 @@ export const StudentHubPage: React.FC = () => {
           </Card>
 
           {/* Recent Practice & Mock Attempts */}
-          <Card className="nb-stack">
+          <Card className="nb-stack nb-hub-activity">
             <div className="nb-row-between">
               <h2>Recent Attempts</h2>
               <Badge tone="neutral" className="nb-tabular">
@@ -603,7 +628,7 @@ export const StudentHubPage: React.FC = () => {
           </Card>
 
           {/* Saved Lessons */}
-          <Card className="nb-stack">
+          <Card className="nb-stack nb-hub-saved">
             <div className="nb-row-between">
               <h2>Saved Lessons</h2>
               <Badge tone="neutral" className="nb-tabular">
@@ -670,7 +695,7 @@ export const StudentHubPage: React.FC = () => {
           </Card>
 
           {/* Earned Achievements (Strictly Real Data!) */}
-          <Card className="nb-stack">
+          <Card className="nb-stack nb-hub-achievements">
             <div className="nb-row-between">
               <div className="nb-row" style={{ gap: 8 }}>
                 <Award size={18} color="var(--nb-primary)" />
@@ -705,7 +730,7 @@ export const StudentHubPage: React.FC = () => {
 
         {/* Right Rail */}
         <aside className="nb-stack">
-          <Card className="nb-stack" style={{ alignItems: 'center', textAlign: 'center' }}>
+          <Card className="nb-stack nb-hub-desktop-target" style={{ alignItems: 'center', textAlign: 'center' }}>
             <h3 style={{ alignSelf: 'flex-start' }}>Your target</h3>
             <TargetRing
               targetBand={profile.targetBand}
@@ -717,11 +742,11 @@ export const StudentHubPage: React.FC = () => {
             />
           </Card>
 
-          <Card>
+          <Card className="nb-hub-activity">
             <StudyCalendar dailyLogs={dailyLogs} />
           </Card>
 
-          <Card className="nb-stack-sm">
+          <Card className="nb-stack-sm nb-hub-overview">
             <div className="nb-row-between">
               <h3>Mistake Notebook</h3>
               <Badge tone={dueMistakes > 0 ? 'warning' : 'success'} className="nb-tabular">
@@ -738,7 +763,7 @@ export const StudentHubPage: React.FC = () => {
             </Link>
           </Card>
 
-          <Card style={{ background: 'var(--nb-surface-mint)' }} className="nb-stack-sm">
+          <Card style={{ background: 'var(--nb-surface-mint)' }} className="nb-stack-sm nb-hub-overview">
             <h3>Next steps</h3>
             <div className="nb-stack-sm" style={{ gap: 6 }}>
               <Link to="/practice" className="nb-btn nb-btn-secondary nb-btn-sm nb-btn-full" style={{ justifyContent: 'space-between' }}>

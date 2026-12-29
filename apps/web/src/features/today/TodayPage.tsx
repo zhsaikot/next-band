@@ -33,7 +33,7 @@ export const TodayPage: React.FC = () => {
     completedTaskIdsToday,
   });
 
-  const nextTask = tasks.find((t) => !t.completed) ?? tasks[0];
+  const nextTask = tasks.find((t) => !t.completed);
   const latestReading = attempts.find((a) => a.skill === 'reading');
 
   const skillCards = [
@@ -87,23 +87,23 @@ export const TodayPage: React.FC = () => {
         {/* Main Column */}
         <div className="nb-stack-lg">
           {/* Mint Hero Banner */}
-          <section className="nb-hero-banner">
+          <section className="nb-hero-banner nb-today-hero">
             <div className="nb-stack" style={{ gap: 12 }}>
               <span style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--nb-primary)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                 Your plan for today
               </span>
               <h2 style={{ fontSize: '1.55rem', letterSpacing: '-0.02em' }}>
-                {nextTask.labelEn}
+                {nextTask?.labelEn ?? "Today’s plan is complete!"}
               </h2>
               {showBn && (
                 <p className="nb-bn" lang="bn" style={{ fontSize: '0.93rem', color: 'var(--nb-muted)' }}>
-                  {nextTask.reasonBn}
+                  {nextTask?.reasonBn ?? "আজকের পরিকল্পনা সম্পন্ন। চাইলে আরও অনুশীলন করুন।"}
                 </p>
               )}
 
               <div>
-                <Link to={nextTask.route} className="nb-btn nb-btn-primary">
-                  {nextTask.kind === 'practice' ? 'Continue Reading' : 'Start Next Step'}
+                <Link to={nextTask?.route ?? "/practice"} className="nb-btn nb-btn-primary">
+                  {!nextTask ? 'Explore practice' : nextTask.kind === 'practice' ? 'Continue Reading' : nextTask.route.includes('tab=vocab') ? 'Review vocabulary' : 'Start next step'}
                   <ArrowRight size={16} aria-hidden="true" />
                 </Link>
               </div>
@@ -164,7 +164,7 @@ export const TodayPage: React.FC = () => {
                 {tasks.filter((t) => t.completed).length}/{tasks.length} done today
               </Badge>
             </div>
-            <div className="nb-stack-sm" style={{ gap: 8 }}>
+            <div className="nb-stack-sm nb-next-steps" style={{ gap: 8 }}>
               <Link to="/review" className="nb-task-item">
                 <div className="nb-row" style={{ gap: 12 }}>
                   <Badge tone="skill-listening" style={{ padding: 9, borderRadius: 10 }}>
@@ -239,6 +239,7 @@ export const TodayPage: React.FC = () => {
                   : 'Not assessed yet'
               }
             />
+            {!profile.targetBand && <Link to="/settings" className="nb-btn nb-btn-secondary nb-btn-sm">Set target band</Link>}
           </Card>
 
           <Card>
@@ -266,7 +267,7 @@ export const TodayPage: React.FC = () => {
               prompts.
             </p>
             <Link to="/ai-coach" className="nb-btn nb-btn-primary nb-btn-sm" style={{ marginTop: 4 }}>
-              Practice a conversation <ArrowRight size={14} />
+              Open practice guide <ArrowRight size={14} />
             </Link>
           </Card>
         </aside>

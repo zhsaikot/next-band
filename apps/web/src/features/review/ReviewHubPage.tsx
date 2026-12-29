@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { BookOpen, CheckCircle2, RotateCcw } from 'lucide-react';
 import { ERROR_TAG_LABELS, isDueToday } from '@nextband/domain';
 import { Badge, Button, Card, EmptyState, SegmentedControl } from '@nextband/ui';
@@ -7,7 +7,11 @@ import { useAppStore } from '../../app/store.tsx';
 
 export const ReviewHubPage: React.FC = () => {
   const { reviewItems, completeReviewItem, vocabCards, reviewVocabCard, showBn } = useAppStore();
-  const [tab, setTab] = useState<'mistakes' | 'vocab'>('mistakes');
+  const [params, setParams] = useSearchParams();
+  const tab = params.get('tab') === 'vocab' ? 'vocab' : 'mistakes';
+  const setTab = (value: 'mistakes' | 'vocab') => {
+    setParams(value === 'vocab' ? { tab: 'vocab' } : {}, { replace: true });
+  };
   const [revealedIds, setRevealedIds] = useState<string[]>([]);
   const [cardIndex, setCardIndex] = useState(0);
   const [flipped, setFlipped] = useState(false);

@@ -103,6 +103,7 @@ describe('@nextband/domain scoring & SRS', () => {
       completedTaskIdsToday: [],
     });
     expect(freshPlan.every((t) => !t.completed)).toBe(true);
+    expect(freshPlan.find((t) => t.id === 'task-review')?.route).toBe('/review');
 
     const partialPlan = buildDailyPlan({
       dailyMinutes: 30,
@@ -111,6 +112,7 @@ describe('@nextband/domain scoring & SRS', () => {
     });
     expect(partialPlan.find((t) => t.id === 'task-lesson')?.completed).toBe(true);
     expect(partialPlan.find((t) => t.id === 'task-practice')?.completed).toBe(false);
+    expect(partialPlan.find((t) => t.id === 'task-review')?.route).toBe('/review?tab=vocab');
   });
 
   it('computes honest consecutive Asia/Dhaka streaks and lifetime minutes', () => {

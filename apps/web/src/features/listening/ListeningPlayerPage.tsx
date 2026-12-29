@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { CheckCircle2, Info, Play, RotateCcw, Send } from 'lucide-react';
 import { gradeAttempt } from '@nextband/domain';
@@ -13,7 +13,13 @@ export const ListeningPlayerPage: React.FC = () => {
   const set = LISTENING_PRACTICE_SET;
 
   const [responses, setResponses] = useState<Record<string, string>>({});
-  const [audioChecked, setAudioChecked] = useState(false);
+  const [audioState, setAudioState] = useState<'idle' | 'played' | 'unavailable'>('idle');
+  const startedAt = useRef(Date.now());
+  const [elapsed, setElapsed] = useState(0);
+  useEffect(() => {
+    const interval = window.setInterval(() => setElapsed(Math.floor((Date.now() - startedAt.current) / 1000)), 1000);
+    return () => window.clearInterval(interval);
+  }, []);
   const [showScriptHint, setShowScriptHint] = useState(false);
 
   const playCheckTone = () => {
@@ -28,15 +34,16 @@ export const ListeningPlayerPage: React.FC = () => {
       gain.connect(ctx.destination);
       osc.start();
       osc.stop(ctx.currentTime + 0.3);
-      setAudioChecked(true);
+      osc.onended = () => { void ctx.close(); };
+      setAudioState('played');
     } catch {
-      setAudioChecked(true);
+      setAudioState('unavailable');
     }
   };
 
   const handleSubmit = () => {
     const attemptId = `att-l-${Date.now()}`;
-    const result = gradeAttempt(set, responses, 180, attemptId);
+    const result = gradeAttempt(set, responses, Math.floor((Date.now() - startedAt.current) / 1000), attemptId);
     recordAttempt(result);
     navigate(`/results/${attemptId}`);
   };
@@ -64,17 +71,22 @@ export const ListeningPlayerPage: React.FC = () => {
             </p>
           </div>
         </div>
-        <TimerChip remainingSeconds={set.timeLimitSeconds} />
+        <TimerChip remainingSeconds={Math.max(0, set.timeLimitSeconds - elapsed)} />
       </section>
 
       {/* Honest Audio Bar */}
       <Card className="nb-stack-sm">
         <div className="nb-row-between">
           <div className="nb-row" style={{ gap: 8 }}>
-            <Badge tone={audioChecked ? 'success' : 'warning'}>
-              {audioChecked ? <CheckCircle2 size={13} /> : <Info size={13} />}
-              {audioChecked ? 'Audio preflight passed' : 'Audio file not yet recorded — script practice mode'}
+            <Badge tone="warning" className="nb-wrap-badge">
+              <Info size={13} /> Audio not available yet · Script practice
             </Badge>
+            {audioState !== 'idle' && (
+              <Badge tone={audioState === 'played' ? 'success' : 'neutral'} className="nb-wrap-badge">
+                {audioState === 'played' ? <CheckCircle2 size={13} /> : <Info size={13} />}
+                {audioState === 'played' ? 'Test chime played' : 'Audio check unavailable'}
+              </Badge>
+            )}
           </div>
           <div className="nb-row" style={{ gap: 8 }}>
             <Button variant="secondary" size="sm" onClick={playCheckTone}>

@@ -1,10 +1,10 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { CheckCircle2, FileText } from 'lucide-react';
 import { countWords } from '@nextband/domain';
 import { Badge, Button, Card, SaveStatusBadge, SegmentedControl } from '@nextband/ui';
 import { ASSETS_3D } from '../../assets/3d/index.ts';
 import { WRITING_RUBRIC_ITEMS, WRITING_TASKS } from '../../fixtures/studiosSlice.ts';
-import { useAppStore } from '../../app/store.tsx';
+import { useAppStore, type WritingDraftRecord } from '../../app/store.tsx';
 
 export const WritingStudioPage: React.FC = () => {
   const { writingDrafts, saveWritingDraft, logMinutesToday, showBn } = useAppStore();
@@ -14,57 +14,46 @@ export const WritingStudioPage: React.FC = () => {
   const task = WRITING_TASKS.find((t) => t.id === taskId) ?? WRITING_TASKS[0];
   const saved = writingDrafts[task.id];
 
-  const [outline, setOutline] = useState(saved?.outline ?? '');
-  const [text, setText] = useState(saved?.text ?? '');
-  const [selfChecks, setSelfChecks] = useState<string[]>(saved?.selfChecks ?? []);
-  const [submitted, setSubmitted] = useState(saved?.submitted ?? false);
-  const [saveState, setSaveState] = useState<'saved' | 'saving' | 'offline'>('saved');
+  const [mobilePane, setMobilePane] = useState<'prompt' | 'editor'>('prompt');
+  const outline = saved?.outline ?? '';
+  const text = saved?.text ?? '';
+  const selfChecks = saved?.selfChecks ?? [];
+  const submitted = saved?.submitted ?? false;
 
-  useEffect(() => {
-    const next = writingDrafts[task.id];
-    setOutline(next?.outline ?? '');
-    setText(next?.text ?? '');
-    setSelfChecks(next?.selfChecks ?? []);
-    setSubmitted(next?.submitted ?? false);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [task.id]);
-
-  useEffect(() => {
-    setSaveState('saving');
-    const timer = window.setTimeout(() => {
-      saveWritingDraft({
-        taskId: task.id,
-        outline,
-        text,
-        selfChecks,
-        submitted,
-        updatedAt: new Date().toISOString(),
-      });
-      setSaveState('saved');
-    }, 350);
-    return () => window.clearTimeout(timer);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [outline, text, selfChecks, submitted]);
+  // Save each explicit edit, so choosing another task or leaving the page
+  // never discards the latest keystrokes and opening a task creates no draft.
+  const persist = (patch: Partial<WritingDraftRecord>) => {
+    saveWritingDraft({
+      taskId: task.id, outline, text, selfChecks, submitted,
+      ...patch, updatedAt: new Date().toISOString(),
+    });
+  };
+  const setOutline = (value: string) => persist({ outline: value });
+  const setText = (value: string) => persist({ text: value, submitted: false });
+  const switchTask = (value: string) => {
+    setTaskId(value);
+    setMode('write');
+    setMobilePane('prompt');
+  };
 
   const words = countWords(text);
   const reachedMin = words >= task.minWords;
 
   const toggleCheck = (id: string) => {
-    setSelfChecks((prev) =>
-      prev.includes(id) ? prev.filter((c) => c !== id) : [...prev, id],
-    );
+    persist({ selfChecks: selfChecks.includes(id) ? selfChecks.filter((c) => c !== id) : [...selfChecks, id] });
   };
 
   const handleSubmit = () => {
-    setSubmitted(true);
+    if (!text.trim()) return;
+    persist({ submitted: true });
     setMode('review');
-    logMinutesToday(5);
+    if (!submitted) logMinutesToday(5);
   };
 
   return (
     <div className="nb-stack-lg">
       {/* Banner (Board 06) */}
-      <section className="nb-hero-banner nb-hero-banner-writing" style={{ padding: '20px 26px' }}>
+      <section className="nb-hero-banner nb-hero-banner-writing nb-writing-banner" style={{ padding: '20px 26px' }}>
         <div className="nb-stack-sm" style={{ gap: 4 }}>
           <Badge tone="skill-writing" style={{ alignSelf: 'flex-start' }}>
             Writing Studio · Self-review mode
@@ -78,15 +67,23 @@ export const WritingStudioPage: React.FC = () => {
         <img src={ASSETS_3D.writing} alt="" width={100} height={100} className="nb-hero-art-sm" />
       </section>
 
-      <div className="nb-grid-2" style={{ alignItems: 'start' }}>
+      <div className="nb-writing-mobile-nav">
+        <SegmentedControl
+          ariaLabel="Writing workspace pane"
+          value={mobilePane}
+          onChange={setMobilePane}
+          options={[{ value: 'prompt', label: 'Task prompt' }, { value: 'editor', label: 'Write & review' }]}
+        />
+      </div>
+      <div className="nb-grid-2 nb-writing-workspace" data-pane={mobilePane} style={{ alignItems: 'start' }}>
         {/* Left: Prompt & Original SVG Chart */}
-        <Card className="nb-stack">
+        <Card className="nb-stack nb-writing-prompt">
           <div className="nb-row-between">
             <select
               className="nb-text-input"
               style={{ flex: 1, minWidth: 0, maxWidth: '100%', minHeight: 38, padding: '4px 10px', fontWeight: 600 }}
               value={taskId}
-              onChange={(e) => setTaskId(e.target.value)}
+              onChange={(e) => switchTask(e.target.value)}
               aria-label="Select writing task"
             >
               {WRITING_TASKS.map((t) => (
@@ -161,10 +158,15 @@ export const WritingStudioPage: React.FC = () => {
             <span className="nb-tabular">{task.minWords} words min.</span>
             <span>{task.label}</span>
           </div>
+          <Button className="nb-writing-mobile-start" variant="primary" onClick={() => setMobilePane('editor')}>Start writing</Button>
         </Card>
 
         {/* Right: Plan / Write / Review Editor */}
-        <Card className="nb-stack">
+        <Card className="nb-stack nb-writing-editor">
+          <div className="nb-writing-editor-title">
+            <h2>{task.label}</h2>
+            <p>{task.title}</p>
+          </div>
           <div className="nb-row-between">
             <SegmentedControl
               ariaLabel="Writing studio tab"
@@ -176,7 +178,7 @@ export const WritingStudioPage: React.FC = () => {
                 { value: 'review', label: 'Review' },
               ]}
             />
-            <SaveStatusBadge status={saveState} />
+            {saved && <SaveStatusBadge status="saved" />}
           </div>
 
           {mode === 'plan' && (
@@ -216,7 +218,7 @@ export const WritingStudioPage: React.FC = () => {
                   {words} / {task.minWords} words
                   {reachedMin ? ' ✓' : ''}
                 </span>
-                <Button variant="primary" size="sm" onClick={handleSubmit}>
+                <Button variant="primary" size="sm" onClick={handleSubmit} disabled={!text.trim()}>
                   Submit for self-review
                 </Button>
               </div>

@@ -884,3 +884,82 @@
   color: var(--nb-primary);
 }
 
+
+/* Mobile-first study workspace polish: preserve all desktop content, put
+   learning actions ahead of decorative art, and avoid horizontally scrolling. */
+.nb-wrap-badge {
+  max-width: 100%;
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: left;
+  line-height: 1.35;
+}
+.nb-wrap-badge svg { flex-shrink: 0; }
+.nb-row, .nb-row-between, .nb-main, .nb-card { min-width: 0; }
+.nb-hub-set-goal { align-self: flex-start; margin-top: 4px; }
+.nb-avatar-edit-preview { width: 44px; height: 44px; object-fit: cover; border-radius: 50%; }
+.nb-hub-tabs, .nb-writing-mobile-nav, .nb-writing-mobile-start, .nb-writing-editor-title { display: none; }
+.nb-skill-card:focus-visible { outline: 3px solid var(--nb-accent); outline-offset: 3px; }
+.nb-skill-art { width: 76px; height: 76px; }
+
+@media (max-width: 719px) {
+  .nb-main { padding-bottom: calc(var(--nb-bottomnav-h) + 22px + env(safe-area-inset-bottom, 0px)); }
+  .nb-main > .nb-stack-lg { gap: 16px; }
+  .nb-hero-banner { gap: 10px; padding: 18px; }
+  .nb-today-hero { grid-template-columns: minmax(0, 1fr) 76px; align-items: center; }
+  .nb-today-hero > .nb-hero-art { width: 76px; height: 76px; }
+  .nb-today-hero > .nb-stack { min-width: 0; }
+  .nb-today-hero > .nb-stack > .nb-row { gap: 6px !important; }
+  .nb-today-hero h2 { overflow-wrap: anywhere; font-size: 1.28rem !important; }
+  .nb-skill-card { gap: 8px; padding: 12px; min-height: 126px; }
+  .nb-skill-art { width: 52px; height: 52px; }
+  .nb-next-steps .nb-task-item > .nb-row { flex-wrap: nowrap; min-width: 0; }
+  .nb-next-steps .nb-task-item > .nb-row > .nb-badge { flex-shrink: 0; }
+  .nb-next-steps .nb-task-item > svg { flex-shrink: 0; }
+
+  .nb-hub-hero { padding: 14px 16px; grid-template-columns: minmax(0, 1fr); }
+  .nb-hub-hero > .nb-hero-art-sm { display: none; }
+  .nb-hub-hero > .nb-row { flex-wrap: nowrap !important; gap: 12px !important; }
+  .nb-hub-hero .nb-avatar-img, .nb-hub-hero .nb-avatar-fallback { width: 60px; height: 60px; }
+  .nb-hub-hero h2 { font-size: 1.3rem !important; overflow-wrap: anywhere; }
+  .nb-student-hub .nb-stat-card { padding: 12px; }
+  .nb-student-hub .nb-stat-val { font-size: 1.2rem; }
+  .nb-hub-tabs {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px;
+    padding: 4px; border: 1px solid var(--nb-border); background: var(--nb-surface-muted);
+    border-radius: var(--nb-radius-md);
+  }
+  .nb-hub-tabs button {
+    border: 0; background: transparent; color: var(--nb-muted);
+    border-radius: 8px; font: inherit; font-size: .75rem; min-height: 42px; cursor: pointer;
+    font-weight: 700; padding: 4px; overflow-wrap: anywhere;
+  }
+  .nb-hub-tabs button[aria-pressed="true"] { background: var(--nb-surface); color: var(--nb-primary); box-shadow: var(--nb-shadow-xs); }
+  .nb-student-hub:not([data-pane="overview"]) .nb-hub-overview,
+  .nb-student-hub:not([data-pane="activity"]) .nb-hub-activity,
+  .nb-student-hub:not([data-pane="saved"]) .nb-hub-saved,
+  .nb-student-hub:not([data-pane="achievements"]) .nb-hub-achievements,
+  .nb-student-hub .nb-hub-desktop-target { display: none; }
+  .nb-hub-details > div { min-width: 0; }
+  .nb-student-hub[data-pane="overview"] .nb-hub-details > div:first-child,
+  .nb-student-hub[data-pane="saved"] .nb-hub-details > aside,
+  .nb-student-hub[data-pane="achievements"] .nb-hub-details > aside { display: none; }
+
+  .nb-writing-banner { padding: 16px !important; grid-template-columns: minmax(0, 1fr); }
+  .nb-writing-banner > .nb-hero-art-sm { display: none; }
+  .nb-writing-mobile-nav { display: block; position: sticky; top: var(--nb-topbar-h); z-index: 25; background: var(--nb-bg); padding-block: 4px; }
+  .nb-writing-mobile-nav > div { width: 100%; }
+  .nb-writing-mobile-start { display: inline-flex; }
+  .nb-writing-editor-title { display: block; }
+  .nb-writing-editor-title p { font-size: .85rem; color: var(--nb-muted); margin-top: 4px; }
+  .nb-writing-workspace[data-pane="prompt"] > .nb-writing-editor,
+  .nb-writing-workspace[data-pane="editor"] > .nb-writing-prompt { display: none; }
+  .nb-writing-editor .nb-textarea { min-height: 240px !important; }
+}
+
+@media (max-width: 350px) {
+  .nb-today-hero { grid-template-columns: minmax(0, 1fr); }
+  .nb-today-hero > .nb-hero-art { display: none; }
+  .nb-hub-hero > .nb-row { flex-wrap: wrap !important; }
+}
