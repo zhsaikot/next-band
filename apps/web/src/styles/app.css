@@ -1023,3 +1023,15 @@
   .nb-pwa-panel-compact .nb-pwa-panel-content { flex-basis: 100%; }
   .nb-pwa-panel-compact .nb-btn { width: 100%; }
 }
+
+/* Listening studio: responsive tiles and cached, seekable audio. */
+.nb-listening-catalog { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px; }
+.nb-listening-catalog .nb-card { min-width:0; }
+.nb-listening-catalog .nb-btn { margin-top:auto; }
+.nb-listening-audio { display:block;width:100%;max-width:100%;min-width:0; }
+.nb-listening-hidden-audio { display:none; }
+.nb-listening-hero { padding:20px 24px; }
+@media (max-width:600px) {
+  .nb-listening-catalog { grid-template-columns:minmax(0,1fr);gap:12px; }
+  .nb-listening-hero { padding:16px; }
+}

@@ -39,7 +39,7 @@ export const MockCenterPage: React.FC = () => {
     {
       id: 'listening' as const,
       title: 'Listening Section',
-      meta: '4 parts · ~30 min (Full audio planned; Part 1 form ready)',
+      meta: '4 audio drills · 20 questions (full mock planned)',
       img: ASSETS_3D.listening,
       to: '/listening',
     },
@@ -83,8 +83,7 @@ export const MockCenterPage: React.FC = () => {
           </Badge>
           <h2 style={{ fontSize: '1.4rem' }}>Preflight check before every mock</h2>
           <p style={{ color: 'var(--nb-muted)', maxWidth: 480, fontSize: '0.92rem' }}>
-            Test your headphones or speakers before launching Listening practice. No hints or
-            transcripts are shown before submission in mock mode.
+            Test your headphones or speakers before launching Listening practice. Try the one-play challenge in Listening Studio. Transcripts appear after submission.
           </p>
           <div className="nb-row">
             <Button variant="secondary" size="sm" onClick={playTestChime}>

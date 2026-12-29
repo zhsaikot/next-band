@@ -4,7 +4,7 @@ import { ArrowRight, CheckCircle2, Clock } from 'lucide-react';
 import { Badge, Card, SegmentedControl } from '@nextband/ui';
 import { ASSETS_3D } from '../../assets/3d/index.ts';
 import { ORIGINAL_READING_PRACTICE_SET } from '../../fixtures/readingSlice.ts';
-import { LISTENING_PRACTICE_SET } from '../../fixtures/studiosSlice.ts';
+import { LISTENING_SETS } from '../../fixtures/listeningSets.ts';
 import { useAppStore } from '../../app/store.tsx';
 
 export const PracticeHubPage: React.FC = () => {
@@ -12,7 +12,7 @@ export const PracticeHubPage: React.FC = () => {
   const [statusFilter, setStatusFilter] = useState<'all' | 'unseen' | 'seen'>('all');
 
   const deltaAttempts = attempts.filter((a) => a.setId === ORIGINAL_READING_PRACTICE_SET.id);
-  const listenAttempts = attempts.filter((a) => a.setId === LISTENING_PRACTICE_SET.id);
+  const listenAttempts = attempts.filter((a) => LISTENING_SETS.some(s=>s.id===a.setId));
   const hasReadingDraft = activeDraft?.setId === ORIGINAL_READING_PRACTICE_SET.id;
 
   const items = [
@@ -30,11 +30,11 @@ export const PracticeHubPage: React.FC = () => {
       lastAttempt: deltaAttempts[0],
     },
     {
-      id: LISTENING_PRACTICE_SET.id,
-      title: LISTENING_PRACTICE_SET.title,
+      id: 'listening-studio',
+      title: 'Listening Studio',
       skill: 'Listening',
-      meta: '5 questions · Part 1 Form Completion',
-      duration: '8m',
+      meta: '20 questions · 4 original audio drills',
+      duration: '5–8m',
       seen: listenAttempts.length > 0,
       to: '/listening',
       cta: 'Open player',

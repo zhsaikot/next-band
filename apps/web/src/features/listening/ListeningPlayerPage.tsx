@@ -1,171 +1,129 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { CheckCircle2, Info, Play, RotateCcw, Send } from 'lucide-react';
-import { gradeAttempt } from '@nextband/domain';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { CheckCircle2, Headphones, RotateCcw, Send } from 'lucide-react';
+import { gradeAttempt, type PracticeSet } from '@nextband/domain';
 import { Badge, Button, Card, TimerChip } from '@nextband/ui';
 import { ASSETS_3D } from '../../assets/3d/index.ts';
-import { LISTENING_PRACTICE_SET } from '../../fixtures/studiosSlice.ts';
+import { LISTENING_SETS, LISTENING_MEDIA } from '../../fixtures/listeningSets.ts';
 import { useAppStore } from '../../app/store.tsx';
 
 export const ListeningPlayerPage: React.FC = () => {
-  const navigate = useNavigate();
-  const { recordAttempt } = useAppStore();
-  const set = LISTENING_PRACTICE_SET;
-
-  const [responses, setResponses] = useState<Record<string, string>>({});
-  const [audioState, setAudioState] = useState<'idle' | 'played' | 'unavailable'>('idle');
-  const startedAt = useRef(Date.now());
-  const [elapsed, setElapsed] = useState(0);
-  useEffect(() => {
-    const interval = window.setInterval(() => setElapsed(Math.floor((Date.now() - startedAt.current) / 1000)), 1000);
-    return () => window.clearInterval(interval);
-  }, []);
-  const [showScriptHint, setShowScriptHint] = useState(false);
-
-  const playCheckTone = () => {
-    try {
-      const ctx = new (window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext)();
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = 'sine';
-      osc.frequency.value = 440;
-      gain.gain.value = 0.06;
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start();
-      osc.stop(ctx.currentTime + 0.3);
-      osc.onended = () => { void ctx.close(); };
-      setAudioState('played');
-    } catch {
-      setAudioState('unavailable');
-    }
-  };
-
-  const handleSubmit = () => {
-    const attemptId = `att-l-${Date.now()}`;
-    const result = gradeAttempt(set, responses, Math.floor((Date.now() - startedAt.current) / 1000), attemptId);
-    recordAttempt(result);
-    navigate(`/results/${attemptId}`);
-  };
-
-  return (
-    <div className="nb-stack-lg">
-      {/* Header Banner (Board 05) */}
-      <section className="nb-hero-banner" style={{ padding: '20px 24px' }}>
-        <div className="nb-row" style={{ gap: 16 }}>
-          <img
-            src={ASSETS_3D.listening}
-            alt=""
-            width={68}
-            height={68}
-            style={{ width: 68, height: 68, objectFit: 'contain' }}
-          />
-          <div className="nb-stack-sm" style={{ gap: 4 }}>
-            <div className="nb-row" style={{ gap: 8 }}>
-              <Badge tone="skill-listening">Listening · Part 1</Badge>
-              <Badge tone="neutral">Practice Mode</Badge>
-            </div>
-            <h1 style={{ fontSize: '1.4rem' }}>{set.title}</h1>
-            <p style={{ fontSize: '0.88rem', color: 'var(--nb-muted)' }}>
-              Form completion practice · Original script included while audio assets are being recorded.
-            </p>
-          </div>
-        </div>
-        <TimerChip remainingSeconds={Math.max(0, set.timeLimitSeconds - elapsed)} />
-      </section>
-
-      {/* Honest Audio Bar */}
-      <Card className="nb-stack-sm">
-        <div className="nb-row-between">
-          <div className="nb-row" style={{ gap: 8 }}>
-            <Badge tone="warning" className="nb-wrap-badge">
-              <Info size={13} /> Audio not available yet · Script practice
-            </Badge>
-            {audioState !== 'idle' && (
-              <Badge tone={audioState === 'played' ? 'success' : 'neutral'} className="nb-wrap-badge">
-                {audioState === 'played' ? <CheckCircle2 size={13} /> : <Info size={13} />}
-                {audioState === 'played' ? 'Test chime played' : 'Audio check unavailable'}
-              </Badge>
-            )}
-          </div>
-          <div className="nb-row" style={{ gap: 8 }}>
-            <Button variant="secondary" size="sm" onClick={playCheckTone}>
-              <Play size={14} /> Test chime
-            </Button>
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() => setShowScriptHint((v) => !v)}
-            >
-              {showScriptHint ? 'Hide transcript' : 'Read practice script'}
-            </Button>
-          </div>
-        </div>
-        {showScriptHint && (
-          <div className="nb-stack-sm" style={{ paddingTop: 10 }}>
-            {set.passage.paragraphs.map((p) => (
-              <div key={p.label} className="nb-evidence-quote" style={{ fontSize: '0.88rem' }}>
-                <strong style={{ fontFamily: "'Manrope', sans-serif", marginRight: 8 }}>
-                  [{p.label}]
-                </strong>
-                {p.text}
-              </div>
-            ))}
-          </div>
-        )}
-      </Card>
-
-      {/* Form Completion Card */}
-      <div className="nb-today-grid" style={{ gridTemplateColumns: 'minmax(0, 1fr)' }}>
-        <Card className="nb-stack">
-          <div className="nb-stack-sm" style={{ gap: 4 }}>
-            <h2>Questions 1–5 · Form Completion</h2>
-            <p style={{ fontSize: '0.88rem', color: 'var(--nb-muted)' }}>
-              Complete the notes below. Write carefully within each stated word limit.
-            </p>
-          </div>
-
-          <div
-            className="nb-stack"
-            style={{
-              padding: 18,
-              borderRadius: 'var(--nb-radius-md)',
-              background: 'var(--nb-surface-mint)',
-              border: '1px solid var(--nb-border-subtle)',
-            }}
-          >
-            <strong style={{ fontSize: '0.98rem' }}>Sports Centre Enquiry Form</strong>
-            {set.questions.map((q) => (
-              <label key={q.id} className="nb-stack-sm" style={{ gap: 5 }}>
-                <div className="nb-row-between">
-                  <span style={{ fontWeight: 600, fontSize: '0.92rem' }}>
-                    {q.position}. {q.prompt}
-                  </span>
-                  <span style={{ fontSize: '0.78rem', color: 'var(--nb-muted)' }}>
-                    {q.instruction}
-                  </span>
-                </div>
-                <input
-                  type="text"
-                  className="nb-text-input"
-                  placeholder="Type your answer here"
-                  value={responses[q.id] ?? ''}
-                  onChange={(e) => setResponses((prev) => ({ ...prev, [q.id]: e.target.value }))}
-                />
-              </label>
-            ))}
-          </div>
-
-          <div className="nb-row-between">
-            <Button variant="ghost" size="sm" onClick={() => setResponses({})}>
-              <RotateCcw size={14} /> Clear
-            </Button>
-            <Button variant="primary" onClick={handleSubmit}>
-              <Send size={15} /> Submit &amp; Check Answers
-            </Button>
-          </div>
-        </Card>
+  const [params] = useSearchParams();
+  const { attempts } = useAppStore();
+  const selected = LISTENING_SETS.find(s => s.id === params.get('set'));
+  if (selected) return <ListeningDrill key={selected.id} set={selected} />;
+  return <div className="nb-stack-lg">
+    <section className="nb-hero-banner nb-listening-hero">
+      <div className="nb-stack-sm">
+        <Badge tone="skill-listening"><Headphones size={14}/> Listening Studio</Badge>
+        <h1>Train your listening</h1>
+        <p style={{color:'var(--nb-muted)'}}>Four short IELTS-style audio drills · 20 questions · offline-ready</p>
+        <p style={{fontSize:'.83rem',color:'var(--nb-muted)'}}>Original AI-narrated English recordings. Practise with replay and speed control, or try a single-play challenge. These are practice drills, not official IELTS tests.</p>
       </div>
+      <img src={ASSETS_3D.listening} alt="" width={100} height={100} className="nb-hero-art-sm"/>
+    </section>
+    <div className="nb-listening-catalog">
+      {LISTENING_SETS.map((set,index)=>{
+        const media=LISTENING_MEDIA[index];
+        const latest=attempts.find(a=>a.setId===set.id);
+        return <Card key={set.id} className="nb-stack-sm">
+          <div className="nb-row-between"><Badge tone="skill-listening">Part {media.part}</Badge>{latest&&<Badge tone="success"><CheckCircle2 size={13}/> {latest.rawScore}/5</Badge>}</div>
+          <h2 style={{fontSize:'1.13rem'}}>{set.title}</h2>
+          <p style={{color:'var(--nb-muted)',fontSize:'.86rem'}}>{media.kind} · {set.questions.length} questions</p>
+          <span style={{fontSize:'.8rem',color:'var(--nb-muted)'}}>{Math.floor(media.duration/60)}:{String(media.duration%60).padStart(2,'0')} audio · {set.estimatedMinutes} min practice</span>
+          <Link className="nb-btn nb-btn-primary" to={'/listening?set='+set.id}><Headphones size={16}/> Start practice</Link>
+        </Card>;
+      })}
     </div>
-  );
+  </div>;
 };
+
+function ListeningDrill({set}:{set:PracticeSet}){
+  const navigate=useNavigate();
+  const {recordAttempt,profile}=useAppStore();
+  const media=LISTENING_MEDIA.find(m=>m.id===set.id)!;
+  const [responses,setResponses]=useState<Record<string,string>>({});
+  const [mode,setMode]=useState<'practice'|'challenge'>('practice');
+  const [src,setSrc]=useState('');
+  const [loadError,setLoadError]=useState('');
+  const [retry,setRetry]=useState(0);
+  const [started,setStarted]=useState(false);
+  const [playing,setPlaying]=useState(false);
+  const [finished,setFinished]=useState(false);
+  const [elapsed,setElapsed]=useState(0);
+  const [position,setPosition]=useState(0);
+  const [speed,setSpeed]=useState(1);
+  const audio=useRef<HTMLAudioElement>(null);
+  const startTime=useRef(Date.now());
+  const submitted=useRef(false);
+  useEffect(()=>{
+    const ctrl=new AbortController(); let objectUrl='';
+    setLoadError('');setSrc('');
+    // A blob URL allows seeking/playback from a fully cached MP3 while offline,
+    // without service-worker range requests that mobile Safari may otherwise issue.
+    fetch(import.meta.env.BASE_URL+'listening/'+media.filename,{signal:ctrl.signal})
+      .then(r=>{if(!r.ok)throw Error('Audio unavailable');return r.blob();})
+      .then(blob=>{if(ctrl.signal.aborted)return;objectUrl=URL.createObjectURL(blob);setSrc(objectUrl);})
+      .catch(()=>{if(!ctrl.signal.aborted)setLoadError('Audio could not load. Reconnect and try again.');});
+    return()=>{ctrl.abort();if(objectUrl)URL.revokeObjectURL(objectUrl);};
+  },[media.filename,retry]);
+  useEffect(()=>{
+    const interval=window.setInterval(()=>setElapsed(Math.floor((Date.now()-startTime.current)/1000)),1000);
+    return()=>window.clearInterval(interval);
+  },[]);
+  useEffect(()=>{if(audio.current)audio.current.playbackRate=mode==='challenge'?1:speed;},[speed,mode,src]);
+  function submit(){
+    if(submitted.current)return;submitted.current=true;
+    audio.current?.pause();
+    const id='att-l-'+Date.now();
+    recordAttempt(gradeAttempt({...set,track:profile.track},responses,Math.floor((Date.now()-startTime.current)/1000),id));
+    navigate('/results/'+id);
+  }
+  function startChallenge(){
+    if(!audio.current||started||!src)return;
+    void audio.current.play().then(()=>setStarted(true)).catch(()=>setLoadError('Playback failed. Please try again.'));
+  }
+  return <div className="nb-stack-lg">
+    <Link className="nb-btn nb-btn-ghost nb-btn-sm" style={{alignSelf:'flex-start'}} to="/listening">← All listening drills</Link>
+    <section className="nb-hero-banner nb-listening-hero">
+      <div className="nb-stack-sm">
+        <div className="nb-row"><Badge tone="skill-listening">Listening · Part {media.part}</Badge><Badge tone="neutral">{mode==='practice'?'Practice':'One-play challenge'}</Badge></div>
+        <h1 style={{fontSize:'1.4rem'}}>{set.title}</h1>
+        <p style={{color:'var(--nb-muted)',fontSize:'.88rem'}}>{media.kind} · {set.questions.length} questions · Transcript after submission</p>
+      </div>
+      <TimerChip remainingSeconds={Math.max(0,set.timeLimitSeconds-elapsed)}/>
+    </section>
+    <Card className="nb-stack-sm">
+      <div className="nb-row-between"><h2><Headphones size={19}/> Audio recording</h2><Badge tone="success">Original practice</Badge></div>
+      <div className="nb-row" role="group" aria-label="Playback mode">
+        <Button size="sm" disabled={started} variant={mode==='practice'?'primary':'secondary'} onClick={()=>setMode('practice')}>Practice · replay</Button>
+        <Button size="sm" disabled={started} variant={mode==='challenge'?'primary':'secondary'} onClick={()=>setMode('challenge')}>Challenge · play once</Button>
+      </div>
+      <p style={{fontSize:'.85rem',color:'var(--nb-muted)'}}>{mode==='practice'?'Listen, pause, seek and replay at your preferred speed.':'Listen once at normal speed; no pause, seek or replay controls. This is a short challenge, not a full mock.'}</p>
+      {loadError?<div role="alert" className="nb-stack-sm"><p>{loadError}</p>{!started&&<Button variant="secondary" onClick={()=>setRetry(v=>v+1)}>Retry audio</Button>}</div>:!src?<p role="status">Loading audio…</p>:null}
+      {src&&<audio ref={audio} src={src} preload="auto" controls={mode==='practice'} className={mode==='challenge'?'nb-listening-hidden-audio':'nb-listening-audio'} aria-label="Listening recording"
+        onPlay={()=>{setStarted(true);setPlaying(true);}} onPause={()=>setPlaying(false)} onEnded={()=>{setFinished(true);setPlaying(false);}}
+        onTimeUpdate={e=>setPosition(e.currentTarget.currentTime)} onError={()=>setLoadError('Audio playback failed. Please reconnect or open the drill again.')}/>}
+      {mode==='challenge'&&<div className="nb-stack-sm">
+        <Button disabled={!src||started} onClick={startChallenge}>{finished?'Recording completed':playing?'Playing…':started?'Playback interrupted':'Play recording once'}</Button>
+        <progress aria-label="Recording progress" value={position} max={media.duration} style={{width:'100%'}}/>
+      </div>}
+      {mode==='practice'&&<label className="nb-row" style={{fontSize:'.86rem'}}>Playback speed <select className="nb-text-input" style={{width:'auto',minHeight:36}} value={speed} onChange={e=>setSpeed(Number(e.target.value))}><option value={.75}>0.75×</option><option value={1}>1× Normal</option><option value={1.25}>1.25×</option></select></label>}
+      <p style={{fontSize:'.78rem',color:'var(--nb-muted)'}}>AI-narrated practice audio · Listen before answering. Your stopwatch is for guidance. <a href={import.meta.env.BASE_URL+'listening/CREDITS.txt'} target="_blank" rel="noreferrer">Audio credits</a>.</p>
+    </Card>
+    <Card className="nb-stack">
+      <div className="nb-row-between"><h2>Questions 1–{set.questions.length}</h2><Badge tone="neutral">{set.questions.filter(q=>responses[q.id]?.trim()).length}/{set.questions.length} answered</Badge></div>
+      <p style={{fontSize:'.88rem',color:'var(--nb-muted)'}}>Complete the notes. Follow the word and number limits.</p>
+      {set.questions.map(q=><label key={q.id} className="nb-stack-sm" style={{gap:5}}>
+        <span style={{fontWeight:600,fontSize:'.95rem'}}>{q.position}. {q.prompt}</span>
+        <span style={{fontSize:'.76rem',color:'var(--nb-muted)'}}>{q.instruction}</span>
+        <input type="text" className="nb-text-input" placeholder="Type your answer" value={responses[q.id]??''} onChange={e=>setResponses(prev=>({...prev,[q.id]:e.target.value}))} autoComplete="off" />
+      </label>)}
+      <div className="nb-row-between">
+        <Button variant="ghost" size="sm" onClick={()=>setResponses({})}><RotateCcw size={14}/> Clear</Button>
+        <Button variant="primary" onClick={submit} disabled={!started||!finished}><Send size={15}/> Submit &amp; Check Answers</Button>
+      </div>
+      {!finished&&<p style={{fontSize:'.8rem',color:'var(--nb-muted)'}}>Play the recording to the end to submit your answers.</p>}
+    </Card>
+  </div>;
+}

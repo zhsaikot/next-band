@@ -5,7 +5,7 @@ import { ERROR_TAG_LABELS, isDueToday, type ErrorTag } from '@nextband/domain';
 import { Badge, BilingualBlock, Button, Card, EmptyState, SegmentedControl } from '@nextband/ui';
 import { ASSETS_3D } from '../../assets/3d/index.ts';
 import { ORIGINAL_READING_PRACTICE_SET } from '../../fixtures/readingSlice.ts';
-import { LISTENING_PRACTICE_SET } from '../../fixtures/studiosSlice.ts';
+import { LISTENING_SETS } from '../../fixtures/listeningSets.ts';
 import { useAppStore } from '../../app/store.tsx';
 
 export const ResultsPage: React.FC = () => {
@@ -49,7 +49,7 @@ export const ResultsPage: React.FC = () => {
     );
   }
 
-  const allSets = [ORIGINAL_READING_PRACTICE_SET, LISTENING_PRACTICE_SET];
+  const allSets = [ORIGINAL_READING_PRACTICE_SET, ...LISTENING_SETS];
   const matchedSet = allSets.find((s) => s.id === attempt.setId) ?? ORIGINAL_READING_PRACTICE_SET;
   const questionMap = new Map(matchedSet.questions.map((q) => [q.id, q]));
 
@@ -257,13 +257,18 @@ export const ResultsPage: React.FC = () => {
               height={60}
               style={{ width: 60, height: 60, objectFit: 'contain' }}
             />
-            <span style={{ fontSize: '0.86rem', fontWeight: 600 }}>Listening Part 1 Form</span>
+            <span style={{ fontSize: '0.86rem', fontWeight: 600 }}>Listening Studio</span>
             <Link to="/listening" className="nb-btn nb-btn-primary nb-btn-sm" style={{ width: '100%' }}>
               Start practice <ArrowRight size={14} />
             </Link>
           </Card>
         </aside>
       </div>
+      {attempt.skill === 'listening' && <Card className="nb-stack-sm">
+        <h2>Full audio transcript</h2>
+        <p style={{fontSize:'.85rem',color:'var(--nb-muted)'}}>Review the recording text after your attempt.</p>
+        {matchedSet.passage.paragraphs.map(p=><p key={p.label} className="nb-evidence-quote"><strong>{p.label}</strong> · {p.text}</p>)}
+      </Card>}
     </div>
   );
 };

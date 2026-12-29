@@ -1,0 +1,14 @@
+NextBand original IELTS-style practice audio (December 2026)
+These four synthetic recordings are generated from original NextBand practice scripts.
+Not official IELTS audio or recordings of actual conversations. No Cambridge/IELTS recordings or exam questions were reused.
+
+Speech engine: Piper 1.9.3 (https://github.com/OHF-Voice/piper1-gpl).
+Voice model en_GB-cori-medium: https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_GB/cori/medium
+Training data: Hi-Fi Multi-Speaker English TTS Dataset, NVIDIA Corporation (CC BY 4.0), https://www.openslr.org/109/
+Reader: Cori Samuel (LibriVox volunteer). Synthetic speech is not an endorsement by the reader.
+License: https://creativecommons.org/licenses/by/4.0/
+Voice model en_US-joe-medium: https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/joe/medium
+Dataset: OHF Voice Datasets, CC0, https://github.com/OHF-Voice/voice-datasets
+License: https://creativecommons.org/publicdomain/zero/1.0/
+Only generated recordings, not voice models or engine code, are distributed here.
+Voices rendered from original text and combined, normalized and encoded as mono MP3.
