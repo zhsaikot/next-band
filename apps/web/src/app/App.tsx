@@ -1,6 +1,8 @@
 import React from 'react';
-import { BrowserRouter, HashRouter, Navigate, Route, Routes } from 'react-router-dom';
-import { AppStoreProvider } from './store.tsx';
+import { BrowserRouter, HashRouter, Navigate, Outlet, Route, Routes, useLocation } from 'react-router-dom';
+import { AppStoreProvider, useAppStore } from './store.tsx';
+import { AuthProvider,useAuth } from './auth.tsx';
+import { AuthPage } from '../features/auth/AuthPage.tsx';
 import { AppShell } from '../layouts/AppShell.tsx';
 import { LandingPage } from '../features/landing/LandingPage.tsx';
 import { OnboardingPage } from '../features/onboarding/OnboardingPage.tsx';
@@ -30,36 +32,50 @@ const useHashRouter =
 
 const Router = useHashRouter ? HashRouter : BrowserRouter;
 
+function RequireAccount(){
+  const {account}=useAuth();const location=useLocation();
+  if(!account)return <Navigate to="/login" replace state={{from:location.pathname+location.search}}/>;
+  return <AppStoreProvider key={account.id} account={account}><Outlet/></AppStoreProvider>;
+}
+function RequireOnboarding(){
+  const {profile}=useAppStore();
+  return profile.onboarded?<Outlet/>:<Navigate to="/onboarding" replace/>;
+}
+function OnboardingRoute(){
+  const {profile}=useAppStore();
+  return profile.onboarded?<Navigate to="/today" replace/>:<OnboardingPage/>;
+}
 export const App: React.FC = () => (
-  <AppStoreProvider>
+  <AuthProvider>
     <Router>
       <Routes>
         <Route path="/" element={<LandingPage />} />
-        <Route path="/onboarding" element={<OnboardingPage />} />
-
-        {/* Distraction-free chrome-free exam player */}
-        <Route path="/practice/:setId" element={<ReadingPlayerPage />} />
-
-        {/* Standard App Shell */}
-        <Route element={<AppShell />}>
-          <Route path="/today" element={<TodayPage />} />
-          <Route path="/learn" element={<LearnHubPage />} />
-          <Route path="/learn/:lessonId" element={<LessonDetailPage />} />
-          <Route path="/practice" element={<PracticeHubPage />} />
-          <Route path="/mock" element={<MockCenterPage />} />
-          <Route path="/listening" element={<ListeningPlayerPage />} />
-          <Route path="/writing" element={<WritingStudioPage />} />
-          <Route path="/speaking" element={<SpeakingStudioPage />} />
-          <Route path="/ai-coach" element={<AICoachPage />} />
-          <Route path="/results/:attemptId" element={<ResultsPage />} />
-          <Route path="/review" element={<ReviewHubPage />} />
-          <Route path="/progress" element={<ProgressPage />} />
-          <Route path="/profile" element={<StudentHubPage />} />
-          <Route path="/settings" element={<ProfileSettingsPage />} />
+        <Route path="/login" element={<AuthPage key="login" mode="login"/>}/>
+        <Route path="/register" element={<AuthPage key="register" mode="register"/>}/>
+        <Route element={<RequireAccount/>}>
+          <Route path="/onboarding" element={<OnboardingRoute/>}/>
+          <Route element={<RequireOnboarding/>}>
+            <Route path="/practice/:setId" element={<ReadingPlayerPage/>}/>
+            <Route element={<AppShell/>}>
+              <Route path="/today" element={<TodayPage/>}/>
+              <Route path="/learn" element={<LearnHubPage/>}/>
+              <Route path="/learn/:lessonId" element={<LessonDetailPage/>}/>
+              <Route path="/practice" element={<PracticeHubPage/>}/>
+              <Route path="/mock" element={<MockCenterPage/>}/>
+              <Route path="/listening" element={<ListeningPlayerPage/>}/>
+              <Route path="/writing" element={<WritingStudioPage/>}/>
+              <Route path="/speaking" element={<SpeakingStudioPage/>}/>
+              <Route path="/ai-coach" element={<AICoachPage/>}/>
+              <Route path="/results/:attemptId" element={<ResultsPage/>}/>
+              <Route path="/review" element={<ReviewHubPage/>}/>
+              <Route path="/progress" element={<ProgressPage/>}/>
+              <Route path="/profile" element={<StudentHubPage/>}/>
+              <Route path="/settings" element={<ProfileSettingsPage/>}/>
+            </Route>
+          </Route>
         </Route>
-
-        <Route path="*" element={<Navigate to="/" replace />} />
+        <Route path="*" element={<Navigate to="/" replace/>}/>
       </Routes>
     </Router>
-  </AppStoreProvider>
+  </AuthProvider>
 );

@@ -5,9 +5,11 @@ import type { AudioStorageMode, ExamTrack, LanguagePreference } from '@nextband/
 import { Badge, BrandMark, Button, Card } from '@nextband/ui';
 import { ASSETS_3D } from '../../assets/3d/index.ts';
 import { useAppStore } from '../../app/store.tsx';
+import { useAuth } from '../../app/auth.tsx';
 
 export const OnboardingPage: React.FC = () => {
   const navigate = useNavigate();
+  const {signOut}=useAuth();
   const { profile, updateProfile } = useAppStore();
   const [step, setStep] = useState(1);
 
@@ -42,9 +44,7 @@ export const OnboardingPage: React.FC = () => {
       <div className="nb-onboard-card nb-stack-lg">
         <div className="nb-row-between">
           <BrandMark size={30} showWordmark />
-          <Badge tone="neutral" className="nb-tabular">
-            Step {step} of 3
-          </Badge>
+          <div className="nb-row"><Badge tone="neutral" className="nb-tabular">Step {step} of 3</Badge><Button variant="ghost" size="sm" onClick={signOut}>Sign out</Button></div>
         </div>
 
         <div className="nb-progress-track" aria-hidden="true">

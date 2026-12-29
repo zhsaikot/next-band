@@ -1,6 +1,6 @@
 import { PwaInstallPanel } from '../../pwa/PwaProvider.tsx';
 import React, { useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link,useNavigate } from 'react-router-dom';
 import {
   ArrowLeft,
   Camera,
@@ -14,6 +14,7 @@ import {
 import type { AudioStorageMode, ExamTrack, LanguagePreference } from '@nextband/domain';
 import { Badge, Button, Card } from '@nextband/ui';
 import { useAppStore } from '../../app/store.tsx';
+import { useAuth } from '../../app/auth.tsx';
 
 const AVATAR_SWATCHES = ['#065D55', '#18578E', '#59429C', '#985020', '#344054'];
 
@@ -71,8 +72,8 @@ export const ProfileSettingsPage: React.FC = () => {
     URL.revokeObjectURL(url);
   };
 
-  // Authentication is not connected yet — keep logout/account management hidden until auth exists
-  const isAuthenticated = false;
+  const {account,signOut}=useAuth();
+  const navigate=useNavigate();
 
   return (
     <div className="nb-stack-lg" style={{ maxWidth: 780 }}>
@@ -210,16 +211,11 @@ export const ProfileSettingsPage: React.FC = () => {
           />
         </label>
 
-        {isAuthenticated ? (
-          <Button variant="secondary" size="sm" style={{ alignSelf: 'flex-start' }}>
-            Sign out
-          </Button>
-        ) : (
-          <p className="nb-disclaimer">
-            No sign-in session is active in this demo workspace. Logout and cloud account
-            management will appear once Supabase Auth is connected on a dedicated authenticated origin.
-          </p>
-        )}
+        <div className="nb-auth-account-summary">
+          <div><strong>Signed in as</strong><p style={{overflowWrap:'anywhere'}}>{account?.email}</p><small>Local demo account · no cloud sync</small></div>
+          <Button variant="secondary" onClick={()=>{signOut();navigate('/login',{replace:true});}}>Sign out</Button>
+        </div>
+        <p className="nb-disclaimer">Your current learner's drafts, results and review records are stored separately on this device. This is a local demo, not server-side access control. Export a backup before clearing site data.</p>
       </Card>
 
       {/* 2. Study Preferences */}
@@ -421,7 +417,7 @@ export const ProfileSettingsPage: React.FC = () => {
 
         <p style={{ fontSize: '0.88rem', color: 'var(--nb-muted)' }}>
           All study data currently stays in this browser&apos;s local storage. Exporting downloads
-          a full JSON backup; resetting clears local demo data permanently.
+          a backup of the current learner; resetting removes only this learner’s local study data.
         </p>
 
         <div className="nb-row">
@@ -431,12 +427,12 @@ export const ProfileSettingsPage: React.FC = () => {
           <Button
             variant="ghost"
             onClick={() => {
-              if (window.confirm('Reset all local NextBand demo progress?')) {
+              if (window.confirm('Reset only this learner’s local NextBand study progress?')) {
                 resetDemoData();
               }
             }}
           >
-            <RotateCcw size={15} /> Reset Demo Data
+            <RotateCcw size={15} /> Reset This Learner’s Data
           </Button>
         </div>
       </Card>

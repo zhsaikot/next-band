@@ -1,16 +1,19 @@
-import React from 'react';
+import React,{useEffect,useState} from 'react';
 import { Link, Navigate } from 'react-router-dom';
 import { ArrowRight, Moon, Sun } from 'lucide-react';
 import { BrandMark, Button, Card } from '@nextband/ui';
 import { ASSETS_3D } from '../../assets/3d/index.ts';
-import { useAppStore } from '../../app/store.tsx';
+import { useAuth } from '../../app/auth.tsx';
 import { PwaInstallPanel, PwaNotice, usePwa } from '../../pwa/PwaProvider.tsx';
 
 export const LandingPage: React.FC = () => {
-  const { profile, toggleTheme } = useAppStore();
+  const {account}=useAuth();
+  const [theme,setTheme]=useState<"light"|"dark">("light");
+  const toggleTheme=()=>setTheme(t=>t==="light"?"dark":"light");
+  useEffect(()=>{document.documentElement.setAttribute("data-theme",theme);document.documentElement.style.setProperty("--nb-text-scale","1");},[theme]);
   const { installed } = usePwa();
-  if (profile.onboarded && (installed || new URLSearchParams(window.location.search).get('launch') === 'pwa')) {
-    return <Navigate to="/today" replace />;
+  if (installed || new URLSearchParams(window.location.search).get('launch') === 'pwa') {
+    return <Navigate to={account?"/today":"/login"} replace />;
   }
 
   const skillCards = [
@@ -49,22 +52,20 @@ export const LandingPage: React.FC = () => {
       <header className="nb-landing-nav">
         <BrandMark size={32} showWordmark />
         <div className="nb-landing-actions">
-          <Link to="/learn" className="nb-btn nb-btn-ghost nb-btn-sm nb-landing-how">
-            How it works
-          </Link>
+          <Button variant="ghost" size="sm" className="nb-landing-how" onClick={()=>document.getElementById("landing-skills")?.scrollIntoView({behavior:"smooth"})}>How it works</Button>
           <Button
             variant="ghost"
             size="sm"
             onClick={toggleTheme}
-            aria-label={profile.theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
+            aria-label={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
           >
-            {profile.theme === 'light' ? <Moon size={16} /> : <Sun size={16} />}
+            {theme === 'light' ? <Moon size={16} /> : <Sun size={16} />}
           </Button>
           <Link
-            to={profile.onboarded ? '/today' : '/onboarding'}
+            to={account ? '/today' : '/login'}
             className="nb-btn nb-btn-secondary nb-btn-sm"
           >
-            {profile.onboarded ? 'Open Today' : 'Get started'}
+            {account ? 'Open Today' : 'Sign in'}
           </Link>
         </div>
       </header>
@@ -82,21 +83,21 @@ export const LandingPage: React.FC = () => {
             </p>
             <div className="nb-row nb-landing-ctas">
               <Link
-                to={profile.onboarded ? '/today' : '/onboarding'}
+                to={account ? '/today' : '/register'}
                 className="nb-btn nb-btn-primary"
               >
-                {profile.onboarded ? 'Open study plan' : 'Get started'}
+                {account ? 'Open study plan' : 'Create account'}
                 <ArrowRight size={17} aria-hidden="true" />
               </Link>
               <Link
-                to="/practice?skill=reading"
+                to={account?"/practice?skill=reading":"/login"}
                 className="nb-btn nb-btn-secondary"
               >
-                Try a reading drill
+                {account?"Try a reading drill":"Sign in"}
               </Link>
             </div>
             <p className="nb-disclaimer">
-              Your study progress stays on this device. No account required for this demo.
+              Each demo learner gets a separate local study space. Cloud authentication is not connected yet.
             </p>
           </div>
 
@@ -110,9 +111,9 @@ export const LandingPage: React.FC = () => {
         </section>
 
         <PwaInstallPanel compact />
-        <div className="nb-row-between nb-landing-skills-heading">
+        <div id="landing-skills" className="nb-row-between nb-landing-skills-heading">
           <h2>Practice all four skills</h2>
-          <Link to="/learn" className="nb-btn nb-btn-ghost nb-btn-sm">How it works <ArrowRight size={14} /></Link>
+          <Link to={account?"/learn":"/register"} className="nb-btn nb-btn-ghost nb-btn-sm">{account?"Open lessons":"Get started"} <ArrowRight size={14} /></Link>
         </div>
         {/* 4 Pastel Skill Cards */}
         <section className="nb-skill-grid" aria-label="IELTS skills">

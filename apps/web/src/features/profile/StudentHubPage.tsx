@@ -31,10 +31,12 @@ import { StudyCalendar, TargetRing } from '../../components/StudyWidgets.tsx';
 import { TRAINING_LESSONS as CATALOG_LESSONS } from '../../fixtures/trainingContent.ts';
 import { firstAttempts } from '../../app/training.ts';
 import { useAppStore } from '../../app/store.tsx';
+import { useAuth } from '../../app/auth.tsx';
 
 const AVATAR_SWATCHES = ['#065D55', '#18578E', '#59429C', '#985020', '#344054'];
 
 export const StudentHubPage: React.FC = () => {
+  const {account,signOut}=useAuth();
   const {
     profile,
     updateProfile,
@@ -242,6 +244,7 @@ export const StudentHubPage: React.FC = () => {
       <div className="nb-row-between">
         <div className="nb-stack-sm" style={{ gap: 4 }}>
           <h1>Student Hub</h1>
+          <span style={{fontSize:".78rem",color:"var(--nb-muted)",overflowWrap:"anywhere"}}>{account?.email} · Local demo</span>
           <p style={{ color: 'var(--nb-muted)', fontSize: '0.92rem' }}>
             Your identity, real study stats, saved lessons, mistakes, and earned milestones.
           </p>
@@ -253,6 +256,7 @@ export const StudentHubPage: React.FC = () => {
           <Link to="/settings" className="nb-btn nb-btn-primary nb-btn-sm">
             <Settings size={14} /> Settings
           </Link>
+          <Button variant="ghost" size="sm" onClick={signOut}>Sign out</Button>
         </div>
       </div>
 

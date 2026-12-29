@@ -15,7 +15,7 @@ import {
 import { getSet } from "../fixtures/contentBank.ts";
 import { family } from "./training.ts";
 
-const STORAGE_KEY = 'nextband_state_v1';
+import { studyKey, type AccountIdentity } from './demoAuth.ts';
 
 export interface ActiveDraft {
   setId: string;
@@ -92,10 +92,14 @@ const DEFAULT_STATE: PersistedState = {
   speakingSessionCount: 0,
 };
 
-function loadState(): PersistedState {
+function defaultFor(account:AccountIdentity):PersistedState {
+  return {...DEFAULT_STATE,profile:{...DEFAULT_PROFILE,displayName:account.displayName,onboarded:account.demo}};
+}
+
+function loadState(storageKey:string,account:AccountIdentity): PersistedState {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return DEFAULT_STATE;
+    const raw = localStorage.getItem(storageKey);
+    if (!raw) return defaultFor(account);
     const parsed = JSON.parse(raw) as Partial<PersistedState>;
     const todayKey = getDhakaDateKey();
     const dailyLogs = { ...(parsed.dailyLogs ?? {}) };
@@ -113,9 +117,9 @@ function loadState(): PersistedState {
     }
 
     return {
-      ...DEFAULT_STATE,
+      ...defaultFor(account),
       ...parsed,
-      profile: { ...DEFAULT_PROFILE, ...(parsed.profile ?? {}) },
+      profile: { ...defaultFor(account).profile, ...(parsed.profile ?? {}) },
       savedLessonIds: parsed.savedLessonIds ?? [],
       dailyLogs,
       writingDrafts: parsed.writingDrafts ?? {},
@@ -127,13 +131,13 @@ function loadState(): PersistedState {
       reviewItems: (parsed.reviewItems??[]).map(r=>({...r,prompt:r.prompt.match(/^Question \d+$/)?getSet(r.setId)?.questions.find(q=>q.id===r.questionId)?.prompt??r.prompt:r.prompt})) ,
     };
   } catch {
-    return DEFAULT_STATE;
+    return defaultFor(account);
   }
 }
 
-function persistStateImmediate(next: PersistedState) {
+function persistStateImmediate(storageKey:string,next: PersistedState) {
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+    localStorage.setItem(storageKey, JSON.stringify(next));
   } catch {
     // Ignore storage quota errors in restricted environments
   }
@@ -163,8 +167,9 @@ interface AppStoreContextValue extends PersistedState {
 
 const AppStoreContext = createContext<AppStoreContextValue | null>(null);
 
-export const AppStoreProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [state, setState] = useState<PersistedState>(loadState);
+export const AppStoreProvider: React.FC<{ children: React.ReactNode;account:AccountIdentity }> = ({ children,account }) => {
+  const storageKey=studyKey(account.id);
+  const [state, setState] = useState<PersistedState>(()=>loadState(storageKey,account));
   const [todayKey, setTodayKey] = useState<string>(() => getDhakaDateKey());
 
   // Re-check Dhaka calendar day periodically & when tab regains focus
@@ -184,8 +189,8 @@ export const AppStoreProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   }, []);
 
   useEffect(() => {
-    persistStateImmediate(state);
-  }, [state]);
+    persistStateImmediate(storageKey,state);
+  }, [state,storageKey]);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', state.profile.theme);
@@ -199,11 +204,11 @@ export const AppStoreProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     (updater: (prev: PersistedState) => PersistedState) => {
       setState((prev) => {
         const next = updater(prev);
-        persistStateImmediate(next);
+        persistStateImmediate(storageKey,next);
         return next;
       });
     },
-    [],
+    [storageKey],
   );
 
   const updateProfile = useCallback(
@@ -442,8 +447,8 @@ export const AppStoreProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   const exportDataJson = () => JSON.stringify(state, null, 2);
 
   const resetDemoData = () => {
-    localStorage.removeItem(STORAGE_KEY);
-    setState(DEFAULT_STATE);
+    localStorage.removeItem(storageKey);
+    setState(defaultFor(account));
   };
 
   const todayEntry = state.dailyLogs[todayKey] ?? { minutes: 0, completedTaskIds: [] };
