@@ -26,7 +26,7 @@ export const LandingPage: React.FC = () => {
       desc: 'Improve reading speed and answer accuracy.',
       img: ASSETS_3D.reading,
       cls: 'nb-skill-reading-card',
-      to: '/practice/reading-delta-01',
+      to: '/practice?skill=reading',
     },
     {
       title: 'Writing',
@@ -89,7 +89,7 @@ export const LandingPage: React.FC = () => {
                 <ArrowRight size={17} aria-hidden="true" />
               </Link>
               <Link
-                to="/practice/reading-delta-01"
+                to="/practice?skill=reading"
                 className="nb-btn nb-btn-secondary"
               >
                 Try a reading drill

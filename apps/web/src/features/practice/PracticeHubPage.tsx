@@ -1,185 +1,36 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { ArrowRight, CheckCircle2, Clock } from 'lucide-react';
+import { Link, useSearchParams } from 'react-router-dom';
+import { ArrowRight, Clock } from 'lucide-react';
 import { Badge, Card, SegmentedControl } from '@nextband/ui';
 import { ASSETS_3D } from '../../assets/3d/index.ts';
-import { ORIGINAL_READING_PRACTICE_SET } from '../../fixtures/readingSlice.ts';
-import { LISTENING_SETS } from '../../fixtures/listeningSets.ts';
+import { PRACTICE_BANK, setRoute } from '../../fixtures/contentBank.ts';
+import { TRAINING_WRITING_TASKS,SPEAKING_SETS } from '../../fixtures/trainingContent.ts';
 import { useAppStore } from '../../app/store.tsx';
+import { availableFor, rankUnseenSets } from '../../app/training.ts';
 
-export const PracticeHubPage: React.FC = () => {
-  const { attempts, activeDraft, profile } = useAppStore();
-  const [statusFilter, setStatusFilter] = useState<'all' | 'unseen' | 'seen'>('all');
-
-  const deltaAttempts = attempts.filter((a) => a.setId === ORIGINAL_READING_PRACTICE_SET.id);
-  const listenAttempts = attempts.filter((a) => LISTENING_SETS.some(s=>s.id===a.setId));
-  const hasReadingDraft = activeDraft?.setId === ORIGINAL_READING_PRACTICE_SET.id;
-
-  const items = [
-    {
-      id: ORIGINAL_READING_PRACTICE_SET.id,
-      title: ORIGINAL_READING_PRACTICE_SET.title,
-      skill: 'Reading',
-      meta: '5 questions · T/F/NG, MCQ & Short Answer',
-      duration: '10m',
-      seen: deltaAttempts.length > 0,
-      to: '/practice/reading-delta-01',
-      cta: hasReadingDraft ? 'Resume draft' : 'Start drill',
-      img: ASSETS_3D.reading,
-      badgeTone: 'skill-reading' as const,
-      lastAttempt: deltaAttempts[0],
-    },
-    {
-      id: 'listening-studio',
-      title: 'Listening Studio',
-      skill: 'Listening',
-      meta: '20 questions · 4 original audio drills',
-      duration: '5–8m',
-      seen: listenAttempts.length > 0,
-      to: '/listening',
-      cta: 'Open player',
-      img: ASSETS_3D.listening,
-      badgeTone: 'skill-listening' as const,
-      lastAttempt: listenAttempts[0],
-    },
-    {
-      id: 'writing-studio',
-      title: 'Writing Studio',
-      skill: 'Writing',
-      meta: 'Academic Task 1, GT Letter & Task 2 Essay',
-      duration: '20–40m',
-      seen: false,
-      to: '/writing',
-      cta: 'Open studio',
-      img: ASSETS_3D.writing,
-      badgeTone: 'skill-writing' as const,
-      lastAttempt: undefined,
-    },
-    {
-      id: 'speaking-studio',
-      title: 'Speaking Studio',
-      skill: 'Speaking',
-      meta: 'Part 1–3 prompts, 1m prep / 2m speak timer',
-      duration: '11–14m',
-      seen: false,
-      to: '/speaking',
-      cta: 'Open studio',
-      img: ASSETS_3D.speaking,
-      badgeTone: 'skill-speaking' as const,
-      lastAttempt: undefined,
-    },
-  ].filter((item) => {
-    if (statusFilter === 'unseen') return !item.seen;
-    if (statusFilter === 'seen') return item.seen;
-    return true;
-  });
-
-  return (
-    <div className="nb-stack-lg">
-      <div className="nb-row-between">
-        <div className="nb-stack-sm" style={{ gap: 4 }}>
-          <h1>Practice &amp; Mock Center</h1>
-          <p style={{ color: 'var(--nb-muted)' }}>
-            Target key IELTS skills with flexible drills, studios, and timed mock previews.
-          </p>
-        </div>
-        <Badge tone="primary">
-          {profile.track === 'academic' ? 'Academic' : 'General Training'}
-        </Badge>
-      </div>
-
-      {/* Mint Hero Banner */}
-      <section className="nb-hero-banner">
-        <div className="nb-stack" style={{ gap: 10 }}>
-          <h2 style={{ fontSize: '1.45rem' }}>Practice your next skill</h2>
-          <p style={{ color: 'var(--nb-muted)', maxWidth: 460, fontSize: '0.93rem' }}>
-            Short 5–10 min drills for mobile momentum, and full split-pane practice on desktop.
-          </p>
-          <div className="nb-row" style={{ gap: 10 }}>
-            <Link to="/practice/reading-delta-01" className="nb-btn nb-btn-primary nb-btn-sm">
-              {hasReadingDraft ? 'Resume Reading Draft' : 'Start a quick drill'}
-              <ArrowRight size={14} />
-            </Link>
-            <Link to="/mock" className="nb-btn nb-btn-secondary nb-btn-sm">
-              Mock Exams
-            </Link>
-          </div>
-        </div>
-        <div className="nb-row" style={{ gap: 8, justifyContent: 'center' }}>
-          <img src={ASSETS_3D.listening} alt="" width={104} height={104} className="nb-hero-art-sm" />
-          <img src={ASSETS_3D.writing} alt="" width={104} height={104} className="nb-hero-art-sm" />
-        </div>
-      </section>
-
-      {/* Filter Bar */}
-      <div className="nb-row-between">
-        <SegmentedControl
-          ariaLabel="Filter practice items by seen status"
-          value={statusFilter}
-          onChange={setStatusFilter}
-          options={[
-            { value: 'all', label: 'All' },
-            { value: 'unseen', label: 'Unseen' },
-            { value: 'seen', label: 'Seen' },
-          ]}
-        />
-        <Link to="/ai-coach" className="nb-btn nb-btn-ghost nb-btn-sm">
-          Need help? Open AI Coach <ArrowRight size={14} />
-        </Link>
-      </div>
-
-      {/* Practice Cards */}
-      <div className="nb-grid-2">
-        {items.map((item) => (
-          <Card key={item.id} className="nb-stack">
-            <div className="nb-row-between">
-              <div className="nb-row" style={{ gap: 10 }}>
-                <img
-                  src={item.img}
-                  alt=""
-                  width={44}
-                  height={44}
-                  style={{ width: 44, height: 44, objectFit: 'contain' }}
-                />
-                <div>
-                  <Badge tone={item.badgeTone}>{item.skill}</Badge>
-                </div>
-              </div>
-              <div className="nb-row" style={{ gap: 6 }}>
-                {item.seen ? (
-                  <Badge tone="info">
-                    <CheckCircle2 size={12} /> Seen
-                  </Badge>
-                ) : (
-                  <Badge tone="success">Unseen</Badge>
-                )}
-                <Badge tone="neutral" className="nb-tabular">
-                  <Clock size={12} /> {item.duration}
-                </Badge>
-              </div>
-            </div>
-
-            <div className="nb-stack-sm" style={{ gap: 4 }}>
-              <h3>{item.title}</h3>
-              <p style={{ fontSize: '0.88rem', color: 'var(--nb-muted)' }}>{item.meta}</p>
-            </div>
-
-            <div className="nb-row">
-              <Link to={item.to} className="nb-btn nb-btn-primary nb-btn-sm">
-                {item.cta} <ArrowRight size={14} />
-              </Link>
-              {item.lastAttempt && (
-                <Link
-                  to={`/results/${item.lastAttempt.attemptId}`}
-                  className="nb-btn nb-btn-secondary nb-btn-sm"
-                >
-                  Last result ({item.lastAttempt.rawScore}/{item.lastAttempt.totalQuestions})
-                </Link>
-              )}
-            </div>
-          </Card>
-        ))}
-      </div>
-    </div>
-  );
+export const PracticeHubPage:React.FC=()=>{
+ const {attempts,seenSetIds,readingDrafts,profile}=useAppStore();
+ const [params]=useSearchParams();
+ const [skill,setSkill]=useState<'all'|'reading'|'listening'>(params.get('skill')==='reading'?'reading':params.get('skill')==='listening'?'listening':'all');
+ const [status,setStatus]=useState<'all'|'unseen'|'seen'>(params.get('status')==='seen'?'seen':'unseen');
+ const accessible=PRACTICE_BANK.filter(s=>availableFor(s,profile.track));
+ const isSeen=(id:string)=>seenSetIds.includes(id)||attempts.some(a=>a.setId===id);
+ const recommended=rankUnseenSets(accessible,attempts,seenSetIds,profile.track,'reading',profile.targetBand)[0]??rankUnseenSets(accessible,attempts,seenSetIds,profile.track,'listening',profile.targetBand)[0];
+ const cards=accessible.filter(s=>(skill==='all'||s.skill===skill)&&(status==='all'||(status==='seen'?isSeen(s.id):!isSeen(s.id))));
+ const draft=accessible.find(s=>readingDrafts[s.id]&&!attempts.some(a=>a.setId===s.id));
+ return <div className="nb-stack-lg">
+   <section className="nb-hero-banner nb-listening-hero"><div className="nb-stack-sm"><Badge tone="primary">{profile.track==='academic'?'Academic':'General Training'}</Badge><h1>Practice library</h1><p style={{color:'var(--nb-muted)'}}>{accessible.filter(s=>!isSeen(s.id)).length} fresh drills remaining · {accessible.length} available</p><p style={{fontSize:'.85rem',color:'var(--nb-muted)'}}>Train on new passages and recordings. Seen material remains available for revision.</p><div className="nb-row">{draft?<Link className="nb-btn nb-btn-primary" to={setRoute(draft.id)}>Resume unfinished drill <ArrowRight size={15}/></Link>:recommended?<Link className="nb-btn nb-btn-primary" to={setRoute(recommended.id)}>Start recommended drill <ArrowRight size={15}/></Link>:<Link className="nb-btn nb-btn-primary" to="/review">Review mistakes</Link>}<Link className="nb-btn nb-btn-secondary" to="/mock">Mini mocks</Link></div></div><img src={ASSETS_3D.reading} alt="" width={115} height={115} className="nb-hero-art-sm"/></section>
+   <div className="nb-grid-2">
+    <Card className="nb-stack-sm"><Badge tone="skill-writing">Writing</Badge><h2>Writing Studio</h2><p>{TRAINING_WRITING_TASKS.filter(t=>t.track==='both'||t.track===profile.track).length} original tasks</p><Link className="nb-btn nb-btn-secondary" to="/writing">Open studio <ArrowRight size={14}/></Link></Card>
+    <Card className="nb-stack-sm"><Badge tone="skill-speaking">Speaking</Badge><h2>Speaking Studio</h2><p>{SPEAKING_SETS.length} topic sets · Parts 1–3</p><Link className="nb-btn nb-btn-secondary" to="/speaking">Open studio <ArrowRight size={14}/></Link></Card>
+   </div>
+   <div className="nb-stack-sm"><SegmentedControl ariaLabel="Filter skill" value={skill} onChange={setSkill} options={[{value:'all',label:'All skills'},{value:'reading',label:'Reading'},{value:'listening',label:'Listening'}]}/><SegmentedControl ariaLabel="Filter freshness" value={status} onChange={setStatus} options={[{value:'unseen',label:'Unseen'},{value:'seen',label:'Seen / revision'},{value:'all',label:'All'}]}/></div>
+   {!cards.length&&<Card className="nb-stack-sm"><h2>No {status==='unseen'?'fresh':'matching'} sets here</h2><p>Switch skills or review completed material. We will not relabel an old set as new.</p><button className="nb-btn nb-btn-secondary" onClick={()=>setStatus('all')}>Show all sets</button></Card>}
+   <div className="nb-grid-2">{cards.map(s=>{const last=attempts.find(a=>a.setId===s.id);return <Card key={s.id} className="nb-stack-sm">
+     <div className="nb-row-between"><Badge tone={s.skill==='reading'?'skill-reading':'skill-listening'}>{s.skill}</Badge><Badge tone={isSeen(s.id)?'neutral':'success'}>{isSeen(s.id)?'Seen':'Unseen'}</Badge></div>
+     <h2 style={{fontSize:'1.08rem'}}>{s.title}</h2><p style={{fontSize:'.85rem',color:'var(--nb-muted)'}}>{s.questions.length} questions · {s.difficulty}</p>
+     <span className="nb-row" style={{fontSize:'.8rem',color:'var(--nb-muted)'}}><Clock size={13}/>{s.estimatedMinutes} min</span>
+     <div className="nb-row"><Link className="nb-btn nb-btn-primary" to={setRoute(s.id)}>{readingDrafts[s.id]?'Resume':last?'Retake':isSeen(s.id)?'Open seen drill':'Start drill'} <ArrowRight size={14}/></Link>{last&&<Link className="nb-btn nb-btn-secondary nb-btn-sm" to={'/results/'+last.attemptId}>Last result {last.rawScore}/{last.totalQuestions}</Link>}</div>
+   </Card>})}</div>
+ </div>;
 };

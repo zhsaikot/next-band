@@ -2,11 +2,15 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Mic, Square, Trash2 } from 'lucide-react';
 import { Badge, Button, Card, SegmentedControl } from '@nextband/ui';
 import { ASSETS_3D } from '../../assets/3d/index.ts';
-import { SPEAKING_PROMPTS } from '../../fixtures/studiosSlice.ts';
+import { SPEAKING_SETS } from '../../fixtures/trainingContent.ts';
+import { useSearchParams } from 'react-router-dom';
 import { useAppStore } from '../../app/store.tsx';
 
 export const SpeakingStudioPage: React.FC = () => {
-  const { incrementSpeakingSessions, profile } = useAppStore();
+  const { incrementSpeakingSessions,speakingCompletedIds } = useAppStore();
+  const [params,setParams]=useSearchParams();
+  const chosen=SPEAKING_SETS.find(s=>s.id===params.get('set'))??SPEAKING_SETS.find(s=>!speakingCompletedIds.includes(s.id))??SPEAKING_SETS[0];
+  const SPEAKING_PROMPTS=chosen;
   const [part, setPart] = useState<'part1' | 'part2' | 'part3'>('part2');
   const [isRecording, setIsRecording] = useState(false);
   const [audioUrl, setAudioUrl] = useState<string | null>(null);
@@ -14,6 +18,12 @@ export const SpeakingStudioPage: React.FC = () => {
   const [seconds, setSeconds] = useState(0);
   const recorderRef = useRef<MediaRecorder | null>(null);
   const chunksRef = useRef<Blob[]>([]);
+  const streamRef=useRef<MediaStream|null>(null);
+  const mounted=useRef(true);
+  const startMs=useRef(0);
+  const urlRef=useRef<string|null>(null);
+  const pending=useRef(false);
+  useEffect(()=>{mounted.current=true;return()=>{mounted.current=false;const recorder=recorderRef.current;if(recorder&&recorder.state!=='inactive'){recorder.onstop=null;recorder.stop();}streamRef.current?.getTracks().forEach(t=>t.stop());if(urlRef.current)URL.revokeObjectURL(urlRef.current);};},[]);
 
   useEffect(() => {
     if (!isRecording) return;
@@ -22,13 +32,18 @@ export const SpeakingStudioPage: React.FC = () => {
   }, [isRecording]);
 
   const startRecording = async () => {
+    if(pending.current||isRecording)return;
     setErrorMsg(null);
     if (!navigator.mediaDevices?.getUserMedia) {
       setErrorMsg('Microphone recording is not supported in this browser context.');
       return;
     }
+    pending.current=true;
     try {
+      const promptId=chosen.id;
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      if(!mounted.current){stream.getTracks().forEach(t=>t.stop());return;}
+      streamRef.current=stream;
       const recorder = new MediaRecorder(stream);
       chunksRef.current = [];
       recorder.ondataavailable = (e) => {
@@ -36,27 +51,31 @@ export const SpeakingStudioPage: React.FC = () => {
       };
       recorder.onstop = () => {
         const blob = new Blob(chunksRef.current, { type: recorder.mimeType || 'audio/webm' });
-        if (audioUrl) URL.revokeObjectURL(audioUrl);
-        setAudioUrl(URL.createObjectURL(blob));
+        if(!mounted.current){stream.getTracks().forEach(t=>t.stop());return;}
+        if(urlRef.current)URL.revokeObjectURL(urlRef.current);
+        urlRef.current=URL.createObjectURL(blob);setAudioUrl(urlRef.current);
         stream.getTracks().forEach((t) => t.stop());
-        incrementSpeakingSessions(Math.max(1, Math.round(seconds / 60)));
+        if(blob.size>0){setParams({set:promptId},{replace:true});incrementSpeakingSessions(Math.max(1,Math.round((Date.now()-startMs.current)/60000)),promptId);}
+        setIsRecording(false);
       };
+      recorder.onerror=()=>{stream.getTracks().forEach(t=>t.stop());if(mounted.current){setIsRecording(false);setErrorMsg("Recording was interrupted. Please try again.");}};
       recorderRef.current = recorder;
       setSeconds(0);
+      startMs.current=Date.now();
       recorder.start();
       setIsRecording(true);
     } catch {
-      setErrorMsg('Microphone permission was denied. You can still practice aloud using the timers below.');
-    }
+      streamRef.current?.getTracks().forEach(t=>t.stop());
+      if(mounted.current)setErrorMsg('Microphone permission was denied or recording unavailable. You can still practise aloud.');
+    } finally {pending.current=false;}
   };
 
   const stopRecording = () => {
-    recorderRef.current?.stop();
-    setIsRecording(false);
+    if(recorderRef.current?.state==="recording")recorderRef.current.stop();
   };
 
   const clearRecording = () => {
-    if (audioUrl) URL.revokeObjectURL(audioUrl);
+    if(urlRef.current)URL.revokeObjectURL(urlRef.current);urlRef.current=null;
     setAudioUrl(null);
     setSeconds(0);
   };
@@ -75,12 +94,13 @@ export const SpeakingStudioPage: React.FC = () => {
           <h1 style={{ fontSize: '1.5rem' }}>Speaking Studio</h1>
           <p style={{ fontSize: '0.9rem', color: 'var(--nb-muted)' }}>
             Practice IELTS-style prompts with real mic recording and honest self-review.
-            Recordings stay {profile.audioStorage === 'local_only' ? 'only on this device' : 'private'}.
+            Recording is temporary on this device and is not uploaded.
           </p>
         </div>
         <img src={ASSETS_3D.speaking} alt="" width={100} height={100} className="nb-hero-art-sm" />
       </section>
 
+      <label className="nb-stack-sm"><span>Choose a topic ({SPEAKING_SETS.length} sets)</span><select className="nb-text-input" aria-label="Speaking topic" value={chosen.id} disabled={isRecording} onChange={e=>{if(pending.current)return;clearRecording();setParams({set:e.target.value});}}>{SPEAKING_SETS.map(s=><option key={s.id} value={s.id}>{speakingCompletedIds.includes(s.id)?'Seen · ':'New · '}{s.title}</option>)}</select></label>
       <SegmentedControl
         ariaLabel="Speaking test part"
         value={part}
@@ -217,6 +237,7 @@ export const SpeakingStudioPage: React.FC = () => {
             </div>
           )}
 
+          {!isRecording&&<Button variant="secondary" size="sm" disabled={speakingCompletedIds.includes(chosen.id)} onClick={()=>{setParams({set:chosen.id},{replace:true});incrementSpeakingSessions(1,chosen.id);}}>Mark spoken practice complete</Button>}
           <p className="nb-disclaimer">
             No pronunciation band is estimated from text transcripts. Review your replay for
             fluency, vocabulary, grammar, and intelligibility.

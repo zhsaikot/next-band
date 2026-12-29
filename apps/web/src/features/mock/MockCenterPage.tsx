@@ -1,133 +1,27 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, CheckCircle2, Headphones, Volume2 } from 'lucide-react';
-import { Badge, Button } from '@nextband/ui';
-import { ASSETS_3D } from '../../assets/3d/index.ts';
+import { ArrowRight, Clock, ClipboardCheck } from 'lucide-react';
+import { Badge, Card } from '@nextband/ui';
 import { useAppStore } from '../../app/store.tsx';
-
-export const MockCenterPage: React.FC = () => {
-  const { profile } = useAppStore();
-  const [selected, setSelected] = useState<'reading' | 'listening' | 'writing' | 'speaking'>('reading');
-  const [audioChecked, setAudioChecked] = useState(false);
-
-  const playTestChime = () => {
-    try {
-      const ctx = new (window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext)();
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = 'sine';
-      osc.frequency.value = 523.25;
-      gain.gain.value = 0.08;
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start();
-      osc.stop(ctx.currentTime + 0.35);
-      setAudioChecked(true);
-    } catch {
-      setAudioChecked(true);
-    }
-  };
-
-  const sections = [
-    {
-      id: 'reading' as const,
-      title: 'Reading Section',
-      meta: '40 questions · 60 min (Full mock planned; 5-Q drill ready)',
-      img: ASSETS_3D.reading,
-      to: '/practice/reading-delta-01',
-    },
-    {
-      id: 'listening' as const,
-      title: 'Listening Section',
-      meta: '4 audio drills · 20 questions (full mock planned)',
-      img: ASSETS_3D.listening,
-      to: '/listening',
-    },
-    {
-      id: 'writing' as const,
-      title: 'Writing Section',
-      meta: 'Task 1 (150w) + Task 2 (250w) · 60 min',
-      img: ASSETS_3D.writing,
-      to: '/writing',
-    },
-    {
-      id: 'speaking' as const,
-      title: 'Speaking Section',
-      meta: '3 parts · 11–14 min',
-      img: ASSETS_3D.speaking,
-      to: '/speaking',
-    },
-  ];
-
-  const active = sections.find((s) => s.id === selected) ?? sections[0];
-
-  return (
-    <div className="nb-stack-lg">
-      <div className="nb-row-between">
-        <div className="nb-stack-sm" style={{ gap: 4 }}>
-          <h1>Mock Exam Center</h1>
-          <p style={{ color: 'var(--nb-muted)' }}>
-            Prepare under realistic test formats. Complete full 40-question objective mocks only
-            after Phase 3 media &amp; server-timer integration.
-          </p>
-        </div>
-        <Badge tone="primary">
-          {profile.track === 'academic' ? 'Academic' : 'General Training'}
-        </Badge>
-      </div>
-
-      <section className="nb-hero-banner">
-        <div className="nb-stack" style={{ gap: 10 }}>
-          <Badge tone="warning" style={{ alignSelf: 'flex-start' }}>
-            Practice preview · Strict server timer coming in Phase 3
-          </Badge>
-          <h2 style={{ fontSize: '1.4rem' }}>Preflight check before every mock</h2>
-          <p style={{ color: 'var(--nb-muted)', maxWidth: 480, fontSize: '0.92rem' }}>
-            Test your headphones or speakers before launching Listening practice. Try the one-play challenge in Listening Studio. Transcripts appear after submission.
-          </p>
-          <div className="nb-row">
-            <Button variant="secondary" size="sm" onClick={playTestChime}>
-              {audioChecked ? <CheckCircle2 size={15} color="var(--nb-success)" /> : <Volume2 size={15} />}
-              {audioChecked ? 'Audio check passed' : 'Play test chime'}
-            </Button>
-          </div>
-        </div>
-        <img src={ASSETS_3D.targetJourney} alt="" width={145} height={145} className="nb-hero-art-sm" />
-      </section>
-
-      <div className="nb-stack-sm" style={{ gap: 10 }}>
-        <h2>Select section</h2>
-        {sections.map((s) => (
-          <button
-            key={s.id}
-            type="button"
-            className="nb-task-item"
-            style={{
-              width: '100%',
-              textAlign: 'left',
-              cursor: 'pointer',
-              borderColor: selected === s.id ? 'var(--nb-primary)' : 'var(--nb-border-subtle)',
-              background: selected === s.id ? 'var(--nb-surface-mint)' : 'var(--nb-surface)',
-            }}
-            onClick={() => setSelected(s.id)}
-          >
-            <div className="nb-row" style={{ gap: 14 }}>
-              <img src={s.img} alt="" width={42} height={42} style={{ width: 42, height: 42, objectFit: 'contain' }} />
-              <div>
-                <strong style={{ display: 'block' }}>{s.title}</strong>
-                <span style={{ fontSize: '0.84rem', color: 'var(--nb-muted)' }}>{s.meta}</span>
-              </div>
-            </div>
-            <Headphones size={16} color={selected === s.id ? 'var(--nb-primary)' : 'var(--nb-subtle)'} />
-          </button>
-        ))}
-      </div>
-
-      <div className="nb-row">
-        <Link to={active.to} className="nb-btn nb-btn-primary">
-          Open {active.title} <ArrowRight size={16} />
-        </Link>
-      </div>
-    </div>
-  );
+import { MOCK_BANK, setRoute } from '../../fixtures/contentBank.ts';
+import { availableFor, firstAttempts } from '../../app/training.ts';
+import { ASSETS_3D } from '../../assets/3d/index.ts';
+export const MockCenterPage:React.FC=()=>{
+ const {profile,attempts,seenSetIds,readingDrafts}=useAppStore();
+ const sets=MOCK_BANK.filter(s=>availableFor(s,profile.track));
+ const seen=(id:string)=>seenSetIds.includes(id)||attempts.some(a=>a.setId===id);
+ const fresh=sets.filter(s=>!seen(s.id));
+ const first=firstAttempts(attempts);
+ return <div className="nb-stack-lg">
+  <section className="nb-hero-banner nb-listening-hero"><div className="nb-stack-sm"><Badge tone="primary"><ClipboardCheck size={14}/> Assessment bank</Badge><h1>Mini Mock Center</h1><p>{fresh.length} unseen of {sets.length} independent timed mini mocks</p><p style={{fontSize:'.88rem',color:'var(--nb-muted)'}}>Separate passages and audio not used in daily drills. These short, local-timer assessments are not full 40-question IELTS simulations or official band scores.</p>{fresh[0]&&<Link className="nb-btn nb-btn-primary" to={setRoute(fresh[0].id)}>Start new mini mock <ArrowRight size={15}/></Link>}</div><img src={ASSETS_3D.targetJourney} alt="" width={110} height={110} className="nb-hero-art-sm"/></section>
+  {!fresh.length&&<Card><h2>All assessments have been seen</h2><p style={{color:'var(--nb-muted)'}}>You can retake them for review, but retake results won't replace your first attempt accuracy.</p></Card>}
+  <div className="nb-grid-2">{sets.map(s=>{const latest=attempts.find(a=>a.setId===s.id),initial=first.find(a=>a.setId===s.id);return <Card key={s.id} className="nb-stack">
+   <div className="nb-row-between"><Badge tone={s.skill==='reading'?'skill-reading':'skill-listening'}>{s.skill}</Badge><Badge tone={seen(s.id)?'neutral':'success'}>{seen(s.id)?'Seen / revision':'Unseen'}</Badge></div>
+   <h2 style={{fontSize:'1.18rem'}}>{s.title}</h2><p style={{color:'var(--nb-muted)',fontSize:'.9rem'}}>{s.questions.length} questions · {s.skill==='listening'?'One-play audio':'Two new passages'} · No hints before submit</p><span className="nb-row"><Clock size={14}/>{s.estimatedMinutes} min</span>
+   {initial&&<p style={{fontSize:'.86rem'}}>First attempt: <strong>{initial.rawScore}/{initial.totalQuestions}</strong>{latest&&latest.attemptId!==initial.attemptId?' · Retake '+latest.rawScore+'/'+latest.totalQuestions:''}</p>}
+   <Link className="nb-btn nb-btn-primary" to={setRoute(s.id)}>{readingDrafts[s.id]?'Resume mini mock':latest?'Retake for revision':seen(s.id)?'Open seen assessment':'Start unseen assessment'} <ArrowRight size={15}/></Link>
+   {latest&&<Link className="nb-btn nb-btn-secondary" to={'/results/'+latest.attemptId}>Review last result</Link>}
+  </Card>})}</div>
+  <Card className="nb-stack-sm"><h2>Writing & Speaking practice</h2><p>Use new tasks from the studios. Full timed IELTS-format assessment and examiner-calibrated evaluation are a future phase.</p><div className="nb-row"><Link className="nb-btn nb-btn-secondary" to="/writing">Writing</Link><Link className="nb-btn nb-btn-secondary" to="/speaking">Speaking</Link></div></Card>
+ </div>;
 };

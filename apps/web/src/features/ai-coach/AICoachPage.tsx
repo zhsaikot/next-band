@@ -40,7 +40,7 @@ export const AICoachPage: React.FC = () => {
     if (!target) {
       pushPair(
         'Explain my latest mistake',
-        'You have no recorded mistakes yet. Complete the 5-question Reading drill first, and any missed item will appear here with passage evidence.',
+        'You have no recorded mistakes yet. Complete a fresh Reading or Listening drill, and missed items will appear here with the relevant evidence.',
         'এখনো কোনো ভুল রেকর্ড হয়নি। আগে ৫টি প্রশ্নের রিডিং ড্রিল শেষ করুন।',
       );
       return;

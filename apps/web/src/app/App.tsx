@@ -38,7 +38,7 @@ export const App: React.FC = () => (
         <Route path="/onboarding" element={<OnboardingPage />} />
 
         {/* Distraction-free chrome-free exam player */}
-        <Route path="/practice/reading-delta-01" element={<ReadingPlayerPage />} />
+        <Route path="/practice/:setId" element={<ReadingPlayerPage />} />
 
         {/* Standard App Shell */}
         <Route element={<AppShell />}>

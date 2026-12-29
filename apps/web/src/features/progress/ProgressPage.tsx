@@ -6,12 +6,14 @@ import { Badge, Card } from '@nextband/ui';
 import { ASSETS_3D } from '../../assets/3d/index.ts';
 import { StudyCalendar, TargetRing } from '../../components/StudyWidgets.tsx';
 import { useAppStore } from '../../app/store.tsx';
+import { firstAttempts } from '../../app/training.ts';
 
 export const ProgressPage: React.FC = () => {
   const { profile, attempts, dailyLogs, speakingSessionCount, todayKey } = useAppStore();
 
-  const readingAttempts = attempts.filter((a) => a.skill === 'reading');
-  const listeningAttempts = attempts.filter((a) => a.skill === 'listening');
+  const fresh=firstAttempts(attempts);
+  const readingAttempts = fresh.filter((a) => a.skill === 'reading'&&a.track===profile.track);
+  const listeningAttempts = fresh.filter((a) => a.skill === 'listening');
   const latestReading = readingAttempts[0];
   const latestListening = listeningAttempts[0];
 
@@ -29,15 +31,15 @@ export const ProgressPage: React.FC = () => {
     {
       title: 'Reading',
       value: latestReading ? `${latestReading.accuracyPercent}%` : 'Not assessed',
-      sub: latestReading ? `Latest drill (${latestReading.rawScore}/${latestReading.totalQuestions})` : 'No attempt yet',
+      sub: latestReading ? `Latest first attempt (${latestReading.rawScore}/${latestReading.totalQuestions})` : 'No attempt yet',
       img: ASSETS_3D.reading,
       cls: 'nb-skill-reading-card',
-      to: '/practice/reading-delta-01',
+      to: '/practice?skill=reading',
     },
     {
       title: 'Listening',
       value: latestListening ? `${latestListening.accuracyPercent}%` : 'Not assessed',
-      sub: latestListening ? `Latest drill (${latestListening.rawScore}/${latestListening.totalQuestions})` : 'No attempt yet',
+      sub: latestListening ? `Latest first attempt (${latestListening.rawScore}/${latestListening.totalQuestions})` : 'No attempt yet',
       img: ASSETS_3D.listening,
       cls: 'nb-skill-listening-card',
       to: '/listening',
@@ -127,7 +129,7 @@ export const ProgressPage: React.FC = () => {
               </p>
             </div>
             <Badge tone="neutral" className="nb-tabular">
-              {attempts.length} total attempt{attempts.length === 1 ? '' : 's'}
+              {attempts.length} total attempt{attempts.length === 1 ? '' : 's'} · {fresh.length} first attempts
             </Badge>
           </div>
 
@@ -192,7 +194,7 @@ export const ProgressPage: React.FC = () => {
                   </span>
                 </div>
                 <Badge tone="primary" className="nb-tabular">
-                  {a.rawScore}/{a.totalQuestions} ({a.accuracyPercent}%)
+                  {a.rawScore}/{a.totalQuestions} ({a.accuracyPercent}%) · {fresh.some(f=>f.attemptId===a.attemptId)?'First attempt':'Retake'}
                 </Badge>
               </Link>
             ))}

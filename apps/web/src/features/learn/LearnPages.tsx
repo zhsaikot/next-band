@@ -3,17 +3,15 @@ import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, CheckCircle2, Clock } from 'lucide-react';
 import { Badge, BilingualBlock, Button, Card, SegmentedControl } from '@nextband/ui';
 import { ASSETS_3D } from '../../assets/3d/index.ts';
-import { CATALOG_LESSONS, ORIGINAL_READING_LESSON } from '../../fixtures/readingSlice.ts';
+import { TRAINING_LESSONS as CATALOG_LESSONS } from '../../fixtures/trainingContent.ts';
+import { ORIGINAL_READING_LESSON } from '../../fixtures/readingSlice.ts';
 import { useAppStore } from '../../app/store.tsx';
 
 export const LearnHubPage: React.FC = () => {
-  const { completedLessonIds, showBn } = useAppStore();
+  const { completedLessonIds, showBn,profile } = useAppStore();
   const [skillFilter, setSkillFilter] = useState<'all' | 'reading' | 'listening' | 'writing' | 'speaking'>('all');
 
-  const filtered =
-    skillFilter === 'all'
-      ? CATALOG_LESSONS
-      : CATALOG_LESSONS.filter((l) => l.skill === skillFilter);
+  const filtered = CATALOG_LESSONS.filter(l=>(l.track==='both'||l.track===profile.track)&&(skillFilter==='all'||l.skill===skillFilter));
 
   const skillCards = [
     { id: 'listening' as const, title: 'Listening', img: ASSETS_3D.listening, cls: 'nb-skill-listening-card', desc: 'Details & signposting' },
@@ -132,7 +130,7 @@ export const LearnHubPage: React.FC = () => {
 
 export const LessonDetailPage: React.FC = () => {
   const { lessonId } = useParams();
-  const { showBn, completedLessonIds, completeLesson, profile, updateProfile } = useAppStore();
+  const { showBn, completedLessonIds, completeLesson, profile, updateProfile,seenSetIds } = useAppStore();
   const lesson = CATALOG_LESSONS.find((l) => l.id === lessonId) ?? ORIGINAL_READING_LESSON;
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const isCompleted = completedLessonIds.includes(lesson.id);
@@ -252,6 +250,7 @@ export const LessonDetailPage: React.FC = () => {
       <div className="nb-row-between">
         <Button
           variant={isCompleted ? 'secondary' : 'primary'}
+          disabled={!isCompleted&&lesson.retrievalChecks.some(c=>answers[c.id]!==c.correctOptionId)}
           onClick={() => completeLesson(lesson.id, lesson.durationMinutes)}
         >
           <CheckCircle2 size={16} />
@@ -259,8 +258,8 @@ export const LessonDetailPage: React.FC = () => {
         </Button>
 
         {lesson.linkedPracticeSetId && (
-          <Link to={`/practice/${lesson.linkedPracticeSetId}`} className="nb-btn nb-btn-primary">
-            Try 5 questions <ArrowRight size={16} />
+          <Link to={profile.track==="academic"&&!seenSetIds.includes(lesson.linkedPracticeSetId)?`/practice/${lesson.linkedPracticeSetId}`:"/practice?skill=reading"} className="nb-btn nb-btn-primary">
+            Try practice <ArrowRight size={16} />
           </Link>
         )}
       </div>

@@ -137,6 +137,12 @@ export interface AttemptResult {
   attemptId: string;
   setId: string;
   setTitle: string;
+  /** Stable material family; minor edits must not reset freshness. */
+  contentFamilyId?: string;
+  setVersion?: string;
+  questionPrompts?: Record<string,string>;
+  passageSnapshot?: Passage;
+  isRetake?: boolean;
   skill: Skill;
   track: ExamTrack;
   mode: 'practice' | 'strict_mock';

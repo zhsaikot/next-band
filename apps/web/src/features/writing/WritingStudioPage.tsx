@@ -3,12 +3,17 @@ import { CheckCircle2, FileText } from 'lucide-react';
 import { countWords } from '@nextband/domain';
 import { Badge, Button, Card, SaveStatusBadge, SegmentedControl } from '@nextband/ui';
 import { ASSETS_3D } from '../../assets/3d/index.ts';
-import { WRITING_RUBRIC_ITEMS, WRITING_TASKS } from '../../fixtures/studiosSlice.ts';
+import { WRITING_RUBRIC_ITEMS } from '../../fixtures/studiosSlice.ts';
+import { TRAINING_WRITING_TASKS } from '../../fixtures/trainingContent.ts';
+import { useSearchParams } from 'react-router-dom';
 import { useAppStore, type WritingDraftRecord } from '../../app/store.tsx';
 
 export const WritingStudioPage: React.FC = () => {
-  const { writingDrafts, saveWritingDraft, logMinutesToday, showBn } = useAppStore();
-  const [taskId, setTaskId] = useState(WRITING_TASKS[0].id);
+  const { writingDrafts, saveWritingDraft, logMinutesToday, showBn,profile } = useAppStore();
+  const [params,setParams]=useSearchParams();
+  const WRITING_TASKS=TRAINING_WRITING_TASKS.filter(t=>t.track==='both'||t.track===profile.track);
+  const recommended=WRITING_TASKS.find(t=>!writingDrafts[t.id]?.submitted)??WRITING_TASKS[0];
+  const taskId=params.get('task')??recommended.id;
   const [mode, setMode] = useState<'plan' | 'write' | 'review'>('write');
 
   const task = WRITING_TASKS.find((t) => t.id === taskId) ?? WRITING_TASKS[0];
@@ -31,7 +36,7 @@ export const WritingStudioPage: React.FC = () => {
   const setOutline = (value: string) => persist({ outline: value });
   const setText = (value: string) => persist({ text: value, submitted: false });
   const switchTask = (value: string) => {
-    setTaskId(value);
+    setParams({task:value});
     setMode('write');
     setMobilePane('prompt');
   };
@@ -44,10 +49,11 @@ export const WritingStudioPage: React.FC = () => {
   };
 
   const handleSubmit = () => {
+    if(!params.has("task"))setParams({task:task.id},{replace:true});
     if (!text.trim()) return;
     persist({ submitted: true });
     setMode('review');
-    if (!submitted) logMinutesToday(5);
+    if (!submitted) logMinutesToday(5,'write:'+task.id);
   };
 
   return (
@@ -82,13 +88,13 @@ export const WritingStudioPage: React.FC = () => {
             <select
               className="nb-text-input"
               style={{ flex: 1, minWidth: 0, maxWidth: '100%', minHeight: 38, padding: '4px 10px', fontWeight: 600 }}
-              value={taskId}
+              value={task.id}
               onChange={(e) => switchTask(e.target.value)}
               aria-label="Select writing task"
             >
               {WRITING_TASKS.map((t) => (
                 <option key={t.id} value={t.id}>
-                  {t.label} — {t.title}
+                  {writingDrafts[t.id]?.submitted?"Seen · ":"New · "}{t.label} — {t.title}
                 </option>
               ))}
             </select>

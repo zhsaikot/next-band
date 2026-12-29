@@ -1,5 +1,5 @@
 NextBand original IELTS-style practice audio (December 2026)
-These four synthetic recordings are generated from original NextBand practice scripts.
+These synthetic recordings are generated from original NextBand practice scripts.
 Not official IELTS audio or recordings of actual conversations. No Cambridge/IELTS recordings or exam questions were reused.
 
 Speech engine: Piper 1.9.3 (https://github.com/OHF-Voice/piper1-gpl).

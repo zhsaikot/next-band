@@ -299,7 +299,7 @@ export const CATALOG_LESSONS: Lesson[] = [
       {
         headingEn: 'Preview — Coming in Phase 3',
         headingBn: 'পরবর্তী ধাপে আসছে',
-        bodyEn: 'Four original Listening audio drills with timestamps and one-play challenges are available. Full 40-question mocks are planned.',
+        bodyEn: 'Original Listening audio drills with timestamps and one-play challenges are available. Full 40-question mocks are planned.',
         bodyBn: 'টাইমস্ট্যাম্প ও একবার-শোনার মক পলিসিসহ সম্পূর্ণ লিসেনিং অডিও ড্রিল Phase 3-এ যুক্ত হবে।',
       },
     ],

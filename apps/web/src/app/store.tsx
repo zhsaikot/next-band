@@ -10,9 +10,10 @@ import {
   type VocabCard,
 } from '@nextband/domain';
 import {
-  INITIAL_VOCAB_CARDS,
-  ORIGINAL_READING_PRACTICE_SET,
-} from '../fixtures/readingSlice.ts';
+  TRAINING_VOCAB,
+} from '../fixtures/trainingContent.ts';
+import { getSet } from "../fixtures/contentBank.ts";
+import { family } from "./training.ts";
 
 const STORAGE_KEY = 'nextband_state_v1';
 
@@ -44,6 +45,9 @@ interface PersistedState {
   savedLessonIds: string[];
   attempts: AttemptResult[];
   activeDraft: ActiveDraft | null;
+  readingDrafts: Record<string,ActiveDraft>;
+  seenSetIds: string[];
+  speakingCompletedIds: string[];
   reviewItems: ReviewItem[];
   vocabCards: VocabCard[];
   /** Keyed by Asia/Dhaka YYYY-MM-DD date so daily counters reset cleanly without losing history. */
@@ -78,8 +82,11 @@ const DEFAULT_STATE: PersistedState = {
   savedLessonIds: [],
   attempts: [],
   activeDraft: null,
+  readingDrafts: {},
+  seenSetIds: [],
+  speakingCompletedIds: [],
   reviewItems: [],
-  vocabCards: INITIAL_VOCAB_CARDS,
+  vocabCards: TRAINING_VOCAB,
   dailyLogs: {},
   writingDrafts: {},
   speakingSessionCount: 0,
@@ -113,6 +120,11 @@ function loadState(): PersistedState {
       dailyLogs,
       writingDrafts: parsed.writingDrafts ?? {},
       speakingSessionCount: parsed.speakingSessionCount ?? 0,
+      speakingCompletedIds: parsed.speakingCompletedIds ?? [],
+      readingDrafts: {...(parsed.activeDraft?{[parsed.activeDraft.setId]:parsed.activeDraft}:{}),...(parsed.readingDrafts??{})},
+      seenSetIds: Array.from(new Set([...(parsed.seenSetIds??[]),...(parsed.attempts??[]).map(family),...(parsed.activeDraft?[parsed.activeDraft.setId]:[])])),
+      vocabCards: [...(parsed.vocabCards??[]),...TRAINING_VOCAB.filter(c=>!(parsed.vocabCards??[]).some(old=>old.id===c.id))],
+      reviewItems: (parsed.reviewItems??[]).map(r=>({...r,prompt:r.prompt.match(/^Question \d+$/)?getSet(r.setId)?.questions.find(q=>q.id===r.questionId)?.prompt??r.prompt:r.prompt})) ,
     };
   } catch {
     return DEFAULT_STATE;
@@ -138,12 +150,13 @@ interface AppStoreContextValue extends PersistedState {
   toggleSavedLesson: (lessonId: string) => void;
   logMinutesToday: (minutes: number, taskId?: string) => void;
   saveDraft: (draft: ActiveDraft | null) => void;
+  markSetSeen: (id:string)=>void;
   recordAttempt: (result: AttemptResult) => void;
   updateReviewTag: (reviewId: string, errorTag: ErrorTag) => void;
   completeReviewItem: (reviewId: string, outcome: 'again' | 'good' | 'easy') => void;
   reviewVocabCard: (cardId: string, outcome: 'again' | 'good' | 'easy') => void;
   saveWritingDraft: (record: WritingDraftRecord) => void;
-  incrementSpeakingSessions: (minutes?: number) => void;
+  incrementSpeakingSessions: (minutes?: number, promptId?:string) => void;
   exportDataJson: () => string;
   resetDemoData: () => void;
 }
@@ -255,7 +268,7 @@ export const AppStoreProvider: React.FC<{ children: React.ReactNode }> = ({ chil
           dailyLogs: appendDailyLog(
             prev.dailyLogs,
             already ? 0 : minutes,
-            lessonId === 'lesson-r-tfng-01' ? 'task-lesson' : undefined,
+            'learn:'+lessonId,
           ),
         };
       });
@@ -281,17 +294,20 @@ export const AppStoreProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   // Writes synchronously to localStorage so immediate exit after typing never loses answers
   const saveDraft = useCallback(
     (draft: ActiveDraft | null) => {
-      mutateWithPersist((prev) => ({ ...prev, activeDraft: draft }));
+      mutateWithPersist((prev) => ({ ...prev, activeDraft: draft, readingDrafts:draft?{...prev.readingDrafts,[draft.setId]:draft}:prev.readingDrafts }));
     },
     [mutateWithPersist],
   );
 
+  const markSetSeen=useCallback((id:string)=>mutateWithPersist(prev=>prev.seenSetIds.includes(id)?prev:{...prev,seenSetIds:[...prev.seenSetIds,id]}),[mutateWithPersist]);
+
   const recordAttempt = useCallback(
     (result: AttemptResult) => {
       mutateWithPersist((prev) => {
-        const questionMap = new Map(
-          ORIGINAL_READING_PRACTICE_SET.questions.map((q) => [q.id, q]),
-        );
+        if(prev.attempts.some(a=>a.attemptId===result.attemptId))return prev;
+        const previous=prev.attempts.some(a=>family(a)===family(result));
+        const savedResult={...result,isRetake:previous||result.isRetake===true};
+        const questionMap = new Map(getSet(result.setId)?.questions.map(q=>[q.id,q])??[]);
         const nextReviewItems = [...prev.reviewItems];
 
         for (const item of result.items) {
@@ -309,7 +325,7 @@ export const AppStoreProvider: React.FC<{ children: React.ReactNode }> = ({ chil
             setId: result.setId,
             setTitle: result.setTitle,
             skill: result.skill,
-            prompt: q?.prompt ?? `Question ${item.position}`,
+            prompt: result.questionPrompts?.[item.questionId] ?? q?.prompt ?? `Question ${item.position}`,
             evidenceParagraph: item.evidenceParagraph,
             evidenceQuote: item.evidenceQuote,
             rationaleBn: item.rationaleBn,
@@ -328,13 +344,16 @@ export const AppStoreProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         }
 
         const minutesSpent = Math.max(1, Math.round(result.elapsedSeconds / 60));
-        const taskId =
-          result.skill === 'reading' ? 'task-practice' : 'task-analysis';
+        const taskId='set:'+result.setId;
+        const readingDrafts={...prev.readingDrafts};
+        if(result.skill==='reading')delete readingDrafts[result.setId];
 
         return {
           ...prev,
-          attempts: [result, ...prev.attempts],
-          activeDraft: result.skill === 'reading' ? null : prev.activeDraft,
+          attempts: [savedResult, ...prev.attempts],
+          seenSetIds:Array.from(new Set([...prev.seenSetIds,result.setId])),
+          readingDrafts,
+          activeDraft: prev.activeDraft?.setId===result.setId ? null : prev.activeDraft,
           reviewItems: nextReviewItems,
           dailyLogs: appendDailyLog(prev.dailyLogs, minutesSpent, taskId),
         };
@@ -409,11 +428,12 @@ export const AppStoreProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   );
 
   const incrementSpeakingSessions = useCallback(
-    (minutes = 3) => {
+    (minutes = 3, promptId?:string) => {
       mutateWithPersist((prev) => ({
         ...prev,
         speakingSessionCount: prev.speakingSessionCount + 1,
-        dailyLogs: appendDailyLog(prev.dailyLogs, minutes, 'task-analysis'),
+        speakingCompletedIds:promptId?Array.from(new Set([...prev.speakingCompletedIds,promptId])):prev.speakingCompletedIds,
+        dailyLogs: appendDailyLog(prev.dailyLogs, minutes, promptId?'speak:'+promptId:undefined),
       }));
     },
     [mutateWithPersist],
@@ -445,6 +465,7 @@ export const AppStoreProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         toggleSavedLesson,
         logMinutesToday,
         saveDraft,
+        markSetSeen,
         recordAttempt,
         updateReviewTag,
         completeReviewItem,

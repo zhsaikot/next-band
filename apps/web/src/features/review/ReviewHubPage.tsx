@@ -52,7 +52,7 @@ export const ReviewHubPage: React.FC = () => {
               title="Your mistake notebook is clean"
               description="Any wrong or skipped answers from your Reading drills automatically appear here with passage evidence and Bangla explanations."
               action={
-                <Link to="/practice/reading-delta-01" className="nb-btn nb-btn-primary nb-btn-sm">
+                <Link to="/practice?skill=reading" className="nb-btn nb-btn-primary nb-btn-sm">
                   Take 5-Question Drill
                 </Link>
               }
@@ -88,7 +88,7 @@ export const ReviewHubPage: React.FC = () => {
                   ) : (
                     <div className="nb-stack">
                       <div className="nb-evidence-quote">
-                        <strong>Answer: {item.correctAnswer}</strong> (Paragraph{' '}
+                        <strong>Answer: {item.correctAnswer}</strong> ({item.skill==='listening'?'Timestamp':'Paragraph'}{' '}
                         {item.evidenceParagraph}) — &ldquo;{item.evidenceQuote}&rdquo;
                       </div>
                       {showBn && (

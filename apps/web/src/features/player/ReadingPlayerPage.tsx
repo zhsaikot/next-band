@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft, Flag, Minus, Plus, Send } from 'lucide-react';
-import { countWords, gradeAttempt } from '@nextband/domain';
+import { countWords, gradeAttempt, type PracticeSet } from '@nextband/domain';
 import {
   Badge,
   Button,
@@ -10,23 +10,32 @@ import {
   SegmentedControl,
   TimerChip,
 } from '@nextband/ui';
-import { ORIGINAL_READING_PRACTICE_SET } from '../../fixtures/readingSlice.ts';
+import { ALL_READING_SETS } from '../../fixtures/readingBank.ts';
+import { isMockSet } from '../../fixtures/contentBank.ts';
 import { useAppStore } from '../../app/store.tsx';
 
 export const ReadingPlayerPage: React.FC = () => {
+  const {setId}=useParams();
+  const set=ALL_READING_SETS.find(s=>s.id===setId);
+  return set?<ReadingDrill key={set.id} set={set}/>:<main className="nb-stack" style={{padding:24}}><h1>Practice set not found</h1><Link to="/practice">Return to practice</Link></main>;
+};
+function ReadingDrill({set}:{set:PracticeSet}){
   const navigate = useNavigate();
-  const { activeDraft, saveDraft, recordAttempt, profile, updateProfile } = useAppStore();
-  const set = ORIGINAL_READING_PRACTICE_SET;
+  const { readingDrafts, saveDraft, recordAttempt, profile, updateProfile,markSetSeen,attempts } = useAppStore();
+  const activeDraft=readingDrafts[set.id];
+  const miniMock=isMockSet(set.id);
+  const retake=attempts.some(a=>a.setId===set.id);
+  useEffect(()=>markSetSeen(set.id),[set.id,markSetSeen]);
 
   const isResuming = activeDraft?.setId === set.id;
   const [responses, setResponses] = useState<Record<string, string>>(
-    isResuming ? activeDraft.responses : {},
+    isResuming ? activeDraft!.responses : {},
   );
   const [flaggedIds, setFlaggedIds] = useState<string[]>(
-    isResuming ? activeDraft.flaggedIds : [],
+    isResuming ? activeDraft!.flaggedIds : [],
   );
   const [elapsedSeconds, setElapsedSeconds] = useState<number>(
-    isResuming ? activeDraft.elapsedSeconds : 0,
+    isResuming ? activeDraft!.elapsedSeconds : 0,
   );
   const [currentQId, setCurrentQId] = useState<string>(set.questions[0].id);
   const [mobilePane, setMobilePane] = useState<'passage' | 'questions'>('passage');
@@ -126,6 +135,7 @@ export const ReadingPlayerPage: React.FC = () => {
   };
 
   const handleSubmit = () => {
+    if(submittedRef.current)return;
     submittedRef.current = true;
     if (debounceTimerRef.current !== null) {
       window.clearTimeout(debounceTimerRef.current);
@@ -145,6 +155,7 @@ export const ReadingPlayerPage: React.FC = () => {
 
   const answeredCount = set.questions.filter((q) => (responses[q.id] ?? '').trim().length > 0).length;
   const remainingSeconds = Math.max(0, set.timeLimitSeconds - elapsedSeconds);
+  useEffect(()=>{if(miniMock&&remainingSeconds===0)handleSubmit();},[miniMock,remainingSeconds]);
 
   return (
     <div className="nb-exam-shell">
@@ -160,8 +171,8 @@ export const ReadingPlayerPage: React.FC = () => {
             <ArrowLeft size={16} />
             <span>Exit</span>
           </Button>
-          <span style={{ fontWeight: 700, fontSize: '0.96rem' }}>Reading practice</span>
-          <Badge tone="primary">Practice</Badge>
+          <span style={{ fontWeight: 700, fontSize: '0.96rem' }}>{miniMock?'Timed mini mock':'Reading practice'}</span>
+          <Badge tone="primary">{retake?'Retake':miniMock?'Mini mock':'Practice'}</Badge>
         </div>
 
         <div className="nb-row" style={{ gap: 10 }}>

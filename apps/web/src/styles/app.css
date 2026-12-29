@@ -1035,3 +1035,11 @@
   .nb-listening-catalog { grid-template-columns:minmax(0,1fr);gap:12px; }
   .nb-listening-hero { padding:16px; }
 }
+
+/* Keep the daily training checklist first and the starting assessment compact. */
+.nb-baseline-grid { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px; }
+.nb-baseline-grid .nb-task-item { padding:9px 11px; flex-wrap:wrap; gap:4px; align-content:center; }
+.nb-baseline-grid .nb-task-item strong { font-size:.88rem; }
+@media(max-width:600px) {
+  .nb-baseline-grid .nb-task-item { flex-direction:column;align-items:flex-start; }
+}

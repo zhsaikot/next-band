@@ -4,12 +4,10 @@ import {
   ArrowRight,
   CalendarDays,
   CheckCircle2,
-  ClipboardCheck,
   Clock,
-  Mic,
-  RotateCcw,
 } from 'lucide-react';
-import { buildDailyPlan, isDueToday } from '@nextband/domain';
+import { isDueToday, daysUntilDhakaDate } from '@nextband/domain';
+import { buildTrainingPlan, firstAttempts } from '../../app/training.ts';
 import { Badge, Card } from '@nextband/ui';
 import { ASSETS_3D } from '../../assets/3d/index.ts';
 import { StudyCalendar, TargetRing } from '../../components/StudyWidgets.tsx';
@@ -24,22 +22,21 @@ export const TodayPage: React.FC = () => {
     studyMinutesToday,
     completedTaskIdsToday,
     showBn,
+    seenSetIds, completedLessonIds, writingDrafts, speakingCompletedIds, todayKey, readingDrafts,
   } = useAppStore();
 
   const dueMistakes = reviewItems.filter((item) => isDueToday(item)).length;
-  const tasks = buildDailyPlan({
-    dailyMinutes: profile.dailyMinutes,
-    dueReviewCount: dueMistakes,
-    completedTaskIdsToday,
-  });
+  const tasks=buildTrainingPlan({profile,attempts,seenSetIds,completedLessonIds,dueReviewCount:dueMistakes,completedTaskIdsToday,todayKey,writingDrafts,speakingCompletedIds,draftIds:Object.keys(readingDrafts)});
+  const days=daysUntilDhakaDate(profile.examDate);
+  const baseline=firstAttempts(attempts);
 
   const nextTask = tasks.find((t) => !t.completed);
-  const latestReading = attempts.find((a) => a.skill === 'reading');
+  const latestReading = baseline.find((a) => a.skill === 'reading'&&a.track===profile.track);
 
   const skillCards = [
     {
       title: 'Listening',
-      desc: 'Build listening accuracy with form tasks.',
+      desc: 'Build listening accuracy with fresh recordings.',
       img: ASSETS_3D.listening,
       cls: 'nb-skill-listening-card',
       to: '/listening',
@@ -49,7 +46,7 @@ export const TodayPage: React.FC = () => {
       desc: 'Improve reading speed and evidence skills.',
       img: ASSETS_3D.reading,
       cls: 'nb-skill-reading-card',
-      to: '/practice/reading-delta-01',
+      to: '/practice?skill=reading',
     },
     {
       title: 'Writing',
@@ -74,7 +71,7 @@ export const TodayPage: React.FC = () => {
         <div className="nb-stack-sm" style={{ gap: 4 }}>
           <h1>Ready for your next band?</h1>
           <div className="nb-row" style={{ gap: 8 }}>
-            <span style={{ fontSize: '0.9rem', color: 'var(--nb-muted)' }}>Your study plan</span>
+            <span style={{ fontSize: '0.9rem', color: 'var(--nb-muted)' }}>Adaptive study plan{days!==null&&days>=0?' · '+days+' days to exam':''}</span>
             <Badge tone="primary">
               {profile.track === 'academic' ? 'Academic' : 'General Training'}
               {profile.targetBand ? ` · Target ${profile.targetBand.toFixed(1)}` : ''}
@@ -103,7 +100,7 @@ export const TodayPage: React.FC = () => {
 
               <div>
                 <Link to={nextTask?.route ?? "/practice"} className="nb-btn nb-btn-primary">
-                  {!nextTask ? 'Explore practice' : nextTask.kind === 'practice' ? 'Continue Reading' : nextTask.route.includes('tab=vocab') ? 'Review vocabulary' : 'Start next step'}
+                  {!nextTask ? 'Explore practice' : nextTask.kind === 'practice' ? 'Open recommended drill' : nextTask.route.includes('tab=vocab') ? 'Review vocabulary' : 'Start next step'}
                   <ArrowRight size={16} aria-hidden="true" />
                 </Link>
               </div>
@@ -128,6 +125,38 @@ export const TodayPage: React.FC = () => {
               className="nb-hero-art"
             />
           </section>
+
+          {/* Next Steps Checklist */}
+          <section className="nb-stack-sm" style={{ gap: 10 }}>
+            <div className="nb-row-between">
+              <h2>Next steps</h2>
+              <Badge tone="neutral" className="nb-tabular">
+                {tasks.filter((t) => t.completed).length}/{tasks.length} done today
+              </Badge>
+            </div>
+            <div className="nb-stack-sm nb-next-steps" style={{ gap: 8 }}>
+              {tasks.map(task=><Link to={task.route} key={task.id} className="nb-task-item">
+                <div className="nb-row" style={{gap:10}}>
+                  <Badge tone={task.completed?'success':'neutral'} style={{padding:9,borderRadius:10}}>{task.completed?<CheckCircle2 size={17}/>:<Clock size={17}/>}</Badge>
+                  <div><strong style={{fontSize:'.94rem'}}>{task.labelEn}</strong><p style={{fontSize:'.8rem',color:'var(--nb-muted)'}}>{task.minutes} min · {task.skill}{showBn?' · '+task.reasonBn:''}</p></div>
+                </div><Badge tone={task.completed?'success':'primary'}>{task.completed?'Done':'Start'}</Badge>
+              </Link>)}
+              <Link to="/mock" className="nb-task-item"><div><strong>Mini Mock Center</strong><p style={{fontSize:'.8rem',color:'var(--nb-muted)'}}>Independent timed assessments, with unseen and retake labels.</p></div><ArrowRight size={16}/></Link>
+            </div>
+          </section>
+          <Card className="nb-stack-sm">
+            <div className="nb-row-between"><h2>Starting assessment</h2><Badge tone="neutral">Learning baseline</Badge></div>
+            <p style={{fontSize:'.85rem',color:'var(--nb-muted)'}}>Fresh Reading and Listening drills establish accuracy. Writing and Speaking use guided self-review, not a band score.</p>
+            <div className="nb-baseline-grid">
+              {[
+                {title:'Reading',completed:baseline.some(a=>a.skill==='reading'&&a.track===profile.track),to:'/practice?skill=reading'},
+                {title:'Listening',completed:baseline.some(a=>a.skill==='listening'),to:'/listening'},
+                {title:'Writing',completed:Object.values(writingDrafts).some(d=>d.submitted),to:'/writing'},
+                {title:'Speaking',completed:speakingCompletedIds.length>0,to:'/speaking'}
+              ].map(x=><Link key={x.title} className="nb-task-item" to={x.to}><strong>{x.title}</strong><Badge tone={x.completed?'success':'neutral'}>{x.completed?'Started':'Not started'}</Badge></Link>)}
+            </div>
+            <p style={{fontSize:'.78rem',color:'var(--nb-muted)'}}>Study horizon: {days===null?'30-day starter goal':days<0?'Set a new exam date':days+' days until your exam'} · Daily selection reacts to your real attempts, not memorised retake scores.</p>
+          </Card>
 
           {/* Learn & Practice 4 Pastel Skill Cards */}
           <section className="nb-stack-sm" style={{ gap: 12 }}>
@@ -156,75 +185,6 @@ export const TodayPage: React.FC = () => {
             </div>
           </section>
 
-          {/* Next Steps Checklist */}
-          <section className="nb-stack-sm" style={{ gap: 10 }}>
-            <div className="nb-row-between">
-              <h2>Next steps</h2>
-              <Badge tone="neutral" className="nb-tabular">
-                {tasks.filter((t) => t.completed).length}/{tasks.length} done today
-              </Badge>
-            </div>
-            <div className="nb-stack-sm nb-next-steps" style={{ gap: 8 }}>
-              <Link to="/review" className="nb-task-item">
-                <div className="nb-row" style={{ gap: 12 }}>
-                  <Badge tone="skill-listening" style={{ padding: 9, borderRadius: 10 }}>
-                    <RotateCcw size={17} />
-                  </Badge>
-                  <div>
-                    <div style={{ fontWeight: 700, fontSize: '0.94rem' }}>Review mistakes</div>
-                    <div style={{ fontSize: '0.82rem', color: 'var(--nb-muted)' }}>
-                      {dueMistakes > 0
-                        ? `${dueMistakes} question${dueMistakes > 1 ? 's' : ''} ready for spaced retry.`
-                        : 'Revisit missed questions and learn the right approach.'}
-                    </div>
-                  </div>
-                </div>
-                <ArrowRight size={16} color="var(--nb-muted)" />
-              </Link>
-
-              <Link to="/mock" className="nb-task-item">
-                <div className="nb-row" style={{ gap: 12 }}>
-                  <Badge tone="skill-reading" style={{ padding: 9, borderRadius: 10 }}>
-                    <ClipboardCheck size={17} />
-                  </Badge>
-                  <div>
-                    <div style={{ fontWeight: 700, fontSize: '0.94rem' }}>Timed mock exams</div>
-                    <div style={{ fontSize: '0.82rem', color: 'var(--nb-muted)' }}>
-                      Preview section formats and check audio before starting.
-                    </div>
-                  </div>
-                </div>
-                <ArrowRight size={16} color="var(--nb-muted)" />
-              </Link>
-
-              <Link to="/speaking" className="nb-task-item">
-                <div className="nb-row" style={{ gap: 12 }}>
-                  <Badge tone="skill-speaking" style={{ padding: 9, borderRadius: 10 }}>
-                    <Mic size={17} />
-                  </Badge>
-                  <div>
-                    <div style={{ fontWeight: 700, fontSize: '0.94rem' }}>Speaking practice</div>
-                    <div style={{ fontSize: '0.82rem', color: 'var(--nb-muted)' }}>
-                      Guided Part 1–3 prompts with local recording &amp; self-review.
-                    </div>
-                  </div>
-                </div>
-                <ArrowRight size={16} color="var(--nb-muted)" />
-              </Link>
-
-              {tasks.map((task) =>
-                task.completed ? (
-                  <div key={task.id} className="nb-task-item" style={{ opacity: 0.72 }}>
-                    <span className="nb-row" style={{ gap: 8, fontSize: '0.86rem' }}>
-                      <CheckCircle2 size={16} color="var(--nb-success)" />
-                      <span>Completed today: {task.labelEn}</span>
-                    </span>
-                    <Badge tone="success">Done</Badge>
-                  </div>
-                ) : null,
-              )}
-            </div>
-          </section>
         </div>
 
         {/* Right Summary Rail */}

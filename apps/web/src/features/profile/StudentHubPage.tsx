@@ -28,7 +28,8 @@ import {
 import { Badge, Button, Card, EmptyState } from '@nextband/ui';
 import { ASSETS_3D } from '../../assets/3d/index.ts';
 import { StudyCalendar, TargetRing } from '../../components/StudyWidgets.tsx';
-import { CATALOG_LESSONS } from '../../fixtures/readingSlice.ts';
+import { TRAINING_LESSONS as CATALOG_LESSONS } from '../../fixtures/trainingContent.ts';
+import { firstAttempts } from '../../app/training.ts';
 import { useAppStore } from '../../app/store.tsx';
 
 const AVATAR_SWATCHES = ['#065D55', '#18578E', '#59429C', '#985020', '#344054'];
@@ -126,8 +127,8 @@ export const StudentHubPage: React.FC = () => {
   const dueMistakes = reviewItems.filter((item) => isDueToday(item)).length;
   const fixedMistakes = reviewItems.filter((item) => item.lastOutcome === 'correct').length;
 
-  const latestReading = attempts.find((a) => a.skill === 'reading');
-  const latestListening = attempts.find((a) => a.skill === 'listening');
+  const latestReading = firstAttempts(attempts).find((a) => a.skill === 'reading' && a.track===profile.track);
+  const latestListening = firstAttempts(attempts).find((a) => a.skill === 'listening');
   const writingCount = Object.values(writingDrafts).filter(
     (d) => d.text.trim().length > 0 || d.submitted,
   ).length;
@@ -198,7 +199,7 @@ export const StudentHubPage: React.FC = () => {
       title: 'Listening',
       value: latestListening ? `${latestListening.accuracyPercent}%` : 'Not assessed',
       sub: latestListening
-        ? `Drill: ${latestListening.rawScore}/${latestListening.totalQuestions}`
+        ? `First attempt: ${latestListening.rawScore}/${latestListening.totalQuestions}`
         : 'Open form drill',
       img: ASSETS_3D.listening,
       cls: 'nb-skill-listening-card',
@@ -208,11 +209,11 @@ export const StudentHubPage: React.FC = () => {
       title: 'Reading',
       value: latestReading ? `${latestReading.accuracyPercent}%` : 'Not assessed',
       sub: latestReading
-        ? `Drill: ${latestReading.rawScore}/${latestReading.totalQuestions}`
+        ? `First attempt: ${latestReading.rawScore}/${latestReading.totalQuestions}`
         : 'Open 5-Q drill',
       img: ASSETS_3D.reading,
       cls: 'nb-skill-reading-card',
-      to: '/practice/reading-delta-01',
+      to: '/practice?skill=reading',
     },
     {
       title: 'Writing',
@@ -601,9 +602,9 @@ export const StudentHubPage: React.FC = () => {
               <EmptyState
                 icon={<ClipboardList size={22} />}
                 title="No practice attempts yet"
-                description="Complete the 5-question Reading drill or Listening form practice to see your real accuracy history here."
+                description="Complete a fresh Reading or Listening drill to see your real accuracy history here."
                 action={
-                  <Link to="/practice/reading-delta-01" className="nb-btn nb-btn-primary nb-btn-sm">
+                  <Link to="/practice?skill=reading" className="nb-btn nb-btn-primary nb-btn-sm">
                     Start Reading Drill
                   </Link>
                 }
@@ -619,7 +620,7 @@ export const StudentHubPage: React.FC = () => {
                       </span>
                     </div>
                     <Badge tone="primary" className="nb-tabular">
-                      {a.rawScore}/{a.totalQuestions} ({a.accuracyPercent}%)
+                      {a.rawScore}/{a.totalQuestions} ({a.accuracyPercent}%) · {firstAttempts(attempts).some(f=>f.attemptId===a.attemptId)?'First attempt':'Retake'}
                     </Badge>
                   </Link>
                 ))}
