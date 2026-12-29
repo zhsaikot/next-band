@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, Check } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, Minus, Plus } from 'lucide-react';
 import type { AudioStorageMode, ExamTrack, LanguagePreference } from '@nextband/domain';
 import { Badge, BrandMark, Button, Card } from '@nextband/ui';
+import { ASSETS_3D } from '../../assets/3d/index.ts';
 import { useAppStore } from '../../app/store.tsx';
 
 export const OnboardingPage: React.FC = () => {
@@ -12,18 +13,22 @@ export const OnboardingPage: React.FC = () => {
 
   const [track, setTrack] = useState<ExamTrack>(profile.track);
   const [dailyMinutes, setDailyMinutes] = useState<15 | 30 | 45 | 60>(profile.dailyMinutes);
-  const [targetBand, setTargetBand] = useState<string>(
-    profile.targetBand ? String(profile.targetBand) : '',
-  );
+  const [targetBand, setTargetBand] = useState<number>(profile.targetBand ?? 7.0);
+  const [hasTarget, setHasTarget] = useState<boolean>(profile.targetBand !== null);
   const [examDate, setExamDate] = useState<string>(profile.examDate ?? '');
   const [language, setLanguage] = useState<LanguagePreference>(profile.language);
   const [audioStorage, setAudioStorage] = useState<AudioStorageMode>(profile.audioStorage);
+
+  const stepBand = (delta: number) => {
+    setHasTarget(true);
+    setTargetBand((prev) => Math.min(9.0, Math.max(4.5, Number((prev + delta).toFixed(1)))));
+  };
 
   const finish = () => {
     updateProfile({
       track,
       dailyMinutes,
-      targetBand: targetBand ? Number(targetBand) : null,
+      targetBand: hasTarget ? targetBand : null,
       examDate: examDate || null,
       language,
       audioStorage,
@@ -46,13 +51,13 @@ export const OnboardingPage: React.FC = () => {
           <div className="nb-progress-fill" style={{ width: `${(step / 3) * 100}%` }} />
         </div>
 
-        <Card className="nb-stack-lg">
+        <Card className="nb-stack-lg" style={{ padding: 26 }}>
           {step === 1 && (
             <>
-              <div className="nb-stack" style={{ gap: 6 }}>
-                <h1>Which IELTS track are you preparing for?</h1>
-                <p className="nb-bn" lang="bn" style={{ color: 'var(--nb-muted)' }}>
-                  Listening ও Speaking একই; শুধু Reading ও Writing আলাদা হয়।
+              <div className="nb-stack-sm">
+                <h1>Choose your IELTS track</h1>
+                <p style={{ color: 'var(--nb-muted)', fontSize: '0.94rem' }}>
+                  Listening and Speaking are the same. Reading and Writing differ by track.
                 </p>
               </div>
 
@@ -62,21 +67,38 @@ export const OnboardingPage: React.FC = () => {
                   className="nb-choice-btn"
                   aria-pressed={track === 'academic'}
                   onClick={() => setTrack('academic')}
+                  style={{ alignItems: 'center', textAlign: 'center', padding: 18 }}
                 >
+                  <img
+                    src={ASSETS_3D.reading}
+                    alt=""
+                    width={52}
+                    height={52}
+                    style={{ width: 52, height: 52, objectFit: 'contain' }}
+                  />
                   <strong>Academic</strong>
-                  <span style={{ fontSize: '0.84rem', color: 'var(--nb-muted)' }}>
-                    University admission, scholarships &amp; professional registration.
+                  <span style={{ fontSize: '0.82rem', color: 'var(--nb-muted)' }}>
+                    Higher education &amp; professional registration.
                   </span>
                 </button>
+
                 <button
                   type="button"
                   className="nb-choice-btn"
                   aria-pressed={track === 'general_training'}
                   onClick={() => setTrack('general_training')}
+                  style={{ alignItems: 'center', textAlign: 'center', padding: 18 }}
                 >
+                  <img
+                    src={ASSETS_3D.writing}
+                    alt=""
+                    width={52}
+                    height={52}
+                    style={{ width: 52, height: 52, objectFit: 'contain' }}
+                  />
                   <strong>General Training</strong>
-                  <span style={{ fontSize: '0.84rem', color: 'var(--nb-muted)' }}>
-                    Migration, work experience &amp; secondary training.
+                  <span style={{ fontSize: '0.82rem', color: 'var(--nb-muted)' }}>
+                    Work, migration &amp; everyday English.
                   </span>
                 </button>
               </div>
@@ -85,82 +107,108 @@ export const OnboardingPage: React.FC = () => {
 
           {step === 2 && (
             <>
-              <div className="nb-stack" style={{ gap: 6 }}>
-                <h1>Set your daily study pace</h1>
-                <p className="nb-bn" lang="bn" style={{ color: 'var(--nb-muted)' }}>
-                  প্রতিদিন বাস্তবসম্মত সময় বেছে নিন—কোনো দিন মিস হলে প্ল্যান নিজেই সমন্বয় হবে।
+              <div className="nb-stack-sm">
+                <h1>Your goal &amp; daily study time</h1>
+                <p className="nb-bn" lang="bn" style={{ color: 'var(--nb-muted)', fontSize: '0.9rem' }}>
+                  লক্ষ্য ও সময় যেকোনো সময় পরিবর্তন করতে পারবেন—কোনো দিন মিস হলে প্ল্যান নিজেই ঠিক হবে।
                 </p>
               </div>
 
-              <div className="nb-choice-grid">
-                {([15, 30, 45, 60] as const).map((m) => (
-                  <button
-                    key={m}
-                    type="button"
-                    className="nb-choice-btn"
-                    aria-pressed={dailyMinutes === m}
-                    onClick={() => setDailyMinutes(m)}
+              {/* Target band stepper */}
+              <div className="nb-stack-sm">
+                <div className="nb-row-between">
+                  <span style={{ fontSize: '0.86rem', fontWeight: 600 }}>Target band (optional)</span>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => setHasTarget((v) => !v)}
                   >
-                    <strong className="nb-tabular">{m} min / day</strong>
-                    <span style={{ fontSize: '0.8rem', color: 'var(--nb-muted)' }}>
-                      {m === 15
-                        ? 'Busy workday'
-                        : m === 30
-                          ? 'Balanced habit'
-                          : m === 45
-                            ? 'Focused prep'
-                            : 'Intensive'}
+                    {hasTarget ? 'Skip target' : 'Set target'}
+                  </Button>
+                </div>
+                {hasTarget && (
+                  <div
+                    className="nb-row-between"
+                    style={{
+                      padding: '8px 12px',
+                      border: '1px solid var(--nb-border)',
+                      borderRadius: 'var(--nb-radius-md)',
+                      background: 'var(--nb-surface-muted)',
+                    }}
+                  >
+                    <Button
+                      variant="secondary"
+                      size="sm"
+                      aria-label="Decrease target band"
+                      onClick={() => stepBand(-0.5)}
+                    >
+                      <Minus size={15} />
+                    </Button>
+                    <span className="nb-tabular" style={{ fontSize: '1.5rem', fontWeight: 800 }}>
+                      {targetBand.toFixed(1)}
                     </span>
-                  </button>
-                ))}
+                    <Button
+                      variant="secondary"
+                      size="sm"
+                      aria-label="Increase target band"
+                      onClick={() => stepBand(0.5)}
+                    >
+                      <Plus size={15} />
+                    </Button>
+                  </div>
+                )}
               </div>
 
-              <div className="nb-grid-2">
-                <label className="nb-stack" style={{ gap: 6 }}>
-                  <span style={{ fontSize: '0.85rem', fontWeight: 600 }}>
-                    Target Band (optional)
-                  </span>
-                  <select
-                    className="nb-text-input"
-                    value={targetBand}
-                    onChange={(e) => setTargetBand(e.target.value)}
-                  >
-                    <option value="">Not decided yet</option>
-                    {['6.0', '6.5', '7.0', '7.5', '8.0', '8.5'].map((b) => (
-                      <option key={b} value={b}>
-                        Band {b}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-
-                <label className="nb-stack" style={{ gap: 6 }}>
-                  <span style={{ fontSize: '0.85rem', fontWeight: 600 }}>
-                    Exam Date (optional)
-                  </span>
-                  <input
-                    type="date"
-                    className="nb-text-input"
-                    value={examDate}
-                    onChange={(e) => setExamDate(e.target.value)}
-                  />
-                </label>
+              <div className="nb-stack-sm">
+                <span style={{ fontSize: '0.86rem', fontWeight: 600 }}>Daily study time</span>
+                <div className="nb-choice-grid">
+                  {([15, 30, 45, 60] as const).map((m) => (
+                    <button
+                      key={m}
+                      type="button"
+                      className="nb-choice-btn"
+                      aria-pressed={dailyMinutes === m}
+                      onClick={() => setDailyMinutes(m)}
+                    >
+                      <strong className="nb-tabular">{m} min / day</strong>
+                      <span style={{ fontSize: '0.78rem', color: 'var(--nb-muted)' }}>
+                        {m === 15
+                          ? 'Quick habit'
+                          : m === 30
+                            ? 'Balanced pace'
+                            : m === 45
+                              ? 'Focused prep'
+                              : 'Intensive'}
+                      </span>
+                    </button>
+                  ))}
+                </div>
               </div>
+
+              <label className="nb-stack-sm">
+                <span style={{ fontSize: '0.86rem', fontWeight: 600 }}>Exam date (optional)</span>
+                <input
+                  type="date"
+                  className="nb-text-input"
+                  value={examDate}
+                  onChange={(e) => setExamDate(e.target.value)}
+                />
+              </label>
             </>
           )}
 
           {step === 3 && (
             <>
-              <div className="nb-stack" style={{ gap: 6 }}>
+              <div className="nb-stack-sm">
                 <h1>Language &amp; recording privacy</h1>
-                <p style={{ color: 'var(--nb-muted)' }}>
-                  Exam prompts are always in English. Choose how you want explanations and
-                  future Speaking recordings handled.
+                <p style={{ color: 'var(--nb-muted)', fontSize: '0.94rem' }}>
+                  Exam prompts stay in English. Choose explanation language and Speaking audio
+                  privacy.
                 </p>
               </div>
 
-              <div className="nb-stack" style={{ gap: 10 }}>
-                <span style={{ fontSize: '0.85rem', fontWeight: 600 }}>Explanation Language</span>
+              <div className="nb-stack-sm">
+                <span style={{ fontSize: '0.86rem', fontWeight: 600 }}>Explanation language</span>
                 <div className="nb-choice-grid">
                   <button
                     type="button"
@@ -168,8 +216,8 @@ export const OnboardingPage: React.FC = () => {
                     aria-pressed={language === 'bilingual'}
                     onClick={() => setLanguage('bilingual')}
                   >
-                    <strong>EN + বাংলা (Recommended)</strong>
-                    <span className="nb-bn" lang="bn" style={{ fontSize: '0.82rem', color: 'var(--nb-muted)' }}>
+                    <strong>EN + বাংলা</strong>
+                    <span className="nb-bn" lang="bn" style={{ fontSize: '0.8rem', color: 'var(--nb-muted)' }}>
                       ইংরেজি প্রশ্ন ও সহজ বাংলা ব্যাখ্যা।
                     </span>
                   </button>
@@ -180,15 +228,15 @@ export const OnboardingPage: React.FC = () => {
                     onClick={() => setLanguage('en')}
                   >
                     <strong>English Only</strong>
-                    <span style={{ fontSize: '0.82rem', color: 'var(--nb-muted)' }}>
-                      Full immersion explanations.
+                    <span style={{ fontSize: '0.8rem', color: 'var(--nb-muted)' }}>
+                      Full English explanations.
                     </span>
                   </button>
                 </div>
               </div>
 
-              <div className="nb-stack" style={{ gap: 10 }}>
-                <span style={{ fontSize: '0.85rem', fontWeight: 600 }}>Speaking Audio Privacy</span>
+              <div className="nb-stack-sm">
+                <span style={{ fontSize: '0.86rem', fontWeight: 600 }}>Speaking audio privacy</span>
                 <div className="nb-choice-grid">
                   <button
                     type="button"
@@ -197,8 +245,8 @@ export const OnboardingPage: React.FC = () => {
                     onClick={() => setAudioStorage('local_only')}
                   >
                     <strong>Local device only</strong>
-                    <span style={{ fontSize: '0.82rem', color: 'var(--nb-muted)' }}>
-                      Stays inside your browser, zero cloud upload.
+                    <span style={{ fontSize: '0.8rem', color: 'var(--nb-muted)' }}>
+                      Recordings stay only on your device.
                     </span>
                   </button>
                   <button
@@ -208,8 +256,8 @@ export const OnboardingPage: React.FC = () => {
                     onClick={() => setAudioStorage('cloud_opt_in')}
                   >
                     <strong>Private cloud sync</strong>
-                    <span style={{ fontSize: '0.82rem', color: 'var(--nb-muted)' }}>
-                      Opt-in private storage when Supabase is connected.
+                    <span style={{ fontSize: '0.8rem', color: 'var(--nb-muted)' }}>
+                      Opt-in private Supabase storage later.
                     </span>
                   </button>
                 </div>
@@ -217,7 +265,7 @@ export const OnboardingPage: React.FC = () => {
             </>
           )}
 
-          <div className="nb-row-between" style={{ paddingTop: 8 }}>
+          <div className="nb-row-between" style={{ paddingTop: 6 }}>
             <Button
               variant="ghost"
               disabled={step === 1}
@@ -232,7 +280,7 @@ export const OnboardingPage: React.FC = () => {
               </Button>
             ) : (
               <Button variant="primary" onClick={finish}>
-                <Check size={16} /> Go to Today&apos;s Plan
+                <Check size={16} /> Go to Today
               </Button>
             )}
           </div>

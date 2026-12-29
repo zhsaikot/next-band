@@ -11,7 +11,7 @@ export const BrandMark: React.FC<BrandMarkProps> = ({
   showWordmark = true,
   showTagline = false,
 }) => (
-  <div style={{ display: 'inline-flex', alignItems: 'center', gap: 10 }}>
+  <div style={{ display: 'inline-flex', alignItems: 'center', gap: 9 }}>
     <svg
       width={size}
       height={size}
@@ -20,28 +20,27 @@ export const BrandMark: React.FC<BrandMarkProps> = ({
       xmlns="http://www.w3.org/2000/svg"
       aria-hidden="true"
     >
-      <rect width="36" height="36" rx="10" fill="var(--nb-primary)" />
-      {/* Ascending band-step mark */}
-      <rect x="8" y="21" width="5" height="7" rx="1.5" fill="var(--nb-primary-ink)" fillOpacity="0.65" />
-      <rect x="15.5" y="15" width="5" height="13" rx="1.5" fill="var(--nb-primary-ink)" fillOpacity="0.85" />
-      <rect x="23" y="8" width="5" height="20" rx="1.5" fill="var(--nb-primary-ink)" />
+      {/* 3 ascending emerald-teal bars matching the NextBand UI Kit */}
+      <rect x="4" y="19" width="7.2" height="12" rx="3" fill="#4ADEB5" />
+      <rect x="14.4" y="12.5" width="7.2" height="18.5" rx="3" fill="#1AB88F" />
+      <rect x="24.8" y="5" width="7.2" height="26" rx="3" fill="#06846F" />
     </svg>
     {showWordmark && (
-      <div style={{ display: 'flex', flexDirection: 'column', lineHeight: 1.15 }}>
+      <div style={{ display: 'flex', flexDirection: 'column', lineHeight: 1.12 }}>
         <span
           style={{
             fontWeight: 800,
-            fontSize: size >= 36 ? '1.35rem' : '1.08rem',
-            letterSpacing: '-0.025em',
+            fontSize: size >= 34 ? '1.3rem' : '1.12rem',
+            letterSpacing: '-0.03em',
             color: 'var(--nb-ink)',
           }}
         >
-          Next<span style={{ color: 'var(--nb-primary)' }}>Band</span>
+          NextBand
         </span>
         {showTagline && (
           <span
             style={{
-              fontSize: '0.72rem',
+              fontSize: '0.7rem',
               fontWeight: 500,
               color: 'var(--nb-muted)',
               marginTop: 2,

@@ -32,7 +32,32 @@ export const ReadingPlayerPage: React.FC = () => {
   const [mobilePane, setMobilePane] = useState<'passage' | 'questions'>('passage');
   const [saveStatus, setSaveStatus] = useState<'saved' | 'saving' | 'offline'>('saved');
 
+  // Keep latest mutable state in refs so exit/unmount/beforeunload flush NEVER loses answers
+  const draftStateRef = useRef({ responses, flaggedIds, elapsedSeconds });
+  const submittedRef = useRef(false);
+  const debounceTimerRef = useRef<number | null>(null);
   const questionRefs = useRef<Record<string, HTMLDivElement | null>>({});
+
+  useEffect(() => {
+    draftStateRef.current = { responses, flaggedIds, elapsedSeconds };
+  }, [responses, flaggedIds, elapsedSeconds]);
+
+  const flushDraftNow = () => {
+    if (submittedRef.current) return;
+    if (debounceTimerRef.current !== null) {
+      window.clearTimeout(debounceTimerRef.current);
+      debounceTimerRef.current = null;
+    }
+    const snap = draftStateRef.current;
+    saveDraft({
+      setId: set.id,
+      responses: snap.responses,
+      flaggedIds: snap.flaggedIds,
+      elapsedSeconds: snap.elapsedSeconds,
+      updatedAt: new Date().toISOString(),
+    });
+    setSaveStatus(navigator.onLine ? 'saved' : 'offline');
+  };
 
   // Monotonic elapsed timer
   useEffect(() => {
@@ -42,31 +67,54 @@ export const ReadingPlayerPage: React.FC = () => {
     return () => window.clearInterval(id);
   }, []);
 
-  // Debounced autosave to localStorage
+  // Debounced autosave while editing
   useEffect(() => {
+    if (submittedRef.current) return;
     setSaveStatus('saving');
-    const timeout = window.setTimeout(() => {
-      saveDraft({
-        setId: set.id,
-        responses,
-        flaggedIds,
-        elapsedSeconds,
-        updatedAt: new Date().toISOString(),
-      });
-      setSaveStatus(navigator.onLine ? 'saved' : 'offline');
-    }, 450);
-    return () => window.clearTimeout(timeout);
+    if (debounceTimerRef.current !== null) {
+      window.clearTimeout(debounceTimerRef.current);
+    }
+    debounceTimerRef.current = window.setTimeout(() => {
+      flushDraftNow();
+    }, 400);
+    return () => {
+      if (debounceTimerRef.current !== null) {
+        window.clearTimeout(debounceTimerRef.current);
+      }
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [responses, flaggedIds]);
 
+  // BUG #1 FIX: Flush pending draft synchronously on unmount & tab unload
+  useEffect(() => {
+    const onBeforeUnload = () => flushDraftNow();
+    window.addEventListener('beforeunload', onBeforeUnload);
+    return () => {
+      window.removeEventListener('beforeunload', onBeforeUnload);
+      flushDraftNow();
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const handleExit = () => {
+    flushDraftNow();
+    navigate('/practice');
+  };
+
   const setAnswer = (qId: string, value: string) => {
-    setResponses((prev) => ({ ...prev, [qId]: value }));
+    setResponses((prev) => {
+      const next = { ...prev, [qId]: value };
+      draftStateRef.current = { ...draftStateRef.current, responses: next };
+      return next;
+    });
   };
 
   const toggleFlag = (qId: string) => {
-    setFlaggedIds((prev) =>
-      prev.includes(qId) ? prev.filter((id) => id !== qId) : [...prev, qId],
-    );
+    setFlaggedIds((prev) => {
+      const next = prev.includes(qId) ? prev.filter((id) => id !== qId) : [...prev, qId];
+      draftStateRef.current = { ...draftStateRef.current, flaggedIds: next };
+      return next;
+    });
   };
 
   const jumpToQuestion = (qId: string) => {
@@ -78,8 +126,14 @@ export const ReadingPlayerPage: React.FC = () => {
   };
 
   const handleSubmit = () => {
+    submittedRef.current = true;
+    if (debounceTimerRef.current !== null) {
+      window.clearTimeout(debounceTimerRef.current);
+      debounceTimerRef.current = null;
+    }
+    const snap = draftStateRef.current;
     const attemptId = `att-${Date.now()}`;
-    const result = gradeAttempt(set, responses, elapsedSeconds, attemptId);
+    const result = gradeAttempt(set, snap.responses, snap.elapsedSeconds, attemptId);
     recordAttempt(result);
     navigate(`/results/${attemptId}`);
   };
@@ -94,20 +148,20 @@ export const ReadingPlayerPage: React.FC = () => {
 
   return (
     <div className="nb-exam-shell">
-      {/* Focused Distraction-Free Top Bar */}
+      {/* Crisp, distraction-free plain exam top bar (Board 04) */}
       <header className="nb-exam-header">
         <div className="nb-row" style={{ gap: 10 }}>
           <Button
             variant="ghost"
             size="sm"
-            onClick={() => navigate('/practice')}
-            aria-label="Exit to Practice Hub"
+            onClick={handleExit}
+            aria-label="Save draft and exit to Practice Hub"
           >
             <ArrowLeft size={16} />
             <span>Exit</span>
           </Button>
-          <span style={{ fontWeight: 700, fontSize: '0.96rem' }}>{set.title}</span>
-          <Badge tone="neutral">Practice Mode</Badge>
+          <span style={{ fontWeight: 700, fontSize: '0.96rem' }}>Reading practice</span>
+          <Badge tone="primary">Practice</Badge>
         </div>
 
         <div className="nb-row" style={{ gap: 10 }}>
@@ -142,7 +196,6 @@ export const ReadingPlayerPage: React.FC = () => {
 
       {/* Split-Pane Exam Body */}
       <div className="nb-exam-body">
-        {/* Left Pane: Passage */}
         <section
           className={[
             'nb-pane',
@@ -154,11 +207,11 @@ export const ReadingPlayerPage: React.FC = () => {
           aria-label="Reading passage"
         >
           <div style={{ maxWidth: 660 }}>
-            <Badge tone="skill-reading" style={{ marginBottom: 10 }}>
-              Academic Reading Passage
+            <Badge tone="primary" style={{ marginBottom: 10 }}>
+              Passage
             </Badge>
             <h1 style={{ marginBottom: 6 }}>{set.passage.title}</h1>
-            <p style={{ fontSize: '0.86rem', color: 'var(--nb-muted)', marginBottom: 22 }}>
+            <p style={{ fontSize: '0.84rem', color: 'var(--nb-muted)', marginBottom: 22 }}>
               {set.passage.subtitle} · {set.passage.sourceNote}
             </p>
 
@@ -173,7 +226,6 @@ export const ReadingPlayerPage: React.FC = () => {
           </div>
         </section>
 
-        {/* Right Pane: Questions */}
         <section
           className={['nb-pane', mobilePane === 'passage' ? 'nb-pane-hidden-mobile' : '']
             .filter(Boolean)
@@ -197,14 +249,13 @@ export const ReadingPlayerPage: React.FC = () => {
                   onClick={() => setCurrentQId(q.id)}
                   className="nb-card nb-stack"
                   style={{
-                    borderColor:
-                      currentQId === q.id ? 'var(--nb-accent)' : 'var(--nb-border)',
+                    borderColor: currentQId === q.id ? 'var(--nb-primary)' : 'var(--nb-border)',
                   }}
                 >
                   <div className="nb-row-between">
                     <div className="nb-row" style={{ gap: 8 }}>
                       <Badge tone="primary" className="nb-tabular">
-                        Q{q.position}
+                        Q{q.position} of {set.questions.length}
                       </Badge>
                       <span style={{ fontSize: '0.8rem', color: 'var(--nb-muted)' }}>
                         {q.instruction}
@@ -232,7 +283,7 @@ export const ReadingPlayerPage: React.FC = () => {
                   <p style={{ fontWeight: 600, fontSize: '0.98rem' }}>{q.prompt}</p>
 
                   {q.options ? (
-                    <div className="nb-stack" style={{ gap: 8 }} role="radiogroup" aria-label={`Question ${q.position} options`}>
+                    <div className="nb-stack-sm" role="radiogroup" aria-label={`Question ${q.position} options`}>
                       {q.options.map((opt) => {
                         const selected = value === opt.id;
                         return (
@@ -259,7 +310,7 @@ export const ReadingPlayerPage: React.FC = () => {
                       })}
                     </div>
                   ) : (
-                    <div className="nb-stack" style={{ gap: 6 }}>
+                    <div className="nb-stack-sm">
                       <input
                         type="text"
                         className="nb-text-input"
@@ -268,13 +319,16 @@ export const ReadingPlayerPage: React.FC = () => {
                         onChange={(e) => setAnswer(q.id, e.target.value)}
                         aria-label={`Answer for question ${q.position}`}
                       />
-                      <div className="nb-row-between" style={{ fontSize: '0.8rem' }}>
-                        <span style={{ color: overLimit ? 'var(--nb-danger)' : 'var(--nb-muted)' }}>
-                          {overLimit
-                            ? `Too many words (${words}/${q.maxWords} max)`
-                            : `Words: ${words}${q.maxWords ? ` / ${q.maxWords} max` : ''}`}
-                        </span>
-                      </div>
+                      <span
+                        style={{
+                          fontSize: '0.8rem',
+                          color: overLimit ? 'var(--nb-danger)' : 'var(--nb-muted)',
+                        }}
+                      >
+                        {overLimit
+                          ? `Too many words (${words}/${q.maxWords} max)`
+                          : `Words: ${words}${q.maxWords ? ` / ${q.maxWords} max` : ''}`}
+                      </span>
                     </div>
                   )}
                 </div>
@@ -302,7 +356,7 @@ export const ReadingPlayerPage: React.FC = () => {
             {answeredCount}/{set.questions.length} answered
           </span>
           <Button variant="primary" onClick={handleSubmit}>
-            <Send size={15} /> Submit &amp; See Evidence
+            <Send size={15} /> Submit
           </Button>
         </div>
       </footer>

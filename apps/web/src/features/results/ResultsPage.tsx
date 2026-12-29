@@ -1,167 +1,268 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, CheckCircle2, RotateCcw, XCircle } from 'lucide-react';
-import { ERROR_TAG_LABELS, type ErrorTag } from '@nextband/domain';
-import { Badge, BilingualBlock, Card } from '@nextband/ui';
+import { AlertCircle, ArrowLeft, ArrowRight, CheckCircle2, RotateCcw, XCircle } from 'lucide-react';
+import { ERROR_TAG_LABELS, isDueToday, type ErrorTag } from '@nextband/domain';
+import { Badge, BilingualBlock, Button, Card, EmptyState, SegmentedControl } from '@nextband/ui';
+import { ASSETS_3D } from '../../assets/3d/index.ts';
 import { ORIGINAL_READING_PRACTICE_SET } from '../../fixtures/readingSlice.ts';
+import { LISTENING_PRACTICE_SET } from '../../fixtures/studiosSlice.ts';
 import { useAppStore } from '../../app/store.tsx';
 
 export const ResultsPage: React.FC = () => {
   const { attemptId } = useParams();
-  const { attempts, reviewItems, updateReviewTag, showBn } = useAppStore();
+  const { attempts, reviewItems, updateReviewTag, showBn, profile, updateProfile } = useAppStore();
 
-  const attempt = attempts.find((a) => a.attemptId === attemptId) ?? attempts[0];
+  // BUG #3 FIX: Strictly match attemptId — NEVER fall back to an unrelated recent attempt!
+  const attempt = attemptId ? attempts.find((a) => a.attemptId === attemptId) : undefined;
+  const [selectedQId, setSelectedQId] = useState<string>('');
+
+  useEffect(() => {
+    if (attempt?.items.length) {
+      const firstIncorrect = attempt.items.find((i) => !i.isCorrect);
+      setSelectedQId((firstIncorrect ?? attempt.items[0]).questionId);
+    }
+  }, [attempt?.attemptId]);
 
   if (!attempt) {
     return (
-      <Card className="nb-stack">
-        <h2>No attempt found yet</h2>
-        <p style={{ color: 'var(--nb-muted)' }}>
-          Complete the 5-question Reading drill to view bilingual evidence-linked feedback.
-        </p>
-        <Link to="/practice/reading-delta-01" className="nb-btn nb-btn-primary" style={{ alignSelf: 'flex-start' }}>
-          Start Reading Drill
-        </Link>
-      </Card>
+      <div className="nb-stack-lg" style={{ maxWidth: 640, margin: '0 auto' }}>
+        <EmptyState
+          icon={<AlertCircle size={26} />}
+          title="Result not found"
+          description={
+            attemptId
+              ? `We could not find a saved attempt with ID "${attemptId}". It may have been cleared or the link may be invalid.`
+              : 'No attempt ID was provided.'
+          }
+          action={
+            <div className="nb-row" style={{ justifyContent: 'center' }}>
+              <Link to="/progress" className="nb-btn nb-btn-primary nb-btn-sm">
+                View Progress History
+              </Link>
+              <Link to="/practice" className="nb-btn nb-btn-secondary nb-btn-sm">
+                Open Practice Hub
+              </Link>
+            </div>
+          }
+        />
+      </div>
     );
   }
 
-  const questionMap = new Map(ORIGINAL_READING_PRACTICE_SET.questions.map((q) => [q.id, q]));
-  const mins = Math.floor(attempt.elapsedSeconds / 60);
-  const secs = attempt.elapsedSeconds % 60;
+  const allSets = [ORIGINAL_READING_PRACTICE_SET, LISTENING_PRACTICE_SET];
+  const matchedSet = allSets.find((s) => s.id === attempt.setId) ?? ORIGINAL_READING_PRACTICE_SET;
+  const questionMap = new Map(matchedSet.questions.map((q) => [q.id, q]));
+
+  const selectedItem =
+    attempt.items.find((i) => i.questionId === selectedQId) ?? attempt.items[0];
+  const selectedQ = questionMap.get(selectedItem.questionId);
+  const linkedReview = reviewItems.find(
+    (r) => r.questionId === selectedItem.questionId && r.setId === attempt.setId,
+  );
+  const dueCount = reviewItems.filter((r) => isDueToday(r)).length;
 
   return (
     <div className="nb-stack-lg">
       <div className="nb-row-between">
-        <Link to="/today" className="nb-btn nb-btn-ghost nb-btn-sm">
-          <ArrowLeft size={15} /> Back to Today
-        </Link>
-        <Link to="/review" className="nb-btn nb-btn-secondary nb-btn-sm">
-          <RotateCcw size={14} /> Open Mistake Notebook
-        </Link>
+        <div className="nb-row" style={{ gap: 10 }}>
+          <Link to="/today" className="nb-btn nb-btn-ghost nb-btn-sm">
+            <ArrowLeft size={15} /> Today
+          </Link>
+          <Badge tone="primary">
+            {attempt.track === 'academic' ? 'Academic' : 'General Training'} · {attempt.skill}
+          </Badge>
+        </div>
+        <SegmentedControl
+          ariaLabel="Explanation language"
+          value={profile.language === 'en' ? 'en' : 'bilingual'}
+          onChange={(v) => updateProfile({ language: v })}
+          options={[
+            { value: 'bilingual', label: 'EN + BN' },
+            { value: 'en', label: 'EN' },
+          ]}
+        />
       </div>
 
-      {/* Honest Score Summary */}
-      <Card tone="hero" className="nb-stack">
-        <div className="nb-row-between">
-          <Badge tone="neutral" style={{ background: 'rgba(255,255,255,0.18)', color: '#fff' }}>
-            {attempt.mode === 'practice' ? 'Practice Drill (5 Q)' : 'Full Timed Mock'}
-          </Badge>
-          <span className="nb-tabular" style={{ fontSize: '0.88rem', opacity: 0.9 }}>
-            Time: {mins}m {secs}s
-          </span>
-        </div>
-
-        <div className="nb-row-between" style={{ alignItems: 'flex-end' }}>
-          <div>
-            <div className="nb-tabular" style={{ fontSize: '2.5rem', fontWeight: 800, lineHeight: 1.1 }}>
-              {attempt.rawScore}/{attempt.totalQuestions}
+      {/* Mint Result Summary Banner (Board 09) */}
+      <section className="nb-hero-banner" style={{ padding: '22px 28px' }}>
+        <div className="nb-row" style={{ gap: 22 }}>
+          <div className="nb-stack-sm" style={{ gap: 4 }}>
+            <div className="nb-row" style={{ gap: 10 }}>
+              <CheckCircle2 size={24} color="var(--nb-success)" />
+              <span className="nb-tabular" style={{ fontSize: '1.85rem', fontWeight: 800 }}>
+                {attempt.rawScore} / {attempt.totalQuestions} correct
+              </span>
             </div>
-            <p style={{ opacity: 0.9, marginTop: 4 }}>
-              Accuracy: <strong className="nb-tabular">{attempt.accuracyPercent}%</strong> ·{' '}
-              {attempt.setTitle}
+            <p style={{ fontSize: '0.9rem', color: 'var(--nb-muted)' }}>
+              {attempt.setTitle} ·{' '}
+              {attempt.estimatedBand !== null
+                ? `Estimated Band ${attempt.estimatedBand}`
+                : 'Band not assessed (short drill)'}
             </p>
           </div>
+          <img
+            src={attempt.skill === 'listening' ? ASSETS_3D.listening : ASSETS_3D.reading}
+            alt=""
+            width={76}
+            height={76}
+            style={{ width: 76, height: 76, objectFit: 'contain' }}
+          />
+        </div>
 
-          <div style={{ textAlign: 'right' }}>
-            <div style={{ fontSize: '0.78rem', opacity: 0.8 }}>Estimated Band</div>
-            <div style={{ fontWeight: 700, fontSize: '1.05rem' }}>
-              {attempt.estimatedBand !== null ? `Band ${attempt.estimatedBand}` : 'Not assessed (short drill)'}
-            </div>
+        <div style={{ textAlign: 'right' }}>
+          <div style={{ fontSize: '0.82rem', fontWeight: 600, color: 'var(--nb-muted)' }}>
+            Accuracy
+          </div>
+          <div className="nb-tabular" style={{ fontSize: '2.1rem', fontWeight: 800 }}>
+            {attempt.accuracyPercent}%
           </div>
         </div>
-      </Card>
+      </section>
 
-      {/* Evidence-Linked Question Breakdown */}
-      <div className="nb-stack">
-        <h2>Evidence-Linked Review</h2>
-        {attempt.items.map((item) => {
-          const q = questionMap.get(item.questionId);
-          const linkedReview = reviewItems.find(
-            (r) => r.questionId === item.questionId && r.setId === attempt.setId,
-          );
-
-          return (
-            <Card key={item.questionId} className="nb-stack">
-              <div className="nb-row-between">
-                <div className="nb-row" style={{ gap: 8 }}>
-                  <Badge tone="neutral" className="nb-tabular">
-                    Q{item.position}
+      {/* 3-Column Evidence Breakdown (Board 09) */}
+      <div className="nb-results-grid">
+        {/* Left: Question list */}
+        <Card className="nb-stack-sm">
+          <h3>Questions</h3>
+          {attempt.items.map((item) => {
+            const active = item.questionId === selectedItem.questionId;
+            return (
+              <button
+                key={item.questionId}
+                type="button"
+                className={['nb-result-qitem', active ? 'nb-result-qitem-active' : '']
+                  .filter(Boolean)
+                  .join(' ')}
+                onClick={() => setSelectedQId(item.questionId)}
+              >
+                <span className="nb-tabular">Q{item.position}</span>
+                {item.isCorrect ? (
+                  <Badge tone="success">
+                    <CheckCircle2 size={12} /> Correct
                   </Badge>
-                  {item.isCorrect ? (
-                    <Badge tone="success">
-                      <CheckCircle2 size={13} /> Correct
-                    </Badge>
-                  ) : item.isSkipped ? (
-                    <Badge tone="warning">Skipped</Badge>
-                  ) : (
-                    <Badge tone="danger">
-                      <XCircle size={13} /> Incorrect
-                    </Badge>
-                  )}
-                </div>
-
-                {!item.isCorrect && linkedReview && (
-                  <Badge tone="warning">Queued for SRS Retry</Badge>
+                ) : (
+                  <Badge tone="warning">
+                    <XCircle size={12} /> Review
+                  </Badge>
                 )}
-              </div>
+              </button>
+            );
+          })}
+        </Card>
 
-              <p style={{ fontWeight: 600 }}>{q?.prompt}</p>
+        {/* Center: Explanation & Evidence */}
+        <Card className="nb-stack">
+          <div className="nb-row-between">
+            <h2>Explanation · Q{selectedItem.position}</h2>
+            <Badge tone={selectedItem.isCorrect ? 'success' : 'warning'}>
+              {selectedItem.isCorrect ? 'Correct' : selectedItem.isSkipped ? 'Skipped' : 'Needs review'}
+            </Badge>
+          </div>
 
-              <div className="nb-row" style={{ fontSize: '0.88rem', gap: 16 }}>
-                <span>
-                  Your answer:{' '}
-                  <strong>{item.userAnswer || '(blank)'}</strong>
-                </span>
-                <span>
-                  Accepted:{' '}
-                  <strong style={{ color: 'var(--nb-success)' }}>
-                    {item.acceptedAnswers.join(' / ')}
-                  </strong>
-                </span>
-              </div>
+          <p style={{ fontWeight: 600 }}>{selectedQ?.prompt}</p>
 
-              <div className="nb-evidence-quote">
-                <strong style={{ fontFamily: "'Manrope', sans-serif", fontSize: '0.78rem', display: 'block', marginBottom: 4 }}>
-                  Passage Evidence · Paragraph {item.evidenceParagraph}
-                </strong>
-                &ldquo;{item.evidenceQuote}&rdquo;
-              </div>
+          <div
+            style={{
+              padding: 12,
+              borderRadius: 'var(--nb-radius-sm)',
+              background: selectedItem.isCorrect
+                ? 'var(--nb-success-bg)'
+                : 'var(--nb-skill-writing-bg)',
+            }}
+          >
+            <div style={{ fontSize: '0.76rem', color: 'var(--nb-muted)', fontWeight: 600 }}>
+              Your answer
+            </div>
+            <strong>{selectedItem.userAnswer || '(blank)'}</strong>
+          </div>
 
-              <BilingualBlock
-                en={item.rationaleEn}
-                bn={item.rationaleBn}
-                showBn={showBn}
-              />
+          <div
+            style={{
+              padding: 12,
+              borderRadius: 'var(--nb-radius-sm)',
+              background: 'var(--nb-success-bg)',
+            }}
+          >
+            <div style={{ fontSize: '0.76rem', color: 'var(--nb-success)', fontWeight: 600 }}>
+              Correct answer
+            </div>
+            <strong>{selectedItem.acceptedAnswers.join(' / ')}</strong>
+          </div>
 
-              {showBn && item.distractorNoteBn && (
-                <p className="nb-bn" lang="bn" style={{ fontSize: '0.86rem', color: 'var(--nb-warning)' }}>
-                  💡 {item.distractorNoteBn}
-                </p>
-              )}
+          <div className="nb-evidence-quote">
+            <strong style={{ fontFamily: "'Manrope', sans-serif", fontSize: '0.78rem', display: 'block', marginBottom: 4 }}>
+              Evidence · {attempt.skill === 'listening' ? 'Timestamp' : 'Paragraph'} {selectedItem.evidenceParagraph}
+            </strong>
+            &ldquo;{selectedItem.evidenceQuote}&rdquo;
+          </div>
 
-              {!item.isCorrect && linkedReview && (
-                <div className="nb-row" style={{ gap: 8, paddingTop: 6 }}>
-                  <span style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--nb-muted)' }}>
-                    Error tag:
-                  </span>
-                  <select
-                    className="nb-text-input"
-                    style={{ width: 'auto', minHeight: 36, padding: '4px 10px', fontSize: '0.84rem' }}
-                    value={linkedReview.errorTag}
-                    onChange={(e) => updateReviewTag(linkedReview.id, e.target.value as ErrorTag)}
-                  >
-                    {(Object.keys(ERROR_TAG_LABELS) as ErrorTag[]).map((tag) => (
-                      <option key={tag} value={tag}>
-                        {ERROR_TAG_LABELS[tag].en}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-              )}
-            </Card>
-          );
-        })}
+          <BilingualBlock
+            en={selectedItem.rationaleEn}
+            bn={selectedItem.rationaleBn}
+            showBn={showBn}
+          />
+
+          {!selectedItem.isCorrect && linkedReview && (
+            <div className="nb-row" style={{ gap: 8 }}>
+              <span style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--nb-muted)' }}>
+                Error tag:
+              </span>
+              <select
+                className="nb-text-input"
+                style={{ width: 'auto', minHeight: 36, padding: '4px 10px', fontSize: '0.84rem' }}
+                value={linkedReview.errorTag}
+                onChange={(e) => updateReviewTag(linkedReview.id, e.target.value as ErrorTag)}
+              >
+                {(Object.keys(ERROR_TAG_LABELS) as ErrorTag[]).map((tag) => (
+                  <option key={tag} value={tag}>
+                    {ERROR_TAG_LABELS[tag].en}
+                  </option>
+                ))}
+              </select>
+            </div>
+          )}
+
+          <div className="nb-row">
+            <Link to="/review" className="nb-btn nb-btn-secondary nb-btn-sm">
+              <RotateCcw size={14} /> Mistake Notebook
+            </Link>
+            <Button
+              variant="primary"
+              size="sm"
+              onClick={() => window.history.back()}
+            >
+              Try again
+            </Button>
+          </div>
+        </Card>
+
+        {/* Right: Review Due & Next Practice */}
+        <aside className="nb-stack">
+          <Card className="nb-stack-sm">
+            <h3>{dueCount} review{dueCount === 1 ? '' : 's'} due</h3>
+            <p style={{ fontSize: '0.84rem', color: 'var(--nb-muted)' }}>
+              Missed items are automatically queued for spaced repetition retry.
+            </p>
+            <Link to="/review" className="nb-btn nb-btn-primary nb-btn-sm" style={{ marginTop: 4 }}>
+              Review now <ArrowRight size={14} />
+            </Link>
+          </Card>
+
+          <Card className="nb-stack-sm" style={{ alignItems: 'center', textAlign: 'center' }}>
+            <strong style={{ alignSelf: 'flex-start' }}>Next practice</strong>
+            <img
+              src={ASSETS_3D.listening}
+              alt=""
+              width={60}
+              height={60}
+              style={{ width: 60, height: 60, objectFit: 'contain' }}
+            />
+            <span style={{ fontSize: '0.86rem', fontWeight: 600 }}>Listening Part 1 Form</span>
+            <Link to="/listening" className="nb-btn nb-btn-primary nb-btn-sm" style={{ width: '100%' }}>
+              Start practice <ArrowRight size={14} />
+            </Link>
+          </Card>
+        </aside>
       </div>
     </div>
   );

@@ -2,231 +2,274 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
+  CalendarDays,
   CheckCircle2,
+  ClipboardCheck,
   Clock,
-  Flame,
+  Mic,
   RotateCcw,
-  Sparkles,
 } from 'lucide-react';
 import { buildDailyPlan, isDueToday } from '@nextband/domain';
 import { Badge, Card } from '@nextband/ui';
+import { ASSETS_3D } from '../../assets/3d/index.ts';
+import { StudyCalendar, TargetRing } from '../../components/StudyWidgets.tsx';
 import { useAppStore } from '../../app/store.tsx';
 
 export const TodayPage: React.FC = () => {
   const {
     profile,
-    completedLessonIds,
     attempts,
     reviewItems,
+    dailyLogs,
     studyMinutesToday,
+    completedTaskIdsToday,
     showBn,
   } = useAppStore();
 
   const dueMistakes = reviewItems.filter((item) => isDueToday(item)).length;
-  const readingAttempts = attempts.filter((a) => a.skill === 'reading');
-  const latestReading = readingAttempts[0];
-
   const tasks = buildDailyPlan({
     dailyMinutes: profile.dailyMinutes,
     dueReviewCount: dueMistakes,
-    completedLessonIds,
-    hasReadingAttempt: readingAttempts.length > 0,
+    completedTaskIdsToday,
   });
 
-  const nextTask = tasks.find((t) => !t.completed) ?? tasks[tasks.length - 1];
-  const completedCount = tasks.filter((t) => t.completed).length;
+  const nextTask = tasks.find((t) => !t.completed) ?? tasks[0];
+  const latestReading = attempts.find((a) => a.skill === 'reading');
 
-  const dhakaDate = new Intl.DateTimeFormat('en-GB', {
-    timeZone: 'Asia/Dhaka',
-    weekday: 'long',
-    day: 'numeric',
-    month: 'short',
-  }).format(new Date());
+  const skillCards = [
+    {
+      title: 'Listening',
+      desc: 'Build listening accuracy with form tasks.',
+      img: ASSETS_3D.listening,
+      cls: 'nb-skill-listening-card',
+      to: '/listening',
+    },
+    {
+      title: 'Reading',
+      desc: 'Improve reading speed and evidence skills.',
+      img: ASSETS_3D.reading,
+      cls: 'nb-skill-reading-card',
+      to: '/practice/reading-delta-01',
+    },
+    {
+      title: 'Writing',
+      desc: 'Plan, write and self-review responses.',
+      img: ASSETS_3D.writing,
+      cls: 'nb-skill-writing-card',
+      to: '/writing',
+    },
+    {
+      title: 'Speaking',
+      desc: 'Practice fluency with prep & record timers.',
+      img: ASSETS_3D.speaking,
+      cls: 'nb-skill-speaking-card',
+      to: '/speaking',
+    },
+  ];
 
   return (
     <div className="nb-stack-lg">
       {/* Header */}
       <div className="nb-row-between">
-        <div className="nb-stack" style={{ gap: 4 }}>
-          <span style={{ fontSize: '0.84rem', fontWeight: 600, color: 'var(--nb-muted)' }}>
-            {dhakaDate} · Asia/Dhaka
-          </span>
-          <h1>Today&apos;s Command Center</h1>
-        </div>
-        <div className="nb-row" style={{ gap: 8 }}>
-          <Badge tone="neutral" className="nb-tabular">
-            <Clock size={13} /> {studyMinutesToday}/{profile.dailyMinutes} min today
-          </Badge>
-          <Badge tone="primary" className="nb-tabular">
-            <Flame size={13} /> {studyMinutesToday > 0 ? 'Active today' : 'Ready to start'}
-          </Badge>
+        <div className="nb-stack-sm" style={{ gap: 4 }}>
+          <h1>Ready for your next band?</h1>
+          <div className="nb-row" style={{ gap: 8 }}>
+            <span style={{ fontSize: '0.9rem', color: 'var(--nb-muted)' }}>Your study plan</span>
+            <Badge tone="primary">
+              {profile.track === 'academic' ? 'Academic' : 'General Training'}
+              {profile.targetBand ? ` · Target ${profile.targetBand.toFixed(1)}` : ''}
+            </Badge>
+          </div>
         </div>
       </div>
 
       <div className="nb-today-grid">
-        {/* Left Main Column */}
+        {/* Main Column */}
         <div className="nb-stack-lg">
-          {/* Hero Next Step */}
-          <Card tone="hero" className="nb-stack">
-            <div className="nb-row-between">
-              <span
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: 6,
-                  fontSize: '0.82rem',
-                  fontWeight: 700,
-                  textTransform: 'uppercase',
-                  letterSpacing: '0.05em',
-                  opacity: 0.9,
-                }}
-              >
-                <Sparkles size={14} /> Recommended Next Step
+          {/* Mint Hero Banner */}
+          <section className="nb-hero-banner">
+            <div className="nb-stack" style={{ gap: 12 }}>
+              <span style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--nb-primary)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                Your plan for today
               </span>
-              <span className="nb-tabular" style={{ fontSize: '0.85rem', fontWeight: 600, opacity: 0.9 }}>
-                ~{nextTask.minutes} min
-              </span>
-            </div>
-
-            <div className="nb-stack" style={{ gap: 6 }}>
-              <h2 style={{ fontSize: '1.35rem', color: 'inherit' }}>{nextTask.labelEn}</h2>
+              <h2 style={{ fontSize: '1.55rem', letterSpacing: '-0.02em' }}>
+                {nextTask.labelEn}
+              </h2>
               {showBn && (
-                <p className="nb-bn" lang="bn" style={{ fontSize: '0.96rem', opacity: 0.92 }}>
+                <p className="nb-bn" lang="bn" style={{ fontSize: '0.93rem', color: 'var(--nb-muted)' }}>
                   {nextTask.reasonBn}
                 </p>
               )}
+
+              <div>
+                <Link to={nextTask.route} className="nb-btn nb-btn-primary">
+                  {nextTask.kind === 'practice' ? 'Continue Reading' : 'Start Next Step'}
+                  <ArrowRight size={16} aria-hidden="true" />
+                </Link>
+              </div>
+
+              <div className="nb-row" style={{ gap: 20, paddingTop: 4, fontSize: '0.88rem' }}>
+                <span className="nb-row nb-tabular" style={{ gap: 6, fontWeight: 600 }}>
+                  <Clock size={16} color="var(--nb-primary)" />
+                  {studyMinutesToday} / {profile.dailyMinutes} min today
+                </span>
+                <span className="nb-row nb-tabular" style={{ gap: 6, fontWeight: 600 }}>
+                  <CalendarDays size={16} color="var(--nb-primary)" />
+                  {dueMistakes} review{dueMistakes === 1 ? '' : 's'} due
+                </span>
+              </div>
             </div>
 
-            <div>
-              <Link to={nextTask.route} className="nb-btn nb-btn-inverted">
-                {nextTask.completed ? 'Review Again' : 'Start Now'}
-                <ArrowRight size={16} />
-              </Link>
-            </div>
-          </Card>
+            <img
+              src={ASSETS_3D.targetJourney}
+              alt=""
+              width={185}
+              height={185}
+              className="nb-hero-art"
+            />
+          </section>
 
-          {/* Daily Study Split */}
-          <Card className="nb-stack">
-            <div className="nb-row-between">
-              <h2>Today&apos;s {profile.dailyMinutes}-Minute Plan</h2>
-              <Badge tone="neutral" className="nb-tabular">
-                {completedCount}/{tasks.length} done
-              </Badge>
-            </div>
-
-            <div className="nb-progress-track" aria-hidden="true">
-              <div
-                className="nb-progress-fill"
-                style={{ width: `${(completedCount / tasks.length) * 100}%` }}
-              />
+          {/* Learn & Practice 4 Pastel Skill Cards */}
+          <section className="nb-stack-sm" style={{ gap: 12 }}>
+            <div className="nb-row" style={{ gap: 10 }}>
+              <h2>Learn &amp; Practice</h2>
+              <span style={{ fontSize: '0.86rem', color: 'var(--nb-muted)' }}>
+                Build all four IELTS skills with focused practice.
+              </span>
             </div>
 
-            <div className="nb-stack" style={{ gap: 10 }}>
-              {tasks.map((task) => (
-                <Link key={task.id} to={task.route} className="nb-task-item">
-                  <div className="nb-stack" style={{ gap: 4 }}>
-                    <div className="nb-row" style={{ gap: 8 }}>
-                      <CheckCircle2
-                        size={17}
-                        color={task.completed ? 'var(--nb-success)' : 'var(--nb-subtle)'}
-                      />
-                      <span
-                        style={{
-                          fontWeight: 600,
-                          textDecoration: task.completed ? 'line-through' : 'none',
-                          color: task.completed ? 'var(--nb-muted)' : 'var(--nb-ink)',
-                        }}
-                      >
-                        {task.labelEn}
-                      </span>
-                    </div>
-                    {showBn && (
-                      <span
-                        className="nb-bn"
-                        lang="bn"
-                        style={{ fontSize: '0.86rem', color: 'var(--nb-muted)', paddingLeft: 25 }}
-                      >
-                        {task.labelBn}
-                      </span>
-                    )}
+            <div className="nb-skill-grid">
+              {skillCards.map((skill) => (
+                <Link key={skill.title} to={skill.to} className={`nb-skill-card ${skill.cls}`}>
+                  <img src={skill.img} alt="" width={62} height={62} className="nb-skill-art" />
+                  <div className="nb-stack-sm" style={{ gap: 3 }}>
+                    <h3 style={{ fontSize: '1rem' }}>{skill.title}</h3>
+                    <p style={{ fontSize: '0.8rem', color: 'var(--nb-muted)', lineHeight: 1.38 }}>
+                      {skill.desc}
+                    </p>
                   </div>
-                  <Badge tone="neutral" className="nb-tabular">
-                    {task.minutes}m
-                  </Badge>
+                  <span style={{ alignSelf: 'flex-end', color: 'var(--nb-ink-secondary)' }}>
+                    <ArrowRight size={15} aria-hidden="true" />
+                  </span>
                 </Link>
               ))}
             </div>
+          </section>
 
-            <p className="nb-disclaimer">
-              Missed a day? Your plan adjusts gently with zero penalty or lost streak pressure.
-            </p>
-          </Card>
+          {/* Next Steps Checklist */}
+          <section className="nb-stack-sm" style={{ gap: 10 }}>
+            <div className="nb-row-between">
+              <h2>Next steps</h2>
+              <Badge tone="neutral" className="nb-tabular">
+                {tasks.filter((t) => t.completed).length}/{tasks.length} done today
+              </Badge>
+            </div>
+            <div className="nb-stack-sm" style={{ gap: 8 }}>
+              <Link to="/review" className="nb-task-item">
+                <div className="nb-row" style={{ gap: 12 }}>
+                  <Badge tone="skill-listening" style={{ padding: 9, borderRadius: 10 }}>
+                    <RotateCcw size={17} />
+                  </Badge>
+                  <div>
+                    <div style={{ fontWeight: 700, fontSize: '0.94rem' }}>Review mistakes</div>
+                    <div style={{ fontSize: '0.82rem', color: 'var(--nb-muted)' }}>
+                      {dueMistakes > 0
+                        ? `${dueMistakes} question${dueMistakes > 1 ? 's' : ''} ready for spaced retry.`
+                        : 'Revisit missed questions and learn the right approach.'}
+                    </div>
+                  </div>
+                </div>
+                <ArrowRight size={16} color="var(--nb-muted)" />
+              </Link>
+
+              <Link to="/mock" className="nb-task-item">
+                <div className="nb-row" style={{ gap: 12 }}>
+                  <Badge tone="skill-reading" style={{ padding: 9, borderRadius: 10 }}>
+                    <ClipboardCheck size={17} />
+                  </Badge>
+                  <div>
+                    <div style={{ fontWeight: 700, fontSize: '0.94rem' }}>Timed mock exams</div>
+                    <div style={{ fontSize: '0.82rem', color: 'var(--nb-muted)' }}>
+                      Preview section formats and check audio before starting.
+                    </div>
+                  </div>
+                </div>
+                <ArrowRight size={16} color="var(--nb-muted)" />
+              </Link>
+
+              <Link to="/speaking" className="nb-task-item">
+                <div className="nb-row" style={{ gap: 12 }}>
+                  <Badge tone="skill-speaking" style={{ padding: 9, borderRadius: 10 }}>
+                    <Mic size={17} />
+                  </Badge>
+                  <div>
+                    <div style={{ fontWeight: 700, fontSize: '0.94rem' }}>Speaking practice</div>
+                    <div style={{ fontSize: '0.82rem', color: 'var(--nb-muted)' }}>
+                      Guided Part 1–3 prompts with local recording &amp; self-review.
+                    </div>
+                  </div>
+                </div>
+                <ArrowRight size={16} color="var(--nb-muted)" />
+              </Link>
+
+              {tasks.map((task) =>
+                task.completed ? (
+                  <div key={task.id} className="nb-task-item" style={{ opacity: 0.72 }}>
+                    <span className="nb-row" style={{ gap: 8, fontSize: '0.86rem' }}>
+                      <CheckCircle2 size={16} color="var(--nb-success)" />
+                      <span>Completed today: {task.labelEn}</span>
+                    </span>
+                    <Badge tone="success">Done</Badge>
+                  </div>
+                ) : null,
+              )}
+            </div>
+          </section>
         </div>
 
         {/* Right Summary Rail */}
-        <div className="nb-stack">
-          <Card className="nb-stack">
-            <div className="nb-row-between">
-              <h3>Due Review Queue</h3>
-              <Badge tone={dueMistakes > 0 ? 'warning' : 'success'} className="nb-tabular">
-                {dueMistakes} due
-              </Badge>
-            </div>
-            <p style={{ fontSize: '0.9rem', color: 'var(--nb-muted)' }}>
-              {dueMistakes > 0
-                ? 'Errors you queued from Reading practice are ready for spaced retry.'
-                : 'No overdue mistake items right now. Complete a drill or review vocabulary.'}
-            </p>
-            <Link to="/review" className="nb-btn nb-btn-secondary nb-btn-sm" style={{ alignSelf: 'flex-start' }}>
-              <RotateCcw size={14} /> Open Review Hub
-            </Link>
+        <aside className="nb-stack">
+          <Card className="nb-stack" style={{ alignItems: 'center', textAlign: 'center' }}>
+            <h3 style={{ alignSelf: 'flex-start' }}>Your target</h3>
+            <TargetRing
+              targetBand={profile.targetBand}
+              assessedLabel={
+                latestReading
+                  ? `Reading drill: ${latestReading.accuracyPercent}%`
+                  : 'Not assessed yet'
+              }
+            />
           </Card>
 
-          <Card className="nb-stack">
-            <div className="nb-row-between">
-              <h3>Skill Evidence Snapshot</h3>
-              <Badge tone="neutral">Honest mode</Badge>
-            </div>
-            <p style={{ fontSize: '0.82rem', color: 'var(--nb-subtle)' }}>
-              Overall band stays &ldquo;Not assessed&rdquo; until complete comparable data exists.
-            </p>
+          <Card>
+            <StudyCalendar dailyLogs={dailyLogs} />
+          </Card>
 
-            {/* Reading */}
-            <div className="nb-stack" style={{ gap: 5 }}>
-              <div className="nb-row-between" style={{ fontSize: '0.88rem' }}>
-                <span style={{ fontWeight: 600 }}>Reading (Practice)</span>
-                <span className="nb-tabular" style={{ color: 'var(--nb-muted)' }}>
-                  {latestReading
-                    ? `${latestReading.rawScore}/${latestReading.totalQuestions} (${latestReading.accuracyPercent}%)`
-                    : 'Not assessed'}
+          <Card style={{ background: 'var(--nb-surface-mint)' }} className="nb-stack-sm">
+            <div className="nb-row" style={{ gap: 10 }}>
+              <img
+                src={ASSETS_3D.aiCoach}
+                alt=""
+                width={42}
+                height={42}
+                style={{ width: 42, height: 42, objectFit: 'contain' }}
+              />
+              <div>
+                <h3 style={{ fontSize: '0.96rem' }}>AI Coach</h3>
+                <span style={{ fontSize: '0.78rem', color: 'var(--nb-muted)' }}>
+                  Free core practice guide
                 </span>
               </div>
-              <div
-                className={`nb-progress-track ${!latestReading ? 'nb-progress-unassessed' : ''}`}
-              >
-                {latestReading && (
-                  <div
-                    className="nb-progress-fill"
-                    style={{ width: `${latestReading.accuracyPercent}%` }}
-                  />
-                )}
-              </div>
             </div>
-
-            {/* Other 3 skills explicitly unassessed */}
-            {['Listening', 'Writing', 'Speaking'].map((skill) => (
-              <div key={skill} className="nb-stack" style={{ gap: 5 }}>
-                <div className="nb-row-between" style={{ fontSize: '0.88rem' }}>
-                  <span style={{ fontWeight: 600 }}>{skill}</span>
-                  <span style={{ fontSize: '0.82rem', color: 'var(--nb-subtle)' }}>
-                    Not assessed yet
-                  </span>
-                </div>
-                <div className="nb-progress-track nb-progress-unassessed" />
-              </div>
-            ))}
+            <p style={{ fontSize: '0.84rem', color: 'var(--nb-ink-secondary)' }}>
+              Get bilingual explanations for your real mistakes, writing checklists, and speaking
+              prompts.
+            </p>
+            <Link to="/ai-coach" className="nb-btn nb-btn-primary nb-btn-sm" style={{ marginTop: 4 }}>
+              Practice a conversation <ArrowRight size={14} />
+            </Link>
           </Card>
-        </div>
+        </aside>
       </div>
     </div>
   );

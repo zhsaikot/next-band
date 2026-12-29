@@ -1,6 +1,7 @@
-import React, { createContext, useContext, useEffect, useState } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import {
   addDaysIso,
+  getDhakaDateKey,
   nextSrsInterval,
   type AttemptResult,
   type ErrorTag,
@@ -23,6 +24,20 @@ export interface ActiveDraft {
   updatedAt: string;
 }
 
+export interface DailyLogEntry {
+  minutes: number;
+  completedTaskIds: string[];
+}
+
+export interface WritingDraftRecord {
+  taskId: string;
+  outline: string;
+  text: string;
+  updatedAt: string;
+  submitted: boolean;
+  selfChecks: string[];
+}
+
 interface PersistedState {
   profile: UserProfile;
   completedLessonIds: string[];
@@ -30,7 +45,12 @@ interface PersistedState {
   activeDraft: ActiveDraft | null;
   reviewItems: ReviewItem[];
   vocabCards: VocabCard[];
-  studyMinutesToday: number;
+  /** Keyed by Asia/Dhaka YYYY-MM-DD date so daily counters reset cleanly without losing history. */
+  dailyLogs: Record<string, DailyLogEntry>;
+  writingDrafts: Record<string, WritingDraftRecord>;
+  speakingSessionCount: number;
+  /** Legacy field preserved during migration only */
+  studyMinutesToday?: number;
 }
 
 const DEFAULT_PROFILE: UserProfile = {
@@ -54,7 +74,9 @@ const DEFAULT_STATE: PersistedState = {
   activeDraft: null,
   reviewItems: [],
   vocabCards: INITIAL_VOCAB_CARDS,
-  studyMinutesToday: 0,
+  dailyLogs: {},
+  writingDrafts: {},
+  speakingSessionCount: 0,
 };
 
 function loadState(): PersistedState {
@@ -62,26 +84,58 @@ function loadState(): PersistedState {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return DEFAULT_STATE;
     const parsed = JSON.parse(raw) as Partial<PersistedState>;
+    const todayKey = getDhakaDateKey();
+    const dailyLogs = { ...(parsed.dailyLogs ?? {}) };
+
+    // Migrate legacy studyMinutesToday into today's Dhaka log only if dailyLogs is empty
+    if (
+      Object.keys(dailyLogs).length === 0 &&
+      typeof parsed.studyMinutesToday === 'number' &&
+      parsed.studyMinutesToday > 0
+    ) {
+      dailyLogs[todayKey] = {
+        minutes: parsed.studyMinutesToday,
+        completedTaskIds: [],
+      };
+    }
+
     return {
       ...DEFAULT_STATE,
       ...parsed,
       profile: { ...DEFAULT_PROFILE, ...(parsed.profile ?? {}) },
+      dailyLogs,
+      writingDrafts: parsed.writingDrafts ?? {},
+      speakingSessionCount: parsed.speakingSessionCount ?? 0,
     };
   } catch {
     return DEFAULT_STATE;
   }
 }
 
+function persistStateImmediate(next: PersistedState) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+  } catch {
+    // Ignore storage quota errors in restricted environments
+  }
+}
+
 interface AppStoreContextValue extends PersistedState {
+  todayKey: string;
+  studyMinutesToday: number;
+  completedTaskIdsToday: string[];
   showBn: boolean;
   updateProfile: (patch: Partial<UserProfile>) => void;
   toggleTheme: () => void;
   completeLesson: (lessonId: string, minutes: number) => void;
+  logMinutesToday: (minutes: number, taskId?: string) => void;
   saveDraft: (draft: ActiveDraft | null) => void;
   recordAttempt: (result: AttemptResult) => void;
   updateReviewTag: (reviewId: string, errorTag: ErrorTag) => void;
   completeReviewItem: (reviewId: string, outcome: 'again' | 'good' | 'easy') => void;
   reviewVocabCard: (cardId: string, outcome: 'again' | 'good' | 'easy') => void;
+  saveWritingDraft: (record: WritingDraftRecord) => void;
+  incrementSpeakingSessions: (minutes?: number) => void;
   exportDataJson: () => string;
   resetDemoData: () => void;
 }
@@ -90,13 +144,26 @@ const AppStoreContext = createContext<AppStoreContextValue | null>(null);
 
 export const AppStoreProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [state, setState] = useState<PersistedState>(loadState);
+  const [todayKey, setTodayKey] = useState<string>(() => getDhakaDateKey());
+
+  // Re-check Dhaka calendar day periodically & when tab regains focus
+  useEffect(() => {
+    const syncDay = () => {
+      const current = getDhakaDateKey();
+      setTodayKey((prev) => (prev === current ? prev : current));
+    };
+    const interval = window.setInterval(syncDay, 60_000);
+    window.addEventListener('focus', syncDay);
+    document.addEventListener('visibilitychange', syncDay);
+    return () => {
+      window.clearInterval(interval);
+      window.removeEventListener('focus', syncDay);
+      document.removeEventListener('visibilitychange', syncDay);
+    };
+  }, []);
 
   useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    } catch {
-      // Ignore quota errors in restricted environments
-    }
+    persistStateImmediate(state);
   }, [state]);
 
   useEffect(() => {
@@ -107,132 +174,227 @@ export const AppStoreProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     );
   }, [state.profile.theme, state.profile.textScale]);
 
-  const updateProfile = (patch: Partial<UserProfile>) => {
-    setState((prev) => ({
-      ...prev,
-      profile: { ...prev.profile, ...patch },
-    }));
-  };
+  const mutateWithPersist = useCallback(
+    (updater: (prev: PersistedState) => PersistedState) => {
+      setState((prev) => {
+        const next = updater(prev);
+        persistStateImmediate(next);
+        return next;
+      });
+    },
+    [],
+  );
 
-  const toggleTheme = () => {
-    updateProfile({ theme: state.profile.theme === 'light' ? 'dark' : 'light' });
-  };
-
-  const completeLesson = (lessonId: string, minutes: number) => {
-    setState((prev) => {
-      const already = prev.completedLessonIds.includes(lessonId);
-      return {
+  const updateProfile = useCallback(
+    (patch: Partial<UserProfile>) => {
+      mutateWithPersist((prev) => ({
         ...prev,
-        completedLessonIds: already
-          ? prev.completedLessonIds
-          : [...prev.completedLessonIds, lessonId],
-        studyMinutesToday: already
-          ? prev.studyMinutesToday
-          : prev.studyMinutesToday + minutes,
-      };
-    });
+        profile: { ...prev.profile, ...patch },
+      }));
+    },
+    [mutateWithPersist],
+  );
+
+  const toggleTheme = useCallback(() => {
+    mutateWithPersist((prev) => ({
+      ...prev,
+      profile: {
+        ...prev.profile,
+        theme: prev.profile.theme === 'light' ? 'dark' : 'light',
+      },
+    }));
+  }, [mutateWithPersist]);
+
+  const appendDailyLog = (
+    dailyLogs: Record<string, DailyLogEntry>,
+    minutesToAdd: number,
+    taskId?: string,
+  ): Record<string, DailyLogEntry> => {
+    const key = getDhakaDateKey();
+    const existing = dailyLogs[key] ?? { minutes: 0, completedTaskIds: [] };
+    const nextTasks =
+      taskId && !existing.completedTaskIds.includes(taskId)
+        ? [...existing.completedTaskIds, taskId]
+        : existing.completedTaskIds;
+    return {
+      ...dailyLogs,
+      [key]: {
+        minutes: existing.minutes + Math.max(0, minutesToAdd),
+        completedTaskIds: nextTasks,
+      },
+    };
   };
 
-  const saveDraft = (draft: ActiveDraft | null) => {
-    setState((prev) => ({ ...prev, activeDraft: draft }));
-  };
+  const logMinutesToday = useCallback(
+    (minutes: number, taskId?: string) => {
+      mutateWithPersist((prev) => ({
+        ...prev,
+        dailyLogs: appendDailyLog(prev.dailyLogs, minutes, taskId),
+      }));
+    },
+    [mutateWithPersist],
+  );
 
-  const recordAttempt = (result: AttemptResult) => {
-    setState((prev) => {
-      const questionMap = new Map(
-        ORIGINAL_READING_PRACTICE_SET.questions.map((q) => [q.id, q]),
-      );
-      const nextReviewItems = [...prev.reviewItems];
+  const completeLesson = useCallback(
+    (lessonId: string, minutes: number) => {
+      mutateWithPersist((prev) => {
+        const already = prev.completedLessonIds.includes(lessonId);
+        return {
+          ...prev,
+          completedLessonIds: already
+            ? prev.completedLessonIds
+            : [...prev.completedLessonIds, lessonId],
+          dailyLogs: appendDailyLog(
+            prev.dailyLogs,
+            already ? 0 : minutes,
+            lessonId === 'lesson-r-tfng-01' ? 'task-lesson' : undefined,
+          ),
+        };
+      });
+    },
+    [mutateWithPersist],
+  );
 
-      for (const item of result.items) {
-        if (item.isCorrect) continue;
-        const existingIdx = nextReviewItems.findIndex(
-          (r) => r.questionId === item.questionId && r.setId === result.setId,
+  // Writes synchronously to localStorage so immediate exit after typing never loses answers
+  const saveDraft = useCallback(
+    (draft: ActiveDraft | null) => {
+      mutateWithPersist((prev) => ({ ...prev, activeDraft: draft }));
+    },
+    [mutateWithPersist],
+  );
+
+  const recordAttempt = useCallback(
+    (result: AttemptResult) => {
+      mutateWithPersist((prev) => {
+        const questionMap = new Map(
+          ORIGINAL_READING_PRACTICE_SET.questions.map((q) => [q.id, q]),
         );
-        const q = questionMap.get(item.questionId);
-        const reviewEntry: ReviewItem = {
-          id: existingIdx >= 0 ? nextReviewItems[existingIdx].id : `rev-${result.setId}-${item.questionId}`,
-          questionId: item.questionId,
-          setId: result.setId,
-          setTitle: result.setTitle,
-          skill: result.skill,
-          prompt: q?.prompt ?? '',
-          evidenceParagraph: item.evidenceParagraph,
-          evidenceQuote: item.evidenceQuote,
-          rationaleBn: item.rationaleBn,
-          correctAnswer: item.acceptedAnswers[0] ?? '',
-          errorTag: item.errorTag ?? 'paraphrase_miss',
-          // Queue immediately due for demo retry, real app can set tomorrow
-          dueAt: new Date(Date.now() - 60_000).toISOString(),
-          intervalDays: 1,
-          attempts: existingIdx >= 0 ? nextReviewItems[existingIdx].attempts + 1 : 1,
-          lastOutcome: 'incorrect',
-        };
-        if (existingIdx >= 0) {
-          nextReviewItems[existingIdx] = reviewEntry;
-        } else {
-          nextReviewItems.push(reviewEntry);
+        const nextReviewItems = [...prev.reviewItems];
+
+        for (const item of result.items) {
+          if (item.isCorrect) continue;
+          const existingIdx = nextReviewItems.findIndex(
+            (r) => r.questionId === item.questionId && r.setId === result.setId,
+          );
+          const q = questionMap.get(item.questionId);
+          const reviewEntry: ReviewItem = {
+            id:
+              existingIdx >= 0
+                ? nextReviewItems[existingIdx].id
+                : `rev-${result.setId}-${item.questionId}`,
+            questionId: item.questionId,
+            setId: result.setId,
+            setTitle: result.setTitle,
+            skill: result.skill,
+            prompt: q?.prompt ?? `Question ${item.position}`,
+            evidenceParagraph: item.evidenceParagraph,
+            evidenceQuote: item.evidenceQuote,
+            rationaleBn: item.rationaleBn,
+            correctAnswer: item.acceptedAnswers[0] ?? '',
+            errorTag: item.errorTag ?? 'paraphrase_miss',
+            dueAt: new Date(Date.now() - 60_000).toISOString(),
+            intervalDays: 1,
+            attempts: existingIdx >= 0 ? nextReviewItems[existingIdx].attempts + 1 : 1,
+            lastOutcome: 'incorrect',
+          };
+          if (existingIdx >= 0) {
+            nextReviewItems[existingIdx] = reviewEntry;
+          } else {
+            nextReviewItems.push(reviewEntry);
+          }
         }
-      }
 
-      const minutesSpent = Math.max(1, Math.round(result.elapsedSeconds / 60));
+        const minutesSpent = Math.max(1, Math.round(result.elapsedSeconds / 60));
+        const taskId =
+          result.skill === 'reading' ? 'task-practice' : 'task-analysis';
 
-      return {
+        return {
+          ...prev,
+          attempts: [result, ...prev.attempts],
+          activeDraft: result.skill === 'reading' ? null : prev.activeDraft,
+          reviewItems: nextReviewItems,
+          dailyLogs: appendDailyLog(prev.dailyLogs, minutesSpent, taskId),
+        };
+      });
+    },
+    [mutateWithPersist],
+  );
+
+  const updateReviewTag = useCallback(
+    (reviewId: string, errorTag: ErrorTag) => {
+      mutateWithPersist((prev) => ({
         ...prev,
-        attempts: [result, ...prev.attempts],
-        activeDraft: null,
-        reviewItems: nextReviewItems,
-        studyMinutesToday: prev.studyMinutesToday + minutesSpent,
-      };
-    });
-  };
+        reviewItems: prev.reviewItems.map((r) =>
+          r.id === reviewId ? { ...r, errorTag } : r,
+        ),
+      }));
+    },
+    [mutateWithPersist],
+  );
 
-  const updateReviewTag = (reviewId: string, errorTag: ErrorTag) => {
-    setState((prev) => ({
-      ...prev,
-      reviewItems: prev.reviewItems.map((r) =>
-        r.id === reviewId ? { ...r, errorTag } : r,
-      ),
-    }));
-  };
+  const completeReviewItem = useCallback(
+    (reviewId: string, outcome: 'again' | 'good' | 'easy') => {
+      mutateWithPersist((prev) => ({
+        ...prev,
+        reviewItems: prev.reviewItems.map((r) => {
+          if (r.id !== reviewId) return r;
+          const intervalDays = nextSrsInterval(r.intervalDays, outcome);
+          return {
+            ...r,
+            intervalDays,
+            dueAt: addDaysIso(intervalDays),
+            attempts: r.attempts + 1,
+            lastOutcome: outcome === 'again' ? 'incorrect' : 'correct',
+          };
+        }),
+        dailyLogs: appendDailyLog(prev.dailyLogs, 2, 'task-review'),
+      }));
+    },
+    [mutateWithPersist],
+  );
 
-  const completeReviewItem = (
-    reviewId: string,
-    outcome: 'again' | 'good' | 'easy',
-  ) => {
-    setState((prev) => ({
-      ...prev,
-      reviewItems: prev.reviewItems.map((r) => {
-        if (r.id !== reviewId) return r;
-        const intervalDays = nextSrsInterval(r.intervalDays, outcome);
-        return {
-          ...r,
-          intervalDays,
-          dueAt: addDaysIso(intervalDays),
-          attempts: r.attempts + 1,
-          lastOutcome: outcome === 'again' ? 'incorrect' : 'correct',
-        };
-      }),
-    }));
-  };
+  const reviewVocabCard = useCallback(
+    (cardId: string, outcome: 'again' | 'good' | 'easy') => {
+      mutateWithPersist((prev) => ({
+        ...prev,
+        vocabCards: prev.vocabCards.map((c) => {
+          if (c.id !== cardId) return c;
+          const intervalDays = nextSrsInterval(c.intervalDays, outcome);
+          return {
+            ...c,
+            intervalDays,
+            dueAt: addDaysIso(intervalDays),
+          };
+        }),
+        dailyLogs: appendDailyLog(prev.dailyLogs, 1, 'task-review'),
+      }));
+    },
+    [mutateWithPersist],
+  );
 
-  const reviewVocabCard = (
-    cardId: string,
-    outcome: 'again' | 'good' | 'easy',
-  ) => {
-    setState((prev) => ({
-      ...prev,
-      vocabCards: prev.vocabCards.map((c) => {
-        if (c.id !== cardId) return c;
-        const intervalDays = nextSrsInterval(c.intervalDays, outcome);
-        return {
-          ...c,
-          intervalDays,
-          dueAt: addDaysIso(intervalDays),
-        };
-      }),
-    }));
-  };
+  const saveWritingDraft = useCallback(
+    (record: WritingDraftRecord) => {
+      mutateWithPersist((prev) => ({
+        ...prev,
+        writingDrafts: {
+          ...prev.writingDrafts,
+          [record.taskId]: record,
+        },
+      }));
+    },
+    [mutateWithPersist],
+  );
+
+  const incrementSpeakingSessions = useCallback(
+    (minutes = 3) => {
+      mutateWithPersist((prev) => ({
+        ...prev,
+        speakingSessionCount: prev.speakingSessionCount + 1,
+        dailyLogs: appendDailyLog(prev.dailyLogs, minutes, 'task-analysis'),
+      }));
+    },
+    [mutateWithPersist],
+  );
 
   const exportDataJson = () => JSON.stringify(state, null, 2);
 
@@ -241,21 +403,30 @@ export const AppStoreProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     setState(DEFAULT_STATE);
   };
 
+  const todayEntry = state.dailyLogs[todayKey] ?? { minutes: 0, completedTaskIds: [] };
+  const studyMinutesToday = todayEntry.minutes;
+  const completedTaskIdsToday = todayEntry.completedTaskIds;
   const showBn = state.profile.language !== 'en';
 
   return (
     <AppStoreContext.Provider
       value={{
         ...state,
+        todayKey,
+        studyMinutesToday,
+        completedTaskIdsToday,
         showBn,
         updateProfile,
         toggleTheme,
         completeLesson,
+        logMinutesToday,
         saveDraft,
         recordAttempt,
         updateReviewTag,
         completeReviewItem,
         reviewVocabCard,
+        saveWritingDraft,
+        incrementSpeakingSessions,
         exportDataJson,
         resetDemoData,
       }}

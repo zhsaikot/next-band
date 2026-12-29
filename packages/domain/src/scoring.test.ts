@@ -1,7 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import {
+  buildDailyPlan,
   countWords,
   estimateObjectiveBand,
+  getDhakaDateKey,
+  getRecentDhakaDateKeys,
   gradeQuestion,
   isWithinWordLimit,
   nextSrsInterval,
@@ -78,5 +81,32 @@ describe('@nextband/domain scoring & SRS', () => {
     expect(nextSrsInterval(3, 'good')).toBe(7);
     expect(nextSrsInterval(7, 'again')).toBe(1);
     expect(nextSrsInterval(1, 'easy')).toBe(7);
+  });
+
+  it('computes calendar date keys accurately in Asia/Dhaka (UTC+6)', () => {
+    // 2026-12-28T17:59:59Z is 2026-12-28 23:59:59 in Dhaka
+    expect(getDhakaDateKey(new Date('2026-12-28T17:59:59Z'))).toBe('2026-12-28');
+    // 2026-12-28T18:00:00Z is 2026-12-29 00:00:00 in Dhaka (next day!)
+    expect(getDhakaDateKey(new Date('2026-12-28T18:00:00Z'))).toBe('2026-12-29');
+
+    const recent = getRecentDhakaDateKeys(3, new Date('2026-12-29T06:00:00Z'));
+    expect(recent).toEqual(['2026-12-27', '2026-12-28', '2026-12-29']);
+  });
+
+  it('resets daily task completion when completedTaskIdsToday is empty on a new day', () => {
+    const freshPlan = buildDailyPlan({
+      dailyMinutes: 30,
+      dueReviewCount: 2,
+      completedTaskIdsToday: [],
+    });
+    expect(freshPlan.every((t) => !t.completed)).toBe(true);
+
+    const partialPlan = buildDailyPlan({
+      dailyMinutes: 30,
+      dueReviewCount: 0,
+      completedTaskIdsToday: ['task-lesson'],
+    });
+    expect(partialPlan.find((t) => t.id === 'task-lesson')?.completed).toBe(true);
+    expect(partialPlan.find((t) => t.id === 'task-practice')?.completed).toBe(false);
   });
 });

@@ -1,12 +1,15 @@
 import React from 'react';
 import { NavLink, Outlet } from 'react-router-dom';
 import {
+  BarChart3,
   BookOpen,
-  CalendarCheck,
-  ClipboardList,
+  ClipboardCheck,
+  Home,
   Moon,
   RotateCcw,
+  Sparkles,
   Sun,
+  Target,
   User,
 } from 'lucide-react';
 import { isDueToday } from '@nextband/domain';
@@ -17,11 +20,28 @@ export const AppShell: React.FC = () => {
   const { profile, reviewItems, toggleTheme, updateProfile } = useAppStore();
   const dueCount = reviewItems.filter((item) => isDueToday(item)).length;
 
-  const navItems = [
-    { to: '/today', label: 'Today', icon: CalendarCheck },
+  const desktopNavItems = [
+    { to: '/today', label: 'Today', icon: Home },
     { to: '/learn', label: 'Learn', icon: BookOpen },
-    { to: '/practice', label: 'Practice', icon: ClipboardList },
-    { to: '/review', label: 'Review', icon: RotateCcw, badge: dueCount > 0 ? dueCount : undefined },
+    { to: '/practice', label: 'Practice', icon: Target },
+    { to: '/mock', label: 'Mock exams', icon: ClipboardCheck },
+    {
+      to: '/review',
+      label: 'Mistakes',
+      icon: RotateCcw,
+      badge: dueCount > 0 ? dueCount : undefined,
+    },
+    { to: '/ai-coach', label: 'AI Coach', icon: Sparkles },
+    { to: '/progress', label: 'Progress', icon: BarChart3 },
+    { to: '/profile', label: 'Profile', icon: User },
+  ];
+
+  // Consistent 5-tab mobile bottom nav per README-FIRST.md
+  const mobileNavItems = [
+    { to: '/today', label: 'Today', icon: Home },
+    { to: '/learn', label: 'Learn', icon: BookOpen },
+    { to: '/practice', label: 'Practice', icon: Target },
+    { to: '/review', label: 'Review', icon: RotateCcw },
     { to: '/profile', label: 'Profile', icon: User },
   ];
 
@@ -37,17 +57,11 @@ export const AppShell: React.FC = () => {
       <aside className="nb-sidebar" aria-label="Primary navigation">
         <div>
           <NavLink to="/today" style={{ textDecoration: 'none' }}>
-            <BrandMark size={34} showWordmark showTagline />
+            <BrandMark size={30} showWordmark />
           </NavLink>
 
-          <div style={{ marginTop: 14 }}>
-            <Badge tone="primary">
-              {profile.track === 'academic' ? 'Academic Track' : 'General Training'}
-            </Badge>
-          </div>
-
           <nav className="nb-nav-list">
-            {navItems.map(({ to, label, icon: Icon, badge }) => (
+            {desktopNavItems.map(({ to, label, icon: Icon, badge }) => (
               <NavLink
                 key={to}
                 to={to}
@@ -70,7 +84,7 @@ export const AppShell: React.FC = () => {
         </div>
 
         <div className="nb-sidebar-footer">
-          <div className="nb-row-between">
+          <div className="nb-row-between" style={{ gap: 6 }}>
             <Button
               variant="secondary"
               size="sm"
@@ -89,7 +103,7 @@ export const AppShell: React.FC = () => {
             </Button>
           </div>
           <p className="nb-disclaimer">
-            Independent practice companion. Not affiliated with IELTS Partners.
+            Independent IELTS-style study tool. Not affiliated with IELTS Partners.
           </p>
         </div>
       </aside>
@@ -97,7 +111,7 @@ export const AppShell: React.FC = () => {
       {/* Mobile Compact Header */}
       <header className="nb-mobile-header">
         <NavLink to="/today" style={{ textDecoration: 'none' }}>
-          <BrandMark size={28} showWordmark />
+          <BrandMark size={26} showWordmark />
         </NavLink>
         <div className="nb-row" style={{ gap: 6 }}>
           <Button variant="secondary" size="sm" onClick={cycleLanguage}>
@@ -121,7 +135,7 @@ export const AppShell: React.FC = () => {
 
       {/* Mobile Bottom Nav */}
       <nav className="nb-bottom-nav" aria-label="Mobile navigation">
-        {navItems.map(({ to, label, icon: Icon }) => (
+        {mobileNavItems.map(({ to, label, icon: Icon }) => (
           <NavLink
             key={to}
             to={to}

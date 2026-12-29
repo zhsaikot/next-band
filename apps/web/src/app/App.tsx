@@ -7,9 +7,15 @@ import { OnboardingPage } from '../features/onboarding/OnboardingPage.tsx';
 import { TodayPage } from '../features/today/TodayPage.tsx';
 import { LearnHubPage, LessonDetailPage } from '../features/learn/LearnPages.tsx';
 import { PracticeHubPage } from '../features/practice/PracticeHubPage.tsx';
+import { MockCenterPage } from '../features/mock/MockCenterPage.tsx';
 import { ReadingPlayerPage } from '../features/player/ReadingPlayerPage.tsx';
+import { ListeningPlayerPage } from '../features/listening/ListeningPlayerPage.tsx';
+import { WritingStudioPage } from '../features/writing/WritingStudioPage.tsx';
+import { SpeakingStudioPage } from '../features/speaking/SpeakingStudioPage.tsx';
+import { AICoachPage } from '../features/ai-coach/AICoachPage.tsx';
 import { ResultsPage } from '../features/results/ResultsPage.tsx';
 import { ReviewHubPage } from '../features/review/ReviewHubPage.tsx';
+import { ProgressPage } from '../features/progress/ProgressPage.tsx';
 import { ProfileSettingsPage } from '../features/settings/ProfileSettingsPage.tsx';
 
 const useHashRouter =
@@ -30,7 +36,7 @@ export const App: React.FC = () => (
         <Route path="/" element={<LandingPage />} />
         <Route path="/onboarding" element={<OnboardingPage />} />
 
-        {/* Focused chrome-free exam player */}
+        {/* Distraction-free chrome-free exam player */}
         <Route path="/practice/reading-delta-01" element={<ReadingPlayerPage />} />
 
         {/* Standard App Shell */}
@@ -39,8 +45,14 @@ export const App: React.FC = () => (
           <Route path="/learn" element={<LearnHubPage />} />
           <Route path="/learn/:lessonId" element={<LessonDetailPage />} />
           <Route path="/practice" element={<PracticeHubPage />} />
+          <Route path="/mock" element={<MockCenterPage />} />
+          <Route path="/listening" element={<ListeningPlayerPage />} />
+          <Route path="/writing" element={<WritingStudioPage />} />
+          <Route path="/speaking" element={<SpeakingStudioPage />} />
+          <Route path="/ai-coach" element={<AICoachPage />} />
           <Route path="/results/:attemptId" element={<ResultsPage />} />
           <Route path="/review" element={<ReviewHubPage />} />
+          <Route path="/progress" element={<ProgressPage />} />
           <Route path="/profile" element={<ProfileSettingsPage />} />
         </Route>
 

@@ -1,108 +1,152 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, BookOpen, CheckCircle2, Languages, Moon, Sun, Target } from 'lucide-react';
-import { Badge, BilingualBlock, BrandMark, Button, Card } from '@nextband/ui';
+import { ArrowRight, Moon, Sun } from 'lucide-react';
+import { BrandMark, Button, Card } from '@nextband/ui';
+import { ASSETS_3D } from '../../assets/3d/index.ts';
 import { useAppStore } from '../../app/store.tsx';
 
 export const LandingPage: React.FC = () => {
   const { profile, toggleTheme } = useAppStore();
-  const [previewBn, setPreviewBn] = useState(true);
+
+  const skillCards = [
+    {
+      title: 'Listening',
+      desc: 'Build key listening and form-filling skills.',
+      img: ASSETS_3D.listening,
+      cls: 'nb-skill-listening-card',
+      to: '/listening',
+    },
+    {
+      title: 'Reading',
+      desc: 'Improve reading speed and answer accuracy.',
+      img: ASSETS_3D.reading,
+      cls: 'nb-skill-reading-card',
+      to: '/practice/reading-delta-01',
+    },
+    {
+      title: 'Writing',
+      desc: 'Plan, write and review structured responses.',
+      img: ASSETS_3D.writing,
+      cls: 'nb-skill-writing-card',
+      to: '/writing',
+    },
+    {
+      title: 'Speaking',
+      desc: 'Build fluency, clarity and confidence.',
+      img: ASSETS_3D.speaking,
+      cls: 'nb-skill-speaking-card',
+      to: '/speaking',
+    },
+  ];
 
   return (
     <div className="nb-landing">
       <header className="nb-landing-nav">
-        <BrandMark size={34} showWordmark showTagline />
+        <BrandMark size={32} showWordmark />
         <div className="nb-row" style={{ gap: 8 }}>
+          <Link to="/learn" className="nb-btn nb-btn-ghost nb-btn-sm">
+            How it works
+          </Link>
           <Button
             variant="ghost"
             size="sm"
             onClick={toggleTheme}
-            aria-label="Toggle color theme"
+            aria-label={profile.theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
           >
             {profile.theme === 'light' ? <Moon size={16} /> : <Sun size={16} />}
           </Button>
-          <Link to={profile.onboarded ? '/today' : '/onboarding'} className="nb-btn nb-btn-primary nb-btn-sm">
-            {profile.onboarded ? 'Open Today' : 'Start Demo'}
+          <Link
+            to={profile.onboarded ? '/today' : '/onboarding'}
+            className="nb-btn nb-btn-secondary nb-btn-sm"
+          >
+            {profile.onboarded ? 'Open Today' : 'Get started'}
           </Link>
         </div>
       </header>
 
-      <main className="nb-landing-hero">
-        <div className="nb-stack-lg">
-          <div className="nb-stack">
-            <Badge tone="primary" style={{ alignSelf: 'flex-start' }}>
-              Bilingual Personal IELTS Companion · Bangladesh
-            </Badge>
+      <main className="nb-landing-wrap">
+        {/* Mint Hero Banner with 3D target-journey */}
+        <section className="nb-hero-banner" style={{ padding: '36px 36px' }}>
+          <div className="nb-stack" style={{ gap: 14 }}>
             <h1 className="nb-landing-title">
-              Your Next IELTS Band Starts Here.
+              Your next IELTS
+              <br />
+              band starts here.
             </h1>
-            <p style={{ fontSize: '1.08rem', color: 'var(--nb-muted)', maxWidth: 520 }}>
-              A calm, distraction-free study command center built around daily clarity—not
-              endless video libraries. Learn in English &amp; Bangla, practice with real
-              split-pane timing, and fix every mistake with spaced retry.
+            <p style={{ fontSize: '1.1rem', color: 'var(--nb-muted)', maxWidth: 460 }}>
+              Learn. Practise. Improve. A calm, bilingual English &amp; Bangla personal IELTS
+              study workspace with realistic timed practice and evidence-based review.
+            </p>
+            <div className="nb-row" style={{ gap: 10, paddingTop: 4 }}>
+              <Link
+                to={profile.onboarded ? '/today' : '/onboarding'}
+                className="nb-btn nb-btn-primary"
+              >
+                {profile.onboarded ? 'Open my study plan' : 'Get started'}
+                <ArrowRight size={17} aria-hidden="true" />
+              </Link>
+              <Link
+                to="/practice/reading-delta-01"
+                className="nb-btn nb-btn-secondary"
+              >
+                Try 5-question Reading
+              </Link>
+            </div>
+            <p className="nb-disclaimer">
+              Demo workspace runs locally in your browser. Google OAuth via Supabase connects
+              in Phase 2 on a dedicated authenticated origin.
             </p>
           </div>
 
-          <div className="nb-row">
-            <Link
-              to={profile.onboarded ? '/today' : '/onboarding'}
-              className="nb-btn nb-btn-primary"
-            >
-              {profile.onboarded ? 'Continue Studying' : 'Launch Personal Demo'}
-              <ArrowRight size={17} aria-hidden="true" />
-            </Link>
-            <Link to="/practice/reading-delta-01" className="nb-btn nb-btn-secondary">
-              Try 5-Question Reading
-            </Link>
-          </div>
-
-          <div className="nb-row" style={{ gap: 18, color: 'var(--nb-muted)', fontSize: '0.88rem' }}>
-            <span className="nb-row" style={{ gap: 6 }}>
-              <Target size={16} color="var(--nb-primary)" /> Honest metrics (no fake bands)
-            </span>
-            <span className="nb-row" style={{ gap: 6 }}>
-              <BookOpen size={16} color="var(--nb-primary)" /> Computer-style split pane
-            </span>
-            <span className="nb-row" style={{ gap: 6 }}>
-              <Languages size={16} color="var(--nb-primary)" /> EN + Bangla evidence
-            </span>
-          </div>
-        </div>
-
-        {/* Interactive Bilingual Preview Card */}
-        <Card style={{ boxShadow: 'var(--nb-shadow-md)' }} className="nb-stack">
-          <div className="nb-row-between">
-            <Badge tone="success">
-              <CheckCircle2 size={13} aria-hidden="true" /> Evidence Preview
-            </Badge>
-            <Button
-              variant="secondary"
-              size="sm"
-              onClick={() => setPreviewBn((prev) => !prev)}
-            >
-              {previewBn ? 'Hide Bangla' : 'Show Bangla'}
-            </Button>
-          </div>
-
-          <p style={{ fontWeight: 600, fontSize: '0.96rem' }}>
-            Q2: &ldquo;The pilot schools reported lower electricity bills than the previous year.&rdquo;
-          </p>
-
-          <div className="nb-row" style={{ gap: 8 }}>
-            <Badge tone="danger">Your Answer: TRUE</Badge>
-            <Badge tone="success">Correct: NOT GIVEN</Badge>
-          </div>
-
-          <div className="nb-evidence-quote">
-            &ldquo;Indoor afternoon temperatures fell by an average of 2.6°C without requiring any
-            additional electricity.&rdquo; — Paragraph B
-          </div>
-
-          <BilingualBlock
-            showBn={previewBn}
-            en="No additional electricity does not confirm whether total yearly bills were lower than the previous year."
-            bn="প্যাসেজে বলা হয়েছে অতিরিক্ত বিদ্যুৎ ছাড়াই তাপমাত্রা কমেছে। কিন্তু আগের বছরের তুলনায় মোট বিদ্যুৎ বিল কমেছিল কি না—তা কোথাও উল্লেখ নেই। তাই উত্তর NOT GIVEN।"
+          <img
+            src={ASSETS_3D.targetJourney}
+            alt=""
+            width={220}
+            height={220}
+            className="nb-hero-art"
+            style={{ width: 220, height: 220 }}
           />
+        </section>
+
+        {/* 4 Pastel Skill Cards */}
+        <section className="nb-skill-grid" aria-label="IELTS skills">
+          {skillCards.map((skill) => (
+            <Link key={skill.title} to={skill.to} className={`nb-skill-card ${skill.cls}`}>
+              <img src={skill.img} alt="" width={66} height={66} className="nb-skill-art" />
+              <div className="nb-stack-sm" style={{ gap: 4 }}>
+                <h2 style={{ fontSize: '1.05rem' }}>{skill.title}</h2>
+                <p style={{ fontSize: '0.84rem', color: 'var(--nb-muted)', lineHeight: 1.4 }}>
+                  {skill.desc}
+                </p>
+              </div>
+              <span style={{ alignSelf: 'flex-end', color: 'var(--nb-ink-secondary)' }}>
+                <ArrowRight size={16} aria-hidden="true" />
+              </span>
+            </Link>
+          ))}
+        </section>
+
+        {/* Independent practice bottom strip */}
+        <Card className="nb-row-between" style={{ padding: '18px 24px' }}>
+          <div className="nb-row" style={{ gap: 16 }}>
+            <img
+              src={ASSETS_3D.reading}
+              alt=""
+              width={56}
+              height={56}
+              style={{ width: 56, height: 56, objectFit: 'contain' }}
+            />
+            <div className="nb-stack-sm" style={{ gap: 2 }}>
+              <h3>Independent IELTS-style practice</h3>
+              <p style={{ fontSize: '0.9rem', color: 'var(--nb-muted)' }}>
+                Realistic computer-style split-pane practice with Bangla explanations and zero
+                fabricated scores.
+              </p>
+            </div>
+          </div>
+          <Link to="/practice" className="nb-btn nb-btn-primary nb-btn-sm">
+            Start practice <ArrowRight size={14} />
+          </Link>
         </Card>
       </main>
 
