@@ -1,3 +1,4 @@
+import { PwaInstallPanel } from '../../pwa/PwaProvider.tsx';
 import React, { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
@@ -87,6 +88,8 @@ export const ProfileSettingsPage: React.FC = () => {
           </p>
         </div>
       </div>
+
+      <PwaInstallPanel />
 
       {/* 1. Personal Account */}
       <Card className="nb-stack">

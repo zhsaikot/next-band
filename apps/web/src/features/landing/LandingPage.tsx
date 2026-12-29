@@ -1,12 +1,17 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link, Navigate } from 'react-router-dom';
 import { ArrowRight, Moon, Sun } from 'lucide-react';
 import { BrandMark, Button, Card } from '@nextband/ui';
 import { ASSETS_3D } from '../../assets/3d/index.ts';
 import { useAppStore } from '../../app/store.tsx';
+import { PwaInstallPanel, PwaNotice, usePwa } from '../../pwa/PwaProvider.tsx';
 
 export const LandingPage: React.FC = () => {
   const { profile, toggleTheme } = useAppStore();
+  const { installed } = usePwa();
+  if (profile.onboarded && (installed || new URLSearchParams(window.location.search).get('launch') === 'pwa')) {
+    return <Navigate to="/today" replace />;
+  }
 
   const skillCards = [
     {
@@ -43,8 +48,8 @@ export const LandingPage: React.FC = () => {
     <div className="nb-landing">
       <header className="nb-landing-nav">
         <BrandMark size={32} showWordmark />
-        <div className="nb-row" style={{ gap: 8 }}>
-          <Link to="/learn" className="nb-btn nb-btn-ghost nb-btn-sm">
+        <div className="nb-landing-actions">
+          <Link to="/learn" className="nb-btn nb-btn-ghost nb-btn-sm nb-landing-how">
             How it works
           </Link>
           <Button
@@ -66,35 +71,32 @@ export const LandingPage: React.FC = () => {
 
       <main className="nb-landing-wrap">
         {/* Mint Hero Banner with 3D target-journey */}
-        <section className="nb-hero-banner" style={{ padding: '36px 36px' }}>
+        <PwaNotice />
+        <section className="nb-hero-banner nb-landing-hero">
           <div className="nb-stack" style={{ gap: 14 }}>
             <h1 className="nb-landing-title">
-              Your next IELTS
-              <br />
-              band starts here.
+              Your next IELTS <span className="nb-landing-title-break">band starts here.</span>
             </h1>
-            <p style={{ fontSize: '1.1rem', color: 'var(--nb-muted)', maxWidth: 460 }}>
-              Learn. Practise. Improve. A calm, bilingual English &amp; Bangla personal IELTS
-              study workspace with realistic timed practice and evidence-based review.
+            <p className="nb-landing-description">
+              Learn, practice and improve with a bilingual English &amp; Bangla IELTS study plan, timed practice and helpful review.
             </p>
-            <div className="nb-row" style={{ gap: 10, paddingTop: 4 }}>
+            <div className="nb-row nb-landing-ctas">
               <Link
                 to={profile.onboarded ? '/today' : '/onboarding'}
                 className="nb-btn nb-btn-primary"
               >
-                {profile.onboarded ? 'Open my study plan' : 'Get started'}
+                {profile.onboarded ? 'Open study plan' : 'Get started'}
                 <ArrowRight size={17} aria-hidden="true" />
               </Link>
               <Link
                 to="/practice/reading-delta-01"
                 className="nb-btn nb-btn-secondary"
               >
-                Try 5-question Reading
+                Try a reading drill
               </Link>
             </div>
             <p className="nb-disclaimer">
-              Demo workspace runs locally in your browser. Google OAuth via Supabase connects
-              in Phase 2 on a dedicated authenticated origin.
+              Your study progress stays on this device. No account required for this demo.
             </p>
           </div>
 
@@ -103,11 +105,15 @@ export const LandingPage: React.FC = () => {
             alt=""
             width={220}
             height={220}
-            className="nb-hero-art"
-            style={{ width: 220, height: 220 }}
+            className="nb-hero-art nb-landing-art"
           />
         </section>
 
+        <PwaInstallPanel compact />
+        <div className="nb-row-between nb-landing-skills-heading">
+          <h2>Practice all four skills</h2>
+          <Link to="/learn" className="nb-btn nb-btn-ghost nb-btn-sm">How it works <ArrowRight size={14} /></Link>
+        </div>
         {/* 4 Pastel Skill Cards */}
         <section className="nb-skill-grid" aria-label="IELTS skills">
           {skillCards.map((skill) => (

@@ -15,6 +15,7 @@ import {
 import { isDueToday } from '@nextband/domain';
 import { Badge, BrandMark, Button } from '@nextband/ui';
 import { useAppStore } from '../app/store.tsx';
+import { PwaNotice } from '../pwa/PwaProvider.tsx';
 
 export const AppShell: React.FC = () => {
   const { profile, reviewItems, toggleTheme, updateProfile } = useAppStore();
@@ -130,6 +131,7 @@ export const AppShell: React.FC = () => {
 
       {/* Main Content */}
       <main className="nb-main">
+        <PwaNotice />
         <Outlet />
       </main>
 

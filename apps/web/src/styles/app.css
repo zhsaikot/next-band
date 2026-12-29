@@ -963,3 +963,63 @@
   .nb-today-hero > .nb-hero-art { display: none; }
   .nb-hub-hero > .nb-row { flex-wrap: wrap !important; }
 }
+
+/* NextBand installable PWA and mobile welcome page. */
+.nb-landing-actions { display: flex; flex-wrap: nowrap; align-items: center; gap: 8px; }
+.nb-landing-nav > :first-child { flex-shrink: 0; }
+.nb-landing-hero { padding: 36px; }
+.nb-landing-title-break { display: block; }
+.nb-landing-description { font-size: 1.05rem; color: var(--nb-muted); max-width: 470px; line-height: 1.55; }
+.nb-landing-ctas { gap: 10px; padding-top: 4px; }
+.nb-landing-art { width: 220px; height: 220px; }
+.nb-pwa-panel { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.nb-pwa-panel-content { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1; }
+.nb-pwa-panel-content p { font-size: .83rem; color: var(--nb-muted); line-height: 1.45; margin-top: 3px; }
+.nb-pwa-icon { display: grid; place-items: center; flex-shrink: 0; width: 44px; height: 44px; background: var(--nb-surface-mint); color: var(--nb-primary); border-radius: 12px; }
+.nb-pwa-help { display: flex; flex-basis: 100%; gap: 10px; padding: 12px; border-radius: 10px; background: var(--nb-surface-muted); font-size: .82rem; }
+.nb-pwa-help svg, .nb-pwa-notice svg { flex-shrink: 0; color: var(--nb-primary); }
+.nb-pwa-notice { display: flex; align-items: flex-start; gap: 8px; padding: 12px 14px; font-size: .86rem; border: 1px solid var(--nb-border); border-radius: 12px; background: var(--nb-surface-mint); color: var(--nb-ink); }
+.nb-main > .nb-pwa-notice { margin-bottom: 14px; }
+.nb-landing-skills-heading { margin-bottom: -8px; }
+.nb-landing-skills-heading h2 { font-size: 1.15rem; }
+
+@media (max-width: 679px) {
+  .nb-landing-nav {
+    justify-content: space-between; padding: calc(10px + env(safe-area-inset-top, 0px)) 16px 10px;
+    gap: 6px; min-height: calc(60px + env(safe-area-inset-top, 0px)); border-bottom: 1px solid var(--nb-border-subtle);
+  }
+  .nb-landing-actions { gap: 4px; }
+  .nb-landing-actions .nb-btn { min-height: 40px; font-size: .82rem; padding-inline: 10px; white-space: nowrap; }
+  .nb-landing-actions .nb-btn-ghost { width: 40px; padding-inline: 8px; }
+  .nb-landing-actions .nb-landing-how { display: none; }
+  .nb-landing-wrap { padding: 14px 16px 24px; gap: 14px; }
+  .nb-landing-hero { padding: 20px; gap: 0; grid-template-columns: minmax(0, 1fr); }
+  .nb-landing-hero > .nb-stack { gap: 12px !important; }
+  .nb-landing-title { padding-right: 62px; font-size: clamp(1.65rem, 7.2vw, 2.1rem); line-height: 1.12; }
+  .nb-landing-title-break { display: inline; }
+  .nb-landing-description { font-size: .95rem; line-height: 1.5; }
+  .nb-landing-art { position: absolute; width: 70px; height: 70px; top: 18px; right: 14px; pointer-events: none; }
+  .nb-landing-ctas { display: grid; grid-template-columns: minmax(0, 1fr); padding: 0; gap: 8px; }
+  .nb-landing-ctas .nb-btn { width: 100%; min-height: 44px; justify-content: center; }
+  .nb-landing-hero .nb-disclaimer { font-size: .75rem; line-height: 1.4; }
+  .nb-pwa-panel-compact { padding: 12px; gap: 8px; }
+  .nb-pwa-panel-compact .nb-pwa-icon { width: 36px; height: 36px; }
+  .nb-pwa-panel-compact .nb-pwa-panel-content { gap: 8px; }
+  .nb-pwa-panel-compact h3 { font-size: .9rem; }
+  .nb-pwa-panel-compact .nb-btn { min-height: 40px; font-size: .76rem; }
+  .nb-landing-skills-heading { margin-bottom: -4px; }
+  .nb-landing-skills-heading h2 { font-size: 1.05rem; }
+  .nb-mobile-header { height: calc(var(--nb-topbar-h) + env(safe-area-inset-top, 0px)); padding-top: env(safe-area-inset-top, 0px); }
+  .nb-bottom-nav { height: calc(var(--nb-bottomnav-h) + env(safe-area-inset-bottom, 0px)); }
+  .nb-writing-mobile-nav { top: calc(var(--nb-topbar-h) + env(safe-area-inset-top, 0px)); }
+  .nb-landing-footer { padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
+}
+@media (max-width: 350px) {
+  .nb-landing-nav { padding-left: 12px; padding-right: 12px; }
+  .nb-landing-actions .nb-btn { padding-inline: 8px; }
+  .nb-landing-actions .nb-btn-ghost { width: 34px; }
+  .nb-landing-art { width: 56px; height: 56px; right: 12px; top: 16px; }
+  .nb-landing-title { padding-right: 48px; }
+  .nb-pwa-panel-compact .nb-pwa-panel-content { flex-basis: 100%; }
+  .nb-pwa-panel-compact .nb-btn { width: 100%; }
+}
