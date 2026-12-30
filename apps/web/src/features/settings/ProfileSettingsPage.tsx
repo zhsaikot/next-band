@@ -215,7 +215,7 @@ export const ProfileSettingsPage: React.FC = () => {
           <div><strong>Signed in as</strong><p style={{overflowWrap:'anywhere'}}>{account?.email}</p><small>Local demo account · no cloud sync</small></div>
           <Button variant="secondary" onClick={()=>{signOut();navigate('/login',{replace:true});}}>Sign out</Button>
         </div>
-        <p className="nb-disclaimer">Your current learner's drafts, results and review records are stored separately on this device. This is a local demo, not server-side access control. Export a backup before clearing site data.</p>
+        <p className="nb-disclaimer">Your current learner's drafts, results and review records are stored separately on this device. This is a local demo, not server-side access control. Export a copy for your records. This demo cannot restore that file yet; keep this browser’s site data.</p>
       </Card>
 
       {/* 2. Study Preferences */}
@@ -417,7 +417,7 @@ export const ProfileSettingsPage: React.FC = () => {
 
         <p style={{ fontSize: '0.88rem', color: 'var(--nb-muted)' }}>
           All study data currently stays in this browser&apos;s local storage. Exporting downloads
-          a backup of the current learner; resetting removes only this learner’s local study data.
+          a copy of the current learner’s records, not a restorable backup. Resetting removes only this learner’s local study data.
         </p>
 
         <div className="nb-row">

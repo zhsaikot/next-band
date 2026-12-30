@@ -1,0 +1,6 @@
+Original NextBand vocabulary word and example-sentence recordings, synthesized with Piper (not IELTS or Cambridge recordings).
+Voice: en_GB-cori-medium, trained from Cori Samuel's LibriVox narration (reader 92) in Hi-Fi Multi-Speaker English TTS Dataset, NVIDIA Corporation, CC BY 4.0.
+Source/model card: https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_GB/cori/medium
+Dataset: https://www.openslr.org/109/
+License: https://creativecommons.org/licenses/by/4.0/
+Audio generated and grouped into timed sprites for offline playback; no original audiobook recordings used.

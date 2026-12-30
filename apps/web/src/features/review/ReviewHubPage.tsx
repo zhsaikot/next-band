@@ -1,24 +1,22 @@
 import React, { useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { BookOpen, CheckCircle2, RotateCcw } from 'lucide-react';
+import { CheckCircle2, RotateCcw } from 'lucide-react';
 import { ERROR_TAG_LABELS, isDueToday } from '@nextband/domain';
 import { Badge, Button, Card, EmptyState, SegmentedControl } from '@nextband/ui';
 import { useAppStore } from '../../app/store.tsx';
+import { VocabularyStudio } from './VocabularyStudio.tsx';
 
 export const ReviewHubPage: React.FC = () => {
-  const { reviewItems, completeReviewItem, vocabCards, reviewVocabCard, showBn } = useAppStore();
+  const { reviewItems, completeReviewItem, vocabCards, showBn } = useAppStore();
   const [params, setParams] = useSearchParams();
   const tab = params.get('tab') === 'vocab' ? 'vocab' : 'mistakes';
   const setTab = (value: 'mistakes' | 'vocab') => {
     setParams(value === 'vocab' ? { tab: 'vocab' } : {}, { replace: true });
   };
   const [revealedIds, setRevealedIds] = useState<string[]>([]);
-  const [cardIndex, setCardIndex] = useState(0);
-  const [flipped, setFlipped] = useState(false);
 
   const dueMistakes = reviewItems.filter((item) => isDueToday(item));
   const dueVocab = vocabCards.filter((card) => isDueToday(card));
-  const currentCard = dueVocab[cardIndex % Math.max(1, dueVocab.length)];
 
   const reveal = (id: string) => {
     setRevealedIds((prev) => (prev.includes(id) ? prev : [...prev, id]));
@@ -27,11 +25,10 @@ export const ReviewHubPage: React.FC = () => {
   return (
     <div className="nb-stack-lg">
       <div className="nb-stack" style={{ gap: 6 }}>
-        <h1>Review Hub</h1>
-        <p style={{ color: 'var(--nb-muted)' }}>
-          Spaced repetition keeps weak patterns sharp: wrong answers reset to tomorrow; successful
-          retries move along <strong>1 → 3 → 7 → 14 days</strong>.
-        </p>
+        <h1>{tab==='vocab' ? 'IELTS Vocabulary Studio' : 'Review Hub'}</h1>
+        {tab==='mistakes'&&<p style={{ color: 'var(--nb-muted)' }}>
+          Spaced repetition keeps weak patterns sharp: wrong answers reset to tomorrow; successful retries move along <strong>1 → 3 → 7 → 14 days</strong>.
+        </p>}
       </div>
 
       <SegmentedControl
@@ -40,7 +37,7 @@ export const ReviewHubPage: React.FC = () => {
         onChange={setTab}
         options={[
           { value: 'mistakes', label: `Mistake Notebook (${dueMistakes.length} due)` },
-          { value: 'vocab', label: `Vocabulary SRS (${dueVocab.length} due)` },
+          { value: 'vocab', label: `Vocabulary (${dueVocab.length} due)` },
         ]}
       />
 
@@ -128,84 +125,7 @@ export const ReviewHubPage: React.FC = () => {
         </div>
       )}
 
-      {tab === 'vocab' && (
-        <div className="nb-stack" style={{ maxWidth: 560 }}>
-          {!currentCard ? (
-            <EmptyState
-              icon={<BookOpen size={24} />}
-              title="All vocabulary cards reviewed!"
-              description="Great consistency. Your next spaced-repetition cards will appear automatically as intervals expire."
-            />
-          ) : (
-            <>
-              <button
-                type="button"
-                className="nb-flashcard"
-                onClick={() => setFlipped((prev) => !prev)}
-                aria-label="Flip vocabulary flashcard"
-              >
-                <Badge tone="neutral">{currentCard.topic}</Badge>
-                {!flipped ? (
-                  <>
-                    <div style={{ fontSize: '2rem', fontWeight: 800, letterSpacing: '-0.02em' }}>
-                      {currentCard.word}
-                    </div>
-                    <span style={{ color: 'var(--nb-muted)', fontSize: '0.9rem' }}>
-                      {currentCard.partOfSpeech} · Tap to reveal Bangla meaning &amp; example
-                    </span>
-                  </>
-                ) : (
-                  <div className="nb-stack" style={{ alignItems: 'center', gap: 10 }}>
-                    <div className="nb-bn" lang="bn" style={{ fontSize: '1.3rem', fontWeight: 700, color: 'var(--nb-primary)' }}>
-                      {currentCard.meaningBn}
-                    </div>
-                    <p style={{ fontSize: '0.94rem', color: 'var(--nb-ink-secondary)' }}>
-                      {currentCard.definitionEn}
-                    </p>
-                    <p style={{ fontStyle: 'italic', fontSize: '0.9rem', color: 'var(--nb-muted)' }}>
-                      &ldquo;{currentCard.exampleEn}&rdquo;
-                    </p>
-                    <Badge tone="primary">{currentCard.collocation}</Badge>
-                  </div>
-                )}
-              </button>
-
-              <div className="nb-row" style={{ justifyContent: 'center' }}>
-                <Button
-                  variant="secondary"
-                  onClick={() => {
-                    reviewVocabCard(currentCard.id, 'again');
-                    setFlipped(false);
-                    setCardIndex((i) => i + 1);
-                  }}
-                >
-                  Again (1d)
-                </Button>
-                <Button
-                  variant="primary"
-                  onClick={() => {
-                    reviewVocabCard(currentCard.id, 'good');
-                    setFlipped(false);
-                    setCardIndex((i) => i + 1);
-                  }}
-                >
-                  Good (3d)
-                </Button>
-                <Button
-                  variant="ghost"
-                  onClick={() => {
-                    reviewVocabCard(currentCard.id, 'easy');
-                    setFlipped(false);
-                    setCardIndex((i) => i + 1);
-                  }}
-                >
-                  Easy (7d)
-                </Button>
-              </div>
-            </>
-          )}
-        </div>
-      )}
+      {tab === 'vocab' && <VocabularyStudio />}
     </div>
   );
 };

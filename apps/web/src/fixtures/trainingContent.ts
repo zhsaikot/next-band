@@ -33,7 +33,7 @@ const vocabulary:[string,string,string,string,string,string,string][]=[
  ['assess','verb','মূল্যায়ন করা','Judge the quality or importance of something.','Researchers assess the impact of noise.','assess the impact','Research'],
  ['constraint','noun','সীমাবদ্ধতা','A factor that limits what is possible.','Cost is a major constraint.','financial constraint','Economy'],
  ['decline','verb','হ্রাস পাওয়া','Become smaller or lower.','The number of visitors declined in winter.','decline sharply','Trends'],
- ['efficient','adjective','দক্ষ','Achieving a result with little waste.','The new system is more efficient.','energy efficient','Technology'],
+ ['efficient','adjective','দক্ষ; কম সময় বা সম্পদে ভালো ফল দেয় এমন','Achieving a result with little waste.','The new system is more efficient.','energy efficient','Technology'],
  ['maintain','verb','বজায় রাখা','Keep something in good condition.','Residents maintain the shared garden.','maintain standards','Community'],
  ['participate','verb','অংশগ্রহণ করা','Take part in an activity.','Students participate in the survey.','participate actively','Education'],
  ['significant','adjective','উল্লেখযোগ্য','Important or large enough to matter.','There was a significant improvement.','significant change','Trends'],
@@ -42,7 +42,7 @@ const vocabulary:[string,string,string,string,string,string,string][]=[
  ['accessible','adjective','সহজে ব্যবহারযোগ্য','Easy to reach, enter or use.','The library is accessible to all.','accessible services','Community'],
  ['adapt','verb','মানিয়ে নেওয়া','Change to suit new conditions.','Farmers adapt to changing weather.','adapt to change','Environment'],
  ['benefit','noun','সুবিধা','An advantage or positive effect.','The project has several benefits.','mutual benefit','General'],
- ['capacity','noun','ধারণক্ষমতা','The maximum amount something can hold or do.','The hall has limited capacity.','increase capacity','Services'],
+ ['capacity','noun','ধারণক্ষমতা; সর্বোচ্চ সামর্থ্য','The maximum amount something can hold or do.','The hall has limited capacity.','increase capacity','Services'],
  ['contribute','verb','অবদান রাখা','Give or help produce a result.','Volunteers contribute their time.','contribute to growth','Community'],
  ['convincing','adjective','বিশ্বাসযোগ্য','Persuasive or believable.','The essay offers convincing evidence.','convincing argument','Writing'],
  ['distribute','verb','বিতরণ করা','Share things among people or places.','The farm distributes vegetables locally.','distribute evenly','Economy'],
@@ -54,18 +54,18 @@ const vocabulary:[string,string,string,string,string,string,string][]=[
  ['inadequate','adjective','অপর্যাপ্ত','Not enough or not satisfactory.','The facilities were inadequate.','inadequate funding','Services'],
  ['innovative','adjective','উদ্ভাবনী','Using new ideas or methods.','The workshop developed innovative tools.','innovative approach','Technology'],
  ['monitor','verb','পর্যবেক্ষণ করা','Observe and check over time.','Staff monitor water quality.','monitor progress','Research'],
- ['obtain','verb','অর্জন করা','Get or acquire something.','Applicants must obtain permission.','obtain approval','Work'],
+ ['obtain','verb','পাওয়া; অর্জন করা','Get or acquire something.','Applicants must obtain permission.','obtain approval','Work'],
  ['overall','adjective','সামগ্রিক','Considering all parts together.','The overall trend was upward.','overall pattern','Writing'],
  ['priority','noun','অগ্রাধিকার','Something considered more important than others.','Safety is the highest priority.','top priority','Work'],
  ['proportion','noun','অনুপাত','A part of a whole.','A large proportion of students commute.','small proportion','Trends'],
- ['recover','verb','পুনরুদ্ধার করা','Return to a normal or better state.','The habitat recovered slowly.','recover gradually','Environment'],
+ ['recover','verb','সেরে ওঠা; আগের স্বাভাবিক অবস্থায় ফিরে আসা','Return to a normal or better state.','The habitat recovered slowly.','recover gradually','Environment'],
  ['reliable','adjective','নির্ভরযোগ্য','Able to be trusted or depended on.','The researchers need reliable data.','reliable source','Research'],
  ['restrict','verb','সীমিত করা','Limit what can be done.','The rules restrict vehicle access.','restrict access','Services'],
  ['retain','verb','ধরে রাখা','Keep or continue to have.','The museum retained its original collection.','retain information','Education'],
- ['substantial','adjective','যথেষ্ট বড়','Considerable in size or importance.','The scheme requires substantial investment.','substantial increase','Economy'],
+ ['substantial','adjective','উল্লেখযোগ্য পরিমাণের; যথেষ্ট বড়','Considerable in size or importance.','The scheme requires substantial investment.','substantial increase','Economy'],
  ['temporary','adjective','সাময়িক','Lasting for only a limited time.','The road closure is temporary.','temporary solution','Services']
 ];
-export const TRAINING_VOCAB:VocabCard[]=[...INITIAL_VOCAB_CARDS,...vocabulary.map(([word,partOfSpeech,meaningBn,definitionEn,exampleEn,collocation,topic])=>({id:'vocab-'+word,word,partOfSpeech,meaningBn,definitionEn,exampleEn,collocation,topic,intervalDays:1,dueAt:'2000-01-01T00:00:00.000Z'}))];
+export const TRAINING_VOCAB:VocabCard[]=[...INITIAL_VOCAB_CARDS.map(c=>({...c,intervalDays:1,dueAt:'2000-01-01T00:00:00.000Z'})),...vocabulary.map(([word,partOfSpeech,meaningBn,definitionEn,exampleEn,collocation,topic])=>({id:'vocab-'+word,word,partOfSpeech,meaningBn,definitionEn,exampleEn,collocation,topic,intervalDays:1,dueAt:'2000-01-01T00:00:00.000Z'}))];
 
 function essay(id:string,title:string,prompt:string,outline:string,model:string):WritingTaskItem{
  return {id,label:'Task 2 Essay',track:'both',minWords:250,timeMinutes:40,title,prompt,instructionBn:'প্রশ্নের সব অংশের জবাব দিন। thesis, দুটি মূল যুক্তি, উদাহরণ এবং conclusion লিখুন।',modelAnswerNote:'Original guided outline and paragraph example, not an examiner-marked essay.',modelAnswer:'Outline: '+outline+'\n\nExample paragraph: '+model};

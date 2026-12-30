@@ -185,6 +185,10 @@ export interface VocabCard {
   topic: string;
   intervalDays: number;
   dueAt: string;
+  /** Added by Vocabulary Studio; absent in earlier local records. */
+  lastReviewedAt?: string;
+  reviewCount?: number;
+  lastOutcome?: 'again' | 'good' | 'easy';
 }
 
 export interface StudyTask {

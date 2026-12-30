@@ -1,0 +1,322 @@
+[
+  {
+    "id": "v1",
+    "word": "compounding",
+    "exampleEn": "Low-lying cities face a compounding heat challenge each summer.",
+    "ipa": "kəmˈpaʊndɪŋ",
+    "exampleBn": "নিচু এলাকার শহরগুলো প্রতি গ্রীষ্মে ক্রমেই বাড়তে থাকা তাপের সমস্যার মুখোমুখি হয়।",
+    "collocationBn": "ক্রমবর্ধমান প্রভাব / জটিলতর সমস্যা"
+  },
+  {
+    "id": "v2",
+    "word": "albedo",
+    "exampleEn": "White roofs have a much higher albedo than dark asphalt.",
+    "ipa": "ælˈbiːdəʊ",
+    "exampleBn": "গাঢ় রঙের অ্যাসফল্টের তুলনায় সাদা ছাদের আলো প্রতিফলনের ক্ষমতা অনেক বেশি।",
+    "collocationBn": "অধিক আলো প্রতিফলনকারী পৃষ্ঠ"
+  },
+  {
+    "id": "v3",
+    "word": "permeable",
+    "exampleEn": "Permeable pavements help reduce monsoon street flooding.",
+    "ipa": "ˈpɜːmiəbl",
+    "exampleBn": "পানি চুঁইয়ে যেতে পারে এমন রাস্তার উপরিভাগ বর্ষায় রাস্তার জলাবদ্ধতা কমাতে সাহায্য করে।",
+    "collocationBn": "পানিভেদ্য পৃষ্ঠ / রাস্তার উপরিভাগ"
+  },
+  {
+    "id": "v4",
+    "word": "deteriorate",
+    "exampleEn": "Without regular maintenance, drainage systems deteriorate quickly.",
+    "ipa": "dɪˈtɪəriəreɪt",
+    "exampleBn": "নিয়মিত রক্ষণাবেক্ষণ না করলে পানি নিষ্কাশন ব্যবস্থার দ্রুত অবনতি ঘটে।",
+    "collocationBn": "দ্রুত অবনতি হওয়া / কয়েক বছরের মধ্যে অবনতি হওয়া"
+  },
+  {
+    "id": "v5",
+    "word": "localized",
+    "exampleEn": "Shaded canals create localized pockets of cooler air.",
+    "ipa": "ˈləʊkəlaɪzd",
+    "exampleBn": "ছায়াযুক্ত খালগুলো নির্দিষ্ট কিছু ছোট এলাকায় শীতল বাতাস তৈরি করে।",
+    "collocationBn": "স্থানীয় প্রভাব / নির্দিষ্ট ছোট এলাকা"
+  },
+  {
+    "id": "vocab-allocate",
+    "word": "allocate",
+    "exampleEn": "The council allocates funds to public transport.",
+    "ipa": "ˈæləkeɪt",
+    "exampleBn": "স্থানীয় পরিষদ গণপরিবহনের জন্য অর্থ বরাদ্দ করে।",
+    "collocationBn": "সম্পদ বরাদ্দ করা"
+  },
+  {
+    "id": "vocab-assess",
+    "word": "assess",
+    "exampleEn": "Researchers assess the impact of noise.",
+    "ipa": "əˈses",
+    "exampleBn": "গবেষকেরা শব্দদূষণের প্রভাব মূল্যায়ন করেন।",
+    "collocationBn": "প্রভাব মূল্যায়ন করা"
+  },
+  {
+    "id": "vocab-constraint",
+    "word": "constraint",
+    "exampleEn": "Cost is a major constraint.",
+    "ipa": "kənˈstreɪnt",
+    "exampleBn": "ব্যয় একটি বড় সীমাবদ্ধতা।",
+    "collocationBn": "আর্থিক সীমাবদ্ধতা"
+  },
+  {
+    "id": "vocab-decline",
+    "word": "decline",
+    "exampleEn": "The number of visitors declined in winter.",
+    "ipa": "dɪˈklaɪn",
+    "exampleBn": "শীতকালে দর্শনার্থীর সংখ্যা কমে গিয়েছিল।",
+    "collocationBn": "দ্রুত কমে যাওয়া"
+  },
+  {
+    "id": "vocab-efficient",
+    "word": "efficient",
+    "exampleEn": "The new system is more efficient.",
+    "ipa": "ɪˈfɪʃənt",
+    "exampleBn": "নতুন ব্যবস্থাটি কম সম্পদ ব্যবহার করে আরও ভালো ফল দেয়।",
+    "collocationBn": "জ্বালানি সাশ্রয়ী"
+  },
+  {
+    "id": "vocab-maintain",
+    "word": "maintain",
+    "exampleEn": "Residents maintain the shared garden.",
+    "ipa": "meɪnˈteɪn",
+    "exampleBn": "বাসিন্দারা সবার ব্যবহারের বাগানটি রক্ষণাবেক্ষণ করেন।",
+    "collocationBn": "মান বজায় রাখা"
+  },
+  {
+    "id": "vocab-participate",
+    "word": "participate",
+    "exampleEn": "Students participate in the survey.",
+    "ipa": "pɑːˈtɪsɪpeɪt",
+    "exampleBn": "শিক্ষার্থীরা জরিপে অংশগ্রহণ করে।",
+    "collocationBn": "সক্রিয়ভাবে অংশগ্রহণ করা"
+  },
+  {
+    "id": "vocab-significant",
+    "word": "significant",
+    "exampleEn": "There was a significant improvement.",
+    "ipa": "sɪɡˈnɪfɪkənt",
+    "exampleBn": "একটি উল্লেখযোগ্য উন্নতি হয়েছিল।",
+    "collocationBn": "উল্লেখযোগ্য পরিবর্তন"
+  },
+  {
+    "id": "vocab-sustainable",
+    "word": "sustainable",
+    "exampleEn": "The city needs sustainable transport.",
+    "ipa": "səˈsteɪnəbl",
+    "exampleBn": "শহরটির টেকসই পরিবহন প্রয়োজন।",
+    "collocationBn": "টেকসই উন্নয়ন"
+  },
+  {
+    "id": "vocab-variation",
+    "word": "variation",
+    "exampleEn": "There is seasonal variation in rainfall.",
+    "ipa": "ˌveəriˈeɪʃən",
+    "exampleBn": "বৃষ্টিপাতের পরিমাণে ঋতুভেদে তারতম্য থাকে।",
+    "collocationBn": "অঞ্চলভেদে তারতম্য"
+  },
+  {
+    "id": "vocab-accessible",
+    "word": "accessible",
+    "exampleEn": "The library is accessible to all.",
+    "ipa": "əkˈsesəbl",
+    "exampleBn": "গ্রন্থাগারটি সবার জন্য ব্যবহারযোগ্য।",
+    "collocationBn": "সহজলভ্য সেবা"
+  },
+  {
+    "id": "vocab-adapt",
+    "word": "adapt",
+    "exampleEn": "Farmers adapt to changing weather.",
+    "ipa": "əˈdæpt",
+    "exampleBn": "কৃষকেরা পরিবর্তনশীল আবহাওয়ার সঙ্গে মানিয়ে নেন।",
+    "collocationBn": "পরিবর্তনের সঙ্গে মানিয়ে নেওয়া"
+  },
+  {
+    "id": "vocab-benefit",
+    "word": "benefit",
+    "exampleEn": "The project has several benefits.",
+    "ipa": "ˈbenɪfɪt",
+    "exampleBn": "প্রকল্পটির বেশ কয়েকটি সুবিধা রয়েছে।",
+    "collocationBn": "পারস্পরিক সুবিধা"
+  },
+  {
+    "id": "vocab-capacity",
+    "word": "capacity",
+    "exampleEn": "The hall has limited capacity.",
+    "ipa": "kəˈpæsəti",
+    "exampleBn": "হলটির ধারণক্ষমতা সীমিত।",
+    "collocationBn": "ধারণক্ষমতা বাড়ানো"
+  },
+  {
+    "id": "vocab-contribute",
+    "word": "contribute",
+    "exampleEn": "Volunteers contribute their time.",
+    "ipa": "kənˈtrɪbjuːt",
+    "exampleBn": "স্বেচ্ছাসেবীরা তাঁদের সময় দিয়ে অবদান রাখেন।",
+    "collocationBn": "বৃদ্ধিতে অবদান রাখা"
+  },
+  {
+    "id": "vocab-convincing",
+    "word": "convincing",
+    "exampleEn": "The essay offers convincing evidence.",
+    "ipa": "kənˈvɪnsɪŋ",
+    "exampleBn": "প্রবন্ধটিতে বিশ্বাসযোগ্য প্রমাণ দেওয়া হয়েছে।",
+    "collocationBn": "বিশ্বাসযোগ্য যুক্তি"
+  },
+  {
+    "id": "vocab-distribute",
+    "word": "distribute",
+    "exampleEn": "The farm distributes vegetables locally.",
+    "ipa": "dɪˈstrɪbjuːt",
+    "exampleBn": "খামারটি স্থানীয়ভাবে সবজি বিতরণ করে।",
+    "collocationBn": "সমানভাবে বিতরণ করা"
+  },
+  {
+    "id": "vocab-diverse",
+    "word": "diverse",
+    "exampleEn": "The park supports diverse habitats.",
+    "ipa": "daɪˈvɜːs",
+    "exampleBn": "পার্কটি বিভিন্ন ধরনের প্রাণী ও উদ্ভিদের আবাসস্থলকে সহায়তা করে।",
+    "collocationBn": "বৈচিত্র্যপূর্ণ জনসংখ্যা"
+  },
+  {
+    "id": "vocab-emerge",
+    "word": "emerge",
+    "exampleEn": "New problems emerged during the trial.",
+    "ipa": "ɪˈmɜːdʒ",
+    "exampleBn": "পরীক্ষামূলক কার্যক্রম চলাকালে নতুন সমস্যা দেখা দিয়েছিল।",
+    "collocationBn": "ধীরে ধীরে প্রকাশ পাওয়া"
+  },
+  {
+    "id": "vocab-estimate",
+    "word": "estimate",
+    "exampleEn": "Scientists estimate the costs.",
+    "ipa": "ˈestɪmeɪt",
+    "exampleBn": "বিজ্ঞানীরা খরচের আনুমানিক হিসাব করেন।",
+    "collocationBn": "নির্ভুলভাবে অনুমান করা"
+  },
+  {
+    "id": "vocab-flexible",
+    "word": "flexible",
+    "exampleEn": "Employees prefer flexible hours.",
+    "ipa": "ˈfleksəbl",
+    "exampleBn": "কর্মীরা নমনীয় কর্মঘণ্টা পছন্দ করেন।",
+    "collocationBn": "নমনীয় সময়সূচি"
+  },
+  {
+    "id": "vocab-impact",
+    "word": "impact",
+    "exampleEn": "Traffic has an impact on air quality.",
+    "ipa": "ˈɪmpækt",
+    "exampleBn": "যানবাহন চলাচল বাতাসের মানের ওপর প্রভাব ফেলে।",
+    "collocationBn": "পরিবেশগত প্রভাব"
+  },
+  {
+    "id": "vocab-inadequate",
+    "word": "inadequate",
+    "exampleEn": "The facilities were inadequate.",
+    "ipa": "ɪnˈædɪkwət",
+    "exampleBn": "সুযোগ-সুবিধাগুলো অপর্যাপ্ত ছিল।",
+    "collocationBn": "অপর্যাপ্ত অর্থায়ন"
+  },
+  {
+    "id": "vocab-innovative",
+    "word": "innovative",
+    "exampleEn": "The workshop developed innovative tools.",
+    "ipa": "ˈɪnəveɪtɪv",
+    "exampleBn": "কর্মশালায় উদ্ভাবনী সরঞ্জাম তৈরি করা হয়েছিল।",
+    "collocationBn": "উদ্ভাবনী পদ্ধতি"
+  },
+  {
+    "id": "vocab-monitor",
+    "word": "monitor",
+    "exampleEn": "Staff monitor water quality.",
+    "ipa": "ˈmɒnɪtə",
+    "exampleBn": "কর্মীরা পানির মান নিয়মিত পর্যবেক্ষণ করেন।",
+    "collocationBn": "অগ্রগতি পর্যবেক্ষণ করা"
+  },
+  {
+    "id": "vocab-obtain",
+    "word": "obtain",
+    "exampleEn": "Applicants must obtain permission.",
+    "ipa": "əbˈteɪn",
+    "exampleBn": "আবেদনকারীদের অনুমতি নিতে হবে।",
+    "collocationBn": "অনুমোদন পাওয়া"
+  },
+  {
+    "id": "vocab-overall",
+    "word": "overall",
+    "exampleEn": "The overall trend was upward.",
+    "ipa": "ˌəʊvərˈɔːl",
+    "exampleBn": "সামগ্রিক প্রবণতা ছিল ঊর্ধ্বমুখী।",
+    "collocationBn": "সামগ্রিক ধরন"
+  },
+  {
+    "id": "vocab-priority",
+    "word": "priority",
+    "exampleEn": "Safety is the highest priority.",
+    "ipa": "praɪˈɒrəti",
+    "exampleBn": "নিরাপত্তা সর্বোচ্চ অগ্রাধিকার পায়।",
+    "collocationBn": "সর্বোচ্চ অগ্রাধিকার"
+  },
+  {
+    "id": "vocab-proportion",
+    "word": "proportion",
+    "exampleEn": "A large proportion of students commute.",
+    "ipa": "prəˈpɔːʃən",
+    "exampleBn": "শিক্ষার্থীদের একটি বড় অংশ নিয়মিত যাতায়াত করে।",
+    "collocationBn": "ছোট অংশ / অনুপাত"
+  },
+  {
+    "id": "vocab-recover",
+    "word": "recover",
+    "exampleEn": "The habitat recovered slowly.",
+    "ipa": "rɪˈkʌvə",
+    "exampleBn": "আবাসস্থলটি ধীরে ধীরে আগের অবস্থায় ফিরে এসেছিল।",
+    "collocationBn": "ধীরে ধীরে সেরে ওঠা"
+  },
+  {
+    "id": "vocab-reliable",
+    "word": "reliable",
+    "exampleEn": "The researchers need reliable data.",
+    "ipa": "rɪˈlaɪəbl",
+    "exampleBn": "গবেষকদের নির্ভরযোগ্য তথ্য প্রয়োজন।",
+    "collocationBn": "নির্ভরযোগ্য উৎস"
+  },
+  {
+    "id": "vocab-restrict",
+    "word": "restrict",
+    "exampleEn": "The rules restrict vehicle access.",
+    "ipa": "rɪˈstrɪkt",
+    "exampleBn": "নিয়মগুলো যানবাহনের প্রবেশ সীমিত করে।",
+    "collocationBn": "প্রবেশ সীমিত করা"
+  },
+  {
+    "id": "vocab-retain",
+    "word": "retain",
+    "exampleEn": "The museum retained its original collection.",
+    "ipa": "rɪˈteɪn",
+    "exampleBn": "জাদুঘরটি তার মূল সংগ্রহ ধরে রেখেছিল।",
+    "collocationBn": "তথ্য মনে রাখা"
+  },
+  {
+    "id": "vocab-substantial",
+    "word": "substantial",
+    "exampleEn": "The scheme requires substantial investment.",
+    "ipa": "səbˈstænʃəl",
+    "exampleBn": "পরিকল্পনাটির জন্য বড় অঙ্কের বিনিয়োগ প্রয়োজন।",
+    "collocationBn": "উল্লেখযোগ্য বৃদ্ধি"
+  },
+  {
+    "id": "vocab-temporary",
+    "word": "temporary",
+    "exampleEn": "The road closure is temporary.",
+    "ipa": "ˈtempərəri",
+    "exampleBn": "রাস্তা বন্ধ রাখা সাময়িক।",
+    "collocationBn": "সাময়িক সমাধান"
+  }
+]

@@ -14,6 +14,7 @@ import {
 } from '../fixtures/trainingContent.ts';
 import { getSet } from "../fixtures/contentBank.ts";
 import { family } from "./training.ts";
+import { applyVocabularyReview, vocabularyGoal, mergeVocabularyCatalog } from "./vocabulary.ts";
 
 import { studyKey, type AccountIdentity } from './demoAuth.ts';
 
@@ -127,7 +128,7 @@ function loadState(storageKey:string,account:AccountIdentity): PersistedState {
       speakingCompletedIds: parsed.speakingCompletedIds ?? [],
       readingDrafts: {...(parsed.activeDraft?{[parsed.activeDraft.setId]:parsed.activeDraft}:{}),...(parsed.readingDrafts??{})},
       seenSetIds: Array.from(new Set([...(parsed.seenSetIds??[]),...(parsed.attempts??[]).map(family),...(parsed.activeDraft?[parsed.activeDraft.setId]:[])])),
-      vocabCards: [...(parsed.vocabCards??[]),...TRAINING_VOCAB.filter(c=>!(parsed.vocabCards??[]).some(old=>old.id===c.id))],
+      vocabCards: mergeVocabularyCatalog(parsed.vocabCards??[],TRAINING_VOCAB),
       reviewItems: (parsed.reviewItems??[]).map(r=>({...r,prompt:r.prompt.match(/^Question \d+$/)?getSet(r.setId)?.questions.find(q=>q.id===r.questionId)?.prompt??r.prompt:r.prompt})) ,
     };
   } catch {
@@ -402,19 +403,14 @@ export const AppStoreProvider: React.FC<{ children: React.ReactNode;account:Acco
 
   const reviewVocabCard = useCallback(
     (cardId: string, outcome: 'again' | 'good' | 'easy') => {
-      mutateWithPersist((prev) => ({
-        ...prev,
-        vocabCards: prev.vocabCards.map((c) => {
-          if (c.id !== cardId) return c;
-          const intervalDays = nextSrsInterval(c.intervalDays, outcome);
-          return {
-            ...c,
-            intervalDays,
-            dueAt: addDaysIso(intervalDays),
-          };
-        }),
-        dailyLogs: appendDailyLog(prev.dailyLogs, 1, 'task-review'),
-      }));
+      mutateWithPersist((prev) => {
+        const now = new Date();
+        const cards = applyVocabularyReview(prev.vocabCards,cardId,outcome,now);
+        if(!cards)return prev;
+        const {reviewed,goal,due}=vocabularyGoal(cards,getDhakaDateKey(now),now);
+        return {...prev,vocabCards:cards,
+          dailyLogs:appendDailyLog(prev.dailyLogs,1,reviewed>=goal||due===0?'task-review':undefined)};
+      });
     },
     [mutateWithPersist],
   );

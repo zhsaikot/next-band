@@ -28,7 +28,7 @@ export const AppShell: React.FC = () => {
     { to: '/mock', label: 'IELTS mock tests', icon: ClipboardCheck },
     {
       to: '/review',
-      label: 'Mistakes',
+      label: 'Review & Vocabulary',
       icon: RotateCcw,
       badge: dueCount > 0 ? dueCount : undefined,
     },

@@ -9,6 +9,7 @@ import {
   RotateCcw,
   Target,
   BarChart3,
+  BookOpen,
 } from 'lucide-react';
 import { isDueToday, daysUntilDhakaDate } from '@nextband/domain';
 import { buildTrainingPlan, firstAttempts, availableFor } from '../../app/training.ts';
@@ -23,7 +24,7 @@ export const TodayPage: React.FC = () => {
   const {
     profile,
     attempts,
-    reviewItems,
+    reviewItems, vocabCards,
     dailyLogs,
     studyMinutesToday,
     completedTaskIdsToday,
@@ -32,7 +33,8 @@ export const TodayPage: React.FC = () => {
   } = useAppStore();
 
   const dueMistakes = reviewItems.filter((item) => isDueToday(item)).length;
-  const tasks=buildTrainingPlan({profile,attempts,seenSetIds,completedLessonIds,dueReviewCount:dueMistakes,completedTaskIdsToday,todayKey,writingDrafts,speakingCompletedIds,draftIds:Object.keys(readingDrafts)});
+  const dueVocabCount = vocabCards.filter(card => isDueToday(card)).length;
+  const tasks=buildTrainingPlan({profile,attempts,seenSetIds,completedLessonIds,dueReviewCount:dueMistakes,dueVocabCount,completedTaskIdsToday,todayKey,writingDrafts,speakingCompletedIds,draftIds:Object.keys(readingDrafts)});
   const days=daysUntilDhakaDate(profile.examDate);
   const baseline=firstAttempts(attempts);
 
@@ -110,6 +112,7 @@ export const TodayPage: React.FC = () => {
       </section>
       <section className="nb-ielts-quick-actions" aria-label="IELTS assessment and review">
         <Link to="/mock"><span className="nb-ielts-action-icon"><ClipboardCheck size={21}/></span><span><strong>IELTS mini mocks</strong><small>{freshMocks} fresh timed sets</small></span><ArrowRight size={16}/></Link>
+        <Link to="/review?tab=vocab"><span className="nb-ielts-action-icon"><BookOpen size={21}/></span><span><strong>Vocabulary Studio</strong><small>{dueVocabCount} words due</small></span><ArrowRight size={16}/></Link>
         <Link to="/review"><span className="nb-ielts-action-icon"><RotateCcw size={21}/></span><span><strong>Review mistakes</strong><small>{dueMistakes} due for review</small></span><ArrowRight size={16}/></Link>
       </section>
 
