@@ -11,6 +11,10 @@ import { LearnHubPage, LessonDetailPage } from '../features/learn/LearnPages.tsx
 import { PracticeHubPage } from '../features/practice/PracticeHubPage.tsx';
 import { MockCenterPage } from '../features/mock/MockCenterPage.tsx';
 import { ReadingPlayerPage } from '../features/player/ReadingPlayerPage.tsx';
+import { MockSessionPage } from '../features/full-mock/MockSessionPage.tsx';
+import { MockReadingPage } from '../features/full-mock/MockReadingPage.tsx';
+import { MockWritingPage } from '../features/full-mock/MockWritingPage.tsx';
+import { MockSpeakingPage } from '../features/full-mock/MockSpeakingPage.tsx';
 import { FullListeningExamRoute } from '../features/listening/FullListeningExam.tsx';
 import { ListeningPlayerPage } from '../features/listening/ListeningPlayerPage.tsx';
 import { WritingStudioPage } from '../features/writing/WritingStudioPage.tsx';
@@ -66,6 +70,9 @@ export const App: React.FC = () => (
           <Route path="/onboarding" element={<OnboardingRoute/>}/>
           <Route element={<RequireOnboarding/>}>
             <Route path="/listening/exam/:packId" element={<FullListeningExamRoute/>}/>
+            <Route path="/mock/session/:sessionId/reading" element={<MockReadingPage/>}/>
+            <Route path="/mock/session/:sessionId/writing" element={<MockWritingPage/>}/>
+            <Route path="/mock/session/:sessionId/speaking" element={<MockSpeakingPage/>}/>
             <Route path="/practice/:setId" element={<ReadingPlayerPage/>}/>
             <Route element={<AppShell/>}>
               <Route path="/today" element={<TodayPage/>}/>
@@ -73,6 +80,7 @@ export const App: React.FC = () => (
               <Route path="/learn/:lessonId" element={<LessonDetailPage/>}/>
               <Route path="/practice" element={<PracticeHubPage/>}/>
               <Route path="/mock" element={<MockCenterPage/>}/>
+              <Route path="/mock/session/:sessionId" element={<MockSessionPage/>}/>
               <Route path="/listening" element={<ListeningPlayerPage/>}/>
               <Route path="/writing" element={<WritingStudioPage/>}/>
               <Route path="/speaking" element={<SpeakingStudioPage/>}/>

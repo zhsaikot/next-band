@@ -1,0 +1,2652 @@
+{
+  "id": "mock-full-02",
+  "title": "Full Mock Test 02",
+  "theme": "Community, science and practical problem-solving",
+  "reading": {
+    "academic": {
+      "sections": [
+        {
+          "title": "Maintaining the Marketable Quality of Leaf Crops",
+          "paragraphs": [
+            {
+              "label": "S1-A",
+              "text": "The following passage describes a fictional horticultural study at a group of small farms. At the start of the project, the growers at Elmwick Cooperative believed that their principal difficulty was the quantity of vegetables leaving the field each morning. Their advisers had noticed a different problem: much of the lettuce and spinach was still edible when it reached the distribution depot, but it no longer met the appearance requirements of shops. The team decided to investigate methods of maintaining marketable quality between harvesting and delivery. They did not attempt to increase crop yield. This distinction mattered, because an intervention that produced more leaves would not necessarily reduce the amount rejected."
+            },
+            {
+              "label": "S1-B",
+              "text": "The first stage consisted of an observation exercise rather than an equipment trial. Field assistants followed produce from the moment it was picked, using numbered containers to record its route. They measured the temperature of selected batches and noted the elapsed time before each handling activity. Some containers went straight to a sheltered collection point while others remained beside the picking area until a trailer became available. The assistants explained their work to growers but asked them to carry on with their usual routines. Without a reliable account of existing practices, the researchers argued, they would be unable to decide which changes might be justified. The observation exercise lasted eight weeks, longer than the original plan."
+            },
+            {
+              "label": "S1-C",
+              "text": "After discussing these records, the researchers chose to investigate two interventions that did not require changes to the way crops were cultivated. The first involved placing freshly filled containers beneath a portable reflective canopy. The second involved moving vegetables into a small cooled room sooner than usual. Some growers suggested comparing separate varieties under the two conditions. The team rejected this idea because differences between varieties might obscure the effect of handling. Instead, each trial used batches from the same harvest, divided into comparable groups. One group followed normal practice, and the other group received the intervention. The arrangement did not eliminate every source of uncertainty, but it reduced the likelihood of confusing pre-harvest differences with the consequences of handling."
+            },
+            {
+              "label": "S1-D",
+              "text": "An early complication was that the research team and the growers attached different meanings to the phrase 'quality improvement'. A researcher might be satisfied to find that leaves retained slightly more water. A shop buyer, by contrast, might reject a batch simply because too many leaves had visible damage. The researchers therefore introduced a commercial assessment as well as their physical measurements. Staff who checked produce at the depot were not told which intervention a batch had received, although the field assistants knew. The depot staff assigned each batch to one of three categories: acceptable for display, suitable for immediate processing, or unsuitable for sale. Their task was to judge the produce rather than recommend a storage method."
+            },
+            {
+              "label": "S1-E",
+              "text": "The canopy was initially attractive to the cooperative because it could be transported in an ordinary farm vehicle. However, the measurements revealed a limitation. At a particular site, staff regularly placed containers in the canopy's shade but delayed moving them to the collection point because the covered area seemed like a convenient temporary store. As a result, the improvement in leaf condition was smaller than expected. An intervention that appeared simple had altered working habits. This finding persuaded the researchers to record the behaviour of staff during the cooled-room trials, not just the condition of the vegetables. The canopy was retained as a possible tool, but the team no longer assumed that providing shade alone would produce consistent results."
+            },
+            {
+              "label": "S1-F",
+              "text": "The cooled-room trials produced a clearer difference in the depot assessments when the waiting period before cooling was reduced. They also revealed a difficulty unrelated to the performance of the cooling equipment. If several growers arrived together, employees spent time identifying the ownership of containers before placing them inside. The researchers introduced a revised labelling procedure: labels were attached before containers left the field, rather than after arrival. During the final trials, staff reported less confusion during busy periods. The study did not calculate how much electricity the room used, so the researchers were unable to compare its operating costs with those of the canopy. They recommended that a subsequent investigation collect these figures."
+            },
+            {
+              "label": "S1-G",
+              "text": "At the end of the project, Elmwick's committee had hoped to issue a single instruction that every member could follow. Instead, the researchers advised each farm to examine its handling sequence and identify the places where produce waited unnecessarily. They suggested testing a change on a few comparable batches before purchasing expensive equipment or reorganising an entire farm. The committee accepted this recommendation and prepared a short form that growers could use to record when containers were filled, collected, labelled and delivered. The lesson of the fictional project was that the effectiveness of a new technology cannot be separated from the circumstances in which it is used. A farm that faces a different combination of delays might need a different solution."
+            }
+          ],
+          "questions": [
+            {
+              "type": "true_false_not_given",
+              "prompt": "The main goal of the Elmwick study was to increase the quantity of vegetables grown.",
+              "instruction": "Choose TRUE if the statement agrees with the information, FALSE if it contradicts the information, or NOT GIVEN if the information is not stated.",
+              "acceptedAnswers": [
+                "FALSE"
+              ],
+              "evidenceParagraph": "S1-A",
+              "evidenceQuote": "They did not attempt to increase crop yield.",
+              "rationaleEn": "The team investigated handling quality rather than crop production.",
+              "rationaleBn": "গবেষণার লক্ষ্য ছিল ফসলের গুণমান বজায় রাখা, উৎপাদনের পরিমাণ বাড়ানো নয়।",
+              "options": [
+                {
+                  "id": "TRUE",
+                  "label": "TRUE"
+                },
+                {
+                  "id": "FALSE",
+                  "label": "FALSE"
+                },
+                {
+                  "id": "NOT GIVEN",
+                  "label": "NOT GIVEN"
+                }
+              ],
+              "tag": "not_given_confusion"
+            },
+            {
+              "type": "true_false_not_given",
+              "prompt": "During the initial observation stage, the assistants asked growers to change their usual working routines.",
+              "instruction": "Choose TRUE if the statement agrees with the information, FALSE if it contradicts the information, or NOT GIVEN if the information is not stated.",
+              "acceptedAnswers": [
+                "FALSE"
+              ],
+              "evidenceParagraph": "S1-B",
+              "evidenceQuote": "asked them to carry on with their usual routines",
+              "rationaleEn": "They deliberately observed existing behaviour.",
+              "rationaleBn": "সহকারীরা চাষিদের স্বাভাবিক কাজের পদ্ধতি চালিয়ে যেতে বলেছিলেন।",
+              "options": [
+                {
+                  "id": "TRUE",
+                  "label": "TRUE"
+                },
+                {
+                  "id": "FALSE",
+                  "label": "FALSE"
+                },
+                {
+                  "id": "NOT GIVEN",
+                  "label": "NOT GIVEN"
+                }
+              ],
+              "tag": "not_given_confusion"
+            },
+            {
+              "type": "true_false_not_given",
+              "prompt": "The observation stage was originally scheduled to last six weeks.",
+              "instruction": "Choose TRUE if the statement agrees with the information, FALSE if it contradicts the information, or NOT GIVEN if the information is not stated.",
+              "acceptedAnswers": [
+                "NOT GIVEN"
+              ],
+              "evidenceParagraph": "S1-B",
+              "evidenceQuote": "The observation exercise lasted eight weeks, longer than the original plan.",
+              "rationaleEn": "The actual duration and the fact of an extension are stated, but the original duration is not specified.",
+              "rationaleBn": "বাস্তবে আট সপ্তাহ লেগেছিল; মূল পরিকল্পনায় ঠিক কত সপ্তাহ ছিল তা বলা হয়নি।",
+              "options": [
+                {
+                  "id": "TRUE",
+                  "label": "TRUE"
+                },
+                {
+                  "id": "FALSE",
+                  "label": "FALSE"
+                },
+                {
+                  "id": "NOT GIVEN",
+                  "label": "NOT GIVEN"
+                }
+              ],
+              "tag": "not_given_confusion"
+            },
+            {
+              "type": "true_false_not_given",
+              "prompt": "The investigators divided vegetables from the same harvest into comparison groups.",
+              "instruction": "Choose TRUE if the statement agrees with the information, FALSE if it contradicts the information, or NOT GIVEN if the information is not stated.",
+              "acceptedAnswers": [
+                "TRUE"
+              ],
+              "evidenceParagraph": "S1-C",
+              "evidenceQuote": "each trial used batches from the same harvest, divided into comparable groups",
+              "rationaleEn": "Using the same harvest reduced differences unrelated to handling.",
+              "rationaleBn": "একই ফসলের অংশগুলো তুলনামূলক দলে ভাগ করা হয়েছিল।",
+              "options": [
+                {
+                  "id": "TRUE",
+                  "label": "TRUE"
+                },
+                {
+                  "id": "FALSE",
+                  "label": "FALSE"
+                },
+                {
+                  "id": "NOT GIVEN",
+                  "label": "NOT GIVEN"
+                }
+              ],
+              "tag": "not_given_confusion"
+            },
+            {
+              "type": "true_false_not_given",
+              "prompt": "The people who assessed the batches at the depot knew how each batch had been treated.",
+              "instruction": "Choose TRUE if the statement agrees with the information, FALSE if it contradicts the information, or NOT GIVEN if the information is not stated.",
+              "acceptedAnswers": [
+                "FALSE"
+              ],
+              "evidenceParagraph": "S1-D",
+              "evidenceQuote": "Staff who checked produce at the depot were not told which intervention a batch had received",
+              "rationaleEn": "The depot assessors were unaware of the treatment; the field assistants knew.",
+              "rationaleBn": "ডিপোর পরীক্ষকদের কোনো ব্যাচে কোন পদ্ধতি প্রয়োগ করা হয়েছিল তা জানানো হয়নি।",
+              "options": [
+                {
+                  "id": "TRUE",
+                  "label": "TRUE"
+                },
+                {
+                  "id": "FALSE",
+                  "label": "FALSE"
+                },
+                {
+                  "id": "NOT GIVEN",
+                  "label": "NOT GIVEN"
+                }
+              ],
+              "tag": "not_given_confusion"
+            },
+            {
+              "type": "mcq_single",
+              "prompt": "Why did the researchers decline the growers’ suggestion about crop varieties?",
+              "instruction": "Choose ONE correct answer.",
+              "acceptedAnswers": [
+                "B"
+              ],
+              "evidenceParagraph": "S1-C",
+              "evidenceQuote": "differences between varieties might obscure the effect of handling",
+              "rationaleEn": "A variety difference could make the handling treatment difficult to evaluate.",
+              "rationaleBn": "ভিন্ন জাতের বৈশিষ্ট্য ব্যবস্থাপনার প্রকৃত প্রভাব বুঝতে বাধা দিতে পারত।",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "The available equipment worked with only one variety."
+                },
+                {
+                  "id": "B",
+                  "label": "The effect of handling could be confused with other differences."
+                },
+                {
+                  "id": "C",
+                  "label": "The proposed varieties took too long to ripen."
+                },
+                {
+                  "id": "D",
+                  "label": "Research staff did not know how to grow the other varieties."
+                }
+              ],
+              "tag": "distractor_trap"
+            },
+            {
+              "type": "mcq_single",
+              "prompt": "What was the main distinction between the two forms of quality assessment?",
+              "instruction": "Choose ONE correct answer.",
+              "acceptedAnswers": [
+                "D"
+              ],
+              "evidenceParagraph": "S1-D",
+              "evidenceQuote": "A researcher might be satisfied to find that leaves retained slightly more water. A shop buyer, by contrast, might reject a batch simply because too many leaves had visible damage.",
+              "rationaleEn": "A physical improvement was not sufficient to meet commercial appearance requirements.",
+              "rationaleBn": "পাতায় পানি বজায় থাকলেই যে বাজারের দৃশ্যমান মানদণ্ড পূরণ হবে এমন নয়।",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "The depot judged transport costs while researchers judged crop yield."
+                },
+                {
+                  "id": "B",
+                  "label": "The depot recorded field temperature while researchers interviewed buyers."
+                },
+                {
+                  "id": "C",
+                  "label": "The depot had three judges and researchers had only two."
+                },
+                {
+                  "id": "D",
+                  "label": "A measurable physical improvement did not necessarily make produce suitable for shops."
+                }
+              ],
+              "tag": "distractor_trap"
+            },
+            {
+              "type": "mcq_single",
+              "prompt": "Why was the canopy’s effect disappointing at one site?",
+              "instruction": "Choose ONE correct answer.",
+              "acceptedAnswers": [
+                "A"
+              ],
+              "evidenceParagraph": "S1-E",
+              "evidenceQuote": "delayed moving them to the collection point because the covered area seemed like a convenient temporary store",
+              "rationaleEn": "Staff let the produce wait longer because the covered area appeared suitable for storage.",
+              "rationaleBn": "ছাউনি সুবিধাজনক অস্থায়ী সংরক্ষণস্থল মনে হওয়ায় কর্মীরা পণ্য সরাতে দেরি করেছিলেন।",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "Staff changed the timing of a subsequent handling step."
+                },
+                {
+                  "id": "B",
+                  "label": "It was too large to fit into normal vehicles."
+                },
+                {
+                  "id": "C",
+                  "label": "The trial compared two different crop varieties."
+                },
+                {
+                  "id": "D",
+                  "label": "The growers asked employees to remove the canopy."
+                }
+              ],
+              "tag": "distractor_trap"
+            },
+            {
+              "type": "mcq_single",
+              "prompt": "What additional practice caused a problem at the cooled room?",
+              "instruction": "Choose ONE correct answer.",
+              "acceptedAnswers": [
+                "C"
+              ],
+              "evidenceParagraph": "S1-F",
+              "evidenceQuote": "employees spent time identifying the ownership of containers before placing them inside",
+              "rationaleEn": "Checking which grower owned a container created a delay.",
+              "rationaleBn": "কনটেইনার কোন চাষির তা শনাক্ত করতে গিয়ে বিলম্ব হয়েছিল।",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "Employees repeatedly emptied the room."
+                },
+                {
+                  "id": "B",
+                  "label": "The room was unavailable on certain weekdays."
+                },
+                {
+                  "id": "C",
+                  "label": "Ownership checks took extra time on arrival."
+                },
+                {
+                  "id": "D",
+                  "label": "Electricity use increased beyond its permitted limit."
+                }
+              ],
+              "tag": "distractor_trap"
+            },
+            {
+              "type": "short_answer",
+              "prompt": "To keep track of each batch’s route, assistants used ______.",
+              "instruction": "Complete the statement using NO MORE THAN 2 WORDS from the text.",
+              "acceptedAnswers": [
+                "numbered containers"
+              ],
+              "evidenceParagraph": "S1-B",
+              "evidenceQuote": "using numbered containers to record its route",
+              "rationaleEn": "The specified method was numbered containers.",
+              "rationaleBn": "পথ অনুসরণ করতে নম্বর দেওয়া কনটেইনার ব্যবহার করা হয়েছিল।",
+              "maxWords": 2,
+              "tag": "word_limit"
+            },
+            {
+              "type": "short_answer",
+              "prompt": "Apart from the canopy, the second intervention involved a ______.",
+              "instruction": "Complete the statement using NO MORE THAN 2 WORDS from the text.",
+              "acceptedAnswers": [
+                "cooled room"
+              ],
+              "evidenceParagraph": "S1-C",
+              "evidenceQuote": "moving vegetables into a small cooled room sooner than usual",
+              "rationaleEn": "The second method used a cooled room.",
+              "rationaleBn": "দ্বিতীয় পদ্ধতিটি ছিল ঠান্ডা কক্ষে দ্রুত পণ্য নেওয়া।",
+              "maxWords": 2,
+              "tag": "word_limit"
+            },
+            {
+              "type": "short_answer",
+              "prompt": "To deal with congestion, the revised procedure changed when ______ were attached.",
+              "instruction": "Complete the statement using NO MORE THAN 1 WORD from the text.",
+              "acceptedAnswers": [
+                "labels"
+              ],
+              "evidenceParagraph": "S1-F",
+              "evidenceQuote": "labels were attached before containers left the field",
+              "rationaleEn": "The revised process applied the labels before departure.",
+              "rationaleBn": "নতুন নিয়মে মাঠ থেকে কনটেইনার বের হওয়ার আগেই লেবেল লাগানো হয়েছিল।",
+              "maxWords": 1,
+              "tag": "word_limit"
+            },
+            {
+              "type": "short_answer",
+              "prompt": "The team could not compare operating costs because it had not measured the ______ consumed.",
+              "instruction": "Complete the statement using NO MORE THAN 1 WORD from the text.",
+              "acceptedAnswers": [
+                "electricity"
+              ],
+              "evidenceParagraph": "S1-F",
+              "evidenceQuote": "The study did not calculate how much electricity the room used",
+              "rationaleEn": "Electricity consumption was not measured.",
+              "rationaleBn": "বিদ্যুৎ ব্যবহারের পরিমাণ হিসাব করা হয়নি।",
+              "maxWords": 1,
+              "tag": "word_limit"
+            }
+          ]
+        },
+        {
+          "title": "Designing a Museum for Working Objects",
+          "paragraphs": [
+            {
+              "label": "S2-A",
+              "text": "This fictional case study concerns the conversion of an old municipal building into a museum for working objects. The museum's collection included clocks, models of workshop machinery, and small tools that visitors could examine through protective cases. During the planning stage, the architects proposed making the large central hall the principal display room. It offered an attractive view of the entrance and enough floor area to accommodate visitors on busy days. The curator supported the proposal in principle but drew attention to the building's upper floors, where activities might transmit movement into the hall below. The project therefore included a study of how people and objects could share the structure without imposing unnecessary risks on the collection."
+            },
+            {
+              "label": "S2-B",
+              "text": "Initially the design team borrowed a set of instruments from a university laboratory. The instruments recorded the movement of particular points on the floor over short periods. The architects regarded these readings as useful evidence rather than as an immediate verdict on the building. They measured during several activities, including ordinary walking, the delivery of supplies by trolley, and the setting up of chairs for a meeting. A striking feature of the early graphs was not simply the size of the largest movements, but the variation between ostensibly similar events. Two trolleys carrying the same load could produce different readings when one crossed a join in the flooring and the other travelled along a smoother surface."
+            },
+            {
+              "label": "S2-C",
+              "text": "To learn what those movements might mean for objects, the conservation team assembled a series of replicas. The museum did not expose original objects to deliberately repeated movement. The replicas were designed to have comparable proportions and weight to particular objects, but the researchers emphasised that this did not reproduce every property of the originals. They were especially interested in whether a piece slid slightly on its base, rocked back and forth, or remained still. A camera made close-up recordings, which the staff examined alongside the instrument readings. The team found that a brief disturbance of considerable size did not always create the same type of movement as a series of smaller disturbances."
+            },
+            {
+              "label": "S2-D",
+              "text": "At this point, there was disagreement over how to present the findings. One consultant recommended a single numerical threshold above which no object should be displayed. The conservation team preferred to consider the form and duration of the movement, as well as the construction of the object and the way it was supported. The curator had another concern: a numerical rule might be easier for staff to apply, but it could also encourage them to believe that a display was safe merely because one measurement fell below a particular figure. The team eventually agreed that they would use the recorded values to guide further checks rather than treat a threshold as a guarantee."
+            },
+            {
+              "label": "S2-E",
+              "text": "The designers first considered changing the location of the gallery containing the most delicate models. It would have been possible to display them in a smaller room at the rear of the building. The proposal was not adopted, partly because the smaller room had a narrow doorway and would have complicated the evacuation plan. Instead, the team investigated ways of reducing the movement of objects within their cases. Specially shaped mounts, which held replicas securely without obstructing the relevant details, were tested. The appearance of each mount mattered as well: the curator wanted visitors to be able to understand the model's structure rather than find it hidden by a bulky support."
+            },
+            {
+              "label": "S2-F",
+              "text": "A second response was to review the building's programme of activities. An early draft of the museum's operating plan invited outside groups to use the room above the central gallery for a wide range of events. The revised plan limited the types of furniture that could be moved during public opening hours and provided another route for deliveries. These decisions were more affordable than rebuilding part of the structure. They did, however, require cooperation between the museum's events staff, its security team and the volunteers who helped with exhibitions. Without a consistent booking process, a room might still be assigned to activities that the designers had not considered."
+            },
+            {
+              "label": "S2-G",
+              "text": "The museum's trustees decided that the monitoring should continue after it opened. They wanted the team to know whether experience in the real building confirmed conclusions drawn from the trials. Instead of installing a permanent instrument beside every case, they bought a few monitors that staff could move to investigate problems as they arose. They also arranged regular inspections of the mounts and created a procedure for recording changes in the way rooms were used. A particularly important safeguard was the requirement to examine evidence from new exhibitions before approving their location. The old tests could not automatically establish the suitability of a case for an object that had never been considered."
+            },
+            {
+              "label": "S2-H",
+              "text": "In the trustees' final account, the museum had succeeded in keeping the main hall open as a gallery while recognising that some choices would have to be reconsidered as the collection changed. The report did not claim that its solution should be copied in all old buildings. Rather, it suggested a way of working: architectural decisions, trial measurements, observations of replicas and the museum's daily operations should inform one another. In this fictional example the value of the initial measurements was not that they removed the need for judgement, but that they gave staff a better basis on which to make it."
+            }
+          ],
+          "questions": [
+            {
+              "type": "mcq_single",
+              "prompt": "Choose the best heading for paragraph S2-B.",
+              "instruction": "Choose the heading that best summarises this paragraph. You may use each heading once at most in this group.",
+              "acceptedAnswers": [
+                "ii"
+              ],
+              "evidenceParagraph": "S2-B",
+              "evidenceQuote": "the variation between ostensibly similar events",
+              "rationaleEn": "The paragraph compares movement from similar activities and the effect of the route.",
+              "rationaleBn": "অনুরূপ কাজেও পথের ভিন্নতায় মেঝের নড়াচড়া বদলাতে পারে—এটাই অনুচ্ছেদের মূল বিষয়।",
+              "options": [
+                {
+                  "id": "i",
+                  "label": "Retaining the most ambitious design through ongoing judgement"
+                },
+                {
+                  "id": "ii",
+                  "label": "Learning from variation between ordinary activities"
+                },
+                {
+                  "id": "iii",
+                  "label": "Testing representative objects without endangering the collection"
+                },
+                {
+                  "id": "iv",
+                  "label": "The limits of a universal numerical rule"
+                },
+                {
+                  "id": "v",
+                  "label": "The decision to stop using the hall"
+                },
+                {
+                  "id": "vi",
+                  "label": "An alternative approach to protecting displayed objects"
+                },
+                {
+                  "id": "vii",
+                  "label": "Changes to the ways people use the building"
+                },
+                {
+                  "id": "viii",
+                  "label": "A permanent record of every display case"
+                }
+              ],
+              "tag": "paraphrase_miss"
+            },
+            {
+              "type": "mcq_single",
+              "prompt": "Choose the best heading for paragraph S2-C.",
+              "instruction": "Choose the heading that best summarises this paragraph. You may use each heading once at most in this group.",
+              "acceptedAnswers": [
+                "iii"
+              ],
+              "evidenceParagraph": "S2-C",
+              "evidenceQuote": "The museum did not expose original objects to deliberately repeated movement.",
+              "rationaleEn": "Using replicas made tests possible without deliberately exposing originals.",
+              "rationaleBn": "মূল সংগ্রহকে বারবার নড়াচড়ায় না ফেলে প্রতিরূপ দিয়ে পরীক্ষা করা হয়েছিল।",
+              "options": [
+                {
+                  "id": "i",
+                  "label": "Retaining the most ambitious design through ongoing judgement"
+                },
+                {
+                  "id": "ii",
+                  "label": "Learning from variation between ordinary activities"
+                },
+                {
+                  "id": "iii",
+                  "label": "Testing representative objects without endangering the collection"
+                },
+                {
+                  "id": "iv",
+                  "label": "The limits of a universal numerical rule"
+                },
+                {
+                  "id": "v",
+                  "label": "The decision to stop using the hall"
+                },
+                {
+                  "id": "vi",
+                  "label": "An alternative approach to protecting displayed objects"
+                },
+                {
+                  "id": "vii",
+                  "label": "Changes to the ways people use the building"
+                },
+                {
+                  "id": "viii",
+                  "label": "A permanent record of every display case"
+                }
+              ],
+              "tag": "paraphrase_miss"
+            },
+            {
+              "type": "mcq_single",
+              "prompt": "Choose the best heading for paragraph S2-D.",
+              "instruction": "Choose the heading that best summarises this paragraph. You may use each heading once at most in this group.",
+              "acceptedAnswers": [
+                "iv"
+              ],
+              "evidenceParagraph": "S2-D",
+              "evidenceQuote": "treat a threshold as a guarantee",
+              "rationaleEn": "The disagreement concerned relying on a single measurement as a guarantee of safety.",
+              "rationaleBn": "একটি সংখ্যাগত সীমাকে নিরাপত্তার নিশ্চয়তা ধরে নেওয়ার সীমাবদ্ধতা নিয়েই আলোচনা।",
+              "options": [
+                {
+                  "id": "i",
+                  "label": "Retaining the most ambitious design through ongoing judgement"
+                },
+                {
+                  "id": "ii",
+                  "label": "Learning from variation between ordinary activities"
+                },
+                {
+                  "id": "iii",
+                  "label": "Testing representative objects without endangering the collection"
+                },
+                {
+                  "id": "iv",
+                  "label": "The limits of a universal numerical rule"
+                },
+                {
+                  "id": "v",
+                  "label": "The decision to stop using the hall"
+                },
+                {
+                  "id": "vi",
+                  "label": "An alternative approach to protecting displayed objects"
+                },
+                {
+                  "id": "vii",
+                  "label": "Changes to the ways people use the building"
+                },
+                {
+                  "id": "viii",
+                  "label": "A permanent record of every display case"
+                }
+              ],
+              "tag": "paraphrase_miss"
+            },
+            {
+              "type": "mcq_single",
+              "prompt": "Choose the best heading for paragraph S2-E.",
+              "instruction": "Choose the heading that best summarises this paragraph. You may use each heading once at most in this group.",
+              "acceptedAnswers": [
+                "vi"
+              ],
+              "evidenceParagraph": "S2-E",
+              "evidenceQuote": "the team investigated ways of reducing the movement of objects within their cases",
+              "rationaleEn": "The designers avoided moving the gallery by investigating supports for objects.",
+              "rationaleBn": "গ্যালারি সরানোর বদলে কেসের ভেতরে প্রদর্শিত বস্তু সুরক্ষিত করার পদ্ধতি দেখা হয়েছিল।",
+              "options": [
+                {
+                  "id": "i",
+                  "label": "Retaining the most ambitious design through ongoing judgement"
+                },
+                {
+                  "id": "ii",
+                  "label": "Learning from variation between ordinary activities"
+                },
+                {
+                  "id": "iii",
+                  "label": "Testing representative objects without endangering the collection"
+                },
+                {
+                  "id": "iv",
+                  "label": "The limits of a universal numerical rule"
+                },
+                {
+                  "id": "v",
+                  "label": "The decision to stop using the hall"
+                },
+                {
+                  "id": "vi",
+                  "label": "An alternative approach to protecting displayed objects"
+                },
+                {
+                  "id": "vii",
+                  "label": "Changes to the ways people use the building"
+                },
+                {
+                  "id": "viii",
+                  "label": "A permanent record of every display case"
+                }
+              ],
+              "tag": "paraphrase_miss"
+            },
+            {
+              "type": "mcq_single",
+              "prompt": "Choose the best heading for paragraph S2-F.",
+              "instruction": "Choose the heading that best summarises this paragraph. You may use each heading once at most in this group.",
+              "acceptedAnswers": [
+                "vii"
+              ],
+              "evidenceParagraph": "S2-F",
+              "evidenceQuote": "The revised plan limited the types of furniture that could be moved during public opening hours and provided another route for deliveries.",
+              "rationaleEn": "The paragraph concerns changes in events, furniture movement and deliveries.",
+              "rationaleBn": "অনুষ্ঠান, আসবাব সরানো এবং সরবরাহের পথ নিয়ন্ত্রণের বিষয়টি প্রধান।",
+              "options": [
+                {
+                  "id": "i",
+                  "label": "Retaining the most ambitious design through ongoing judgement"
+                },
+                {
+                  "id": "ii",
+                  "label": "Learning from variation between ordinary activities"
+                },
+                {
+                  "id": "iii",
+                  "label": "Testing representative objects without endangering the collection"
+                },
+                {
+                  "id": "iv",
+                  "label": "The limits of a universal numerical rule"
+                },
+                {
+                  "id": "v",
+                  "label": "The decision to stop using the hall"
+                },
+                {
+                  "id": "vi",
+                  "label": "An alternative approach to protecting displayed objects"
+                },
+                {
+                  "id": "vii",
+                  "label": "Changes to the ways people use the building"
+                },
+                {
+                  "id": "viii",
+                  "label": "A permanent record of every display case"
+                }
+              ],
+              "tag": "paraphrase_miss"
+            },
+            {
+              "type": "true_false_not_given",
+              "prompt": "The design team operated the measuring equipment only while trolleys were moving.",
+              "instruction": "Choose TRUE if the statement agrees with the information, FALSE if it contradicts the information, or NOT GIVEN if the information is not stated.",
+              "acceptedAnswers": [
+                "FALSE"
+              ],
+              "evidenceParagraph": "S2-B",
+              "evidenceQuote": "including ordinary walking, the delivery of supplies by trolley, and the setting up of chairs for a meeting",
+              "rationaleEn": "Several types of activities were measured.",
+              "rationaleBn": "হাঁটা, ট্রলিতে সরবরাহ এবং চেয়ার সাজানো—সবকিছুর সময় মাপ নেওয়া হয়েছিল।",
+              "options": [
+                {
+                  "id": "TRUE",
+                  "label": "TRUE"
+                },
+                {
+                  "id": "FALSE",
+                  "label": "FALSE"
+                },
+                {
+                  "id": "NOT GIVEN",
+                  "label": "NOT GIVEN"
+                }
+              ],
+              "tag": "not_given_confusion"
+            },
+            {
+              "type": "true_false_not_given",
+              "prompt": "The team reproduced every physical property of original objects in its replicas.",
+              "instruction": "Choose TRUE if the statement agrees with the information, FALSE if it contradicts the information, or NOT GIVEN if the information is not stated.",
+              "acceptedAnswers": [
+                "FALSE"
+              ],
+              "evidenceParagraph": "S2-C",
+              "evidenceQuote": "this did not reproduce every property of the originals",
+              "rationaleEn": "The researchers acknowledged the replicas were imperfect representations.",
+              "rationaleBn": "প্রতিরূপে মূল বস্তুর প্রতিটি ভৌত বৈশিষ্ট্য অনুকরণ করা যায়নি।",
+              "options": [
+                {
+                  "id": "TRUE",
+                  "label": "TRUE"
+                },
+                {
+                  "id": "FALSE",
+                  "label": "FALSE"
+                },
+                {
+                  "id": "NOT GIVEN",
+                  "label": "NOT GIVEN"
+                }
+              ],
+              "tag": "not_given_confusion"
+            },
+            {
+              "type": "true_false_not_given",
+              "prompt": "A donor offered to fund the construction of a new gallery in the rear room.",
+              "instruction": "Choose TRUE if the statement agrees with the information, FALSE if it contradicts the information, or NOT GIVEN if the information is not stated.",
+              "acceptedAnswers": [
+                "NOT GIVEN"
+              ],
+              "evidenceParagraph": "S2-E",
+              "evidenceQuote": "It would have been possible to display them in a smaller room at the rear of the building.",
+              "rationaleEn": "A rear room was considered, but no donor or financing offer is mentioned.",
+              "rationaleBn": "পেছনের কক্ষের কথা রয়েছে, কিন্তু কোনো দাতা বা অর্থায়নের প্রস্তাবের কথা নেই।",
+              "options": [
+                {
+                  "id": "TRUE",
+                  "label": "TRUE"
+                },
+                {
+                  "id": "FALSE",
+                  "label": "FALSE"
+                },
+                {
+                  "id": "NOT GIVEN",
+                  "label": "NOT GIVEN"
+                }
+              ],
+              "tag": "not_given_confusion"
+            },
+            {
+              "type": "true_false_not_given",
+              "prompt": "Modifying operating practices cost less than rebuilding a portion of the structure.",
+              "instruction": "Choose TRUE if the statement agrees with the information, FALSE if it contradicts the information, or NOT GIVEN if the information is not stated.",
+              "acceptedAnswers": [
+                "TRUE"
+              ],
+              "evidenceParagraph": "S2-F",
+              "evidenceQuote": "These decisions were more affordable than rebuilding part of the structure.",
+              "rationaleEn": "The text directly compares operating changes with rebuilding.",
+              "rationaleBn": "পরিচালনা পদ্ধতির পরিবর্তন ভবন আংশিক পুনর্নির্মাণের চেয়ে সাশ্রয়ী ছিল।",
+              "options": [
+                {
+                  "id": "TRUE",
+                  "label": "TRUE"
+                },
+                {
+                  "id": "FALSE",
+                  "label": "FALSE"
+                },
+                {
+                  "id": "NOT GIVEN",
+                  "label": "NOT GIVEN"
+                }
+              ],
+              "tag": "not_given_confusion"
+            },
+            {
+              "type": "mcq_single",
+              "prompt": "Why did the team decline to move the most delicate models to the rear room?",
+              "instruction": "Choose ONE correct answer.",
+              "acceptedAnswers": [
+                "C"
+              ],
+              "evidenceParagraph": "S2-E",
+              "evidenceQuote": "the smaller room had a narrow doorway and would have complicated the evacuation plan",
+              "rationaleEn": "The rear room presented an access problem in an evacuation.",
+              "rationaleBn": "ছোট কক্ষটির সরু দরজা জরুরি নির্গমনের পরিকল্পনা জটিল করত।",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "The room was situated directly below machinery."
+                },
+                {
+                  "id": "B",
+                  "label": "The trustees wanted it to remain an office."
+                },
+                {
+                  "id": "C",
+                  "label": "The proposed move created evacuation difficulties."
+                },
+                {
+                  "id": "D",
+                  "label": "The models could not be transported through the main hall."
+                }
+              ],
+              "tag": "distractor_trap"
+            },
+            {
+              "type": "mcq_single",
+              "prompt": "What did the trustees decide about monitoring after opening?",
+              "instruction": "Choose ONE correct answer.",
+              "acceptedAnswers": [
+                "A"
+              ],
+              "evidenceParagraph": "S2-G",
+              "evidenceQuote": "they bought a few monitors that staff could move to investigate problems as they arose",
+              "rationaleEn": "They chose movable monitors rather than an instrument for every case.",
+              "rationaleBn": "প্রতিটি কেসে স্থায়ী যন্ত্রের বদলে প্রয়োজনমতো সরানো যায় এমন মনিটর কেনা হয়েছিল।",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "Use a small number of instruments flexibly."
+                },
+                {
+                  "id": "B",
+                  "label": "Install an instrument permanently beside each case."
+                },
+                {
+                  "id": "C",
+                  "label": "Stop collecting measurements until a new building was funded."
+                },
+                {
+                  "id": "D",
+                  "label": "Ask visitors to measure movements using their phones."
+                }
+              ],
+              "tag": "distractor_trap"
+            },
+            {
+              "type": "short_answer",
+              "prompt": "The project recorded close-up images of replicas using a ______.",
+              "instruction": "Complete the statement using NO MORE THAN 1 WORD from the text.",
+              "acceptedAnswers": [
+                "camera"
+              ],
+              "evidenceParagraph": "S2-C",
+              "evidenceQuote": "A camera made close-up recordings",
+              "rationaleEn": "The camera recorded replica movements.",
+              "rationaleBn": "ক্যামেরা দিয়ে প্রতিরূপের নড়াচড়া কাছ থেকে ধারণ করা হয়েছিল।",
+              "maxWords": 1,
+              "tag": "word_limit"
+            },
+            {
+              "type": "short_answer",
+              "prompt": "Regular inspections were planned for the objects’ ______.",
+              "instruction": "Complete the statement using NO MORE THAN 1 WORD from the text.",
+              "acceptedAnswers": [
+                "mounts"
+              ],
+              "evidenceParagraph": "S2-G",
+              "evidenceQuote": "regular inspections of the mounts",
+              "rationaleEn": "The supports were to be checked regularly.",
+              "rationaleBn": "বস্তু ধরে রাখার মাউন্ট বা সাপোর্ট নিয়মিত পরীক্ষা করার পরিকল্পনা ছিল।",
+              "maxWords": 1,
+              "tag": "word_limit"
+            }
+          ]
+        },
+        {
+          "title": "Making Sense of Citizen Ecology Records",
+          "paragraphs": [
+            {
+              "label": "S3-A",
+              "text": "In this fictional ecology investigation, volunteers and researchers in the district of Fenmere decided to study how night-time visits by insects varied across neighbourhood gardens. Their first intention was to create a map of the gardens with the highest numbers of recorded insects. A scientist advising the project argued that this would be useful only if people understood what the numbers represented. A garden that was surveyed often might contribute many more records than a garden visited once, even if the two places had comparable levels of insect activity. Counting observations was simple; interpreting them was the difficult part of the project."
+            },
+            {
+              "label": "S3-B",
+              "text": "Many volunteers already possessed digital cameras, and it was therefore tempting to organise the work entirely around photographs. The project leader resisted this proposal. Some people were more experienced at taking photographs, while others did not own suitable equipment. Volunteers were instead offered a short training exercise using notes and photographs taken at the same fictional demonstration garden. They practised identifying broad insect groups and recording observations without needing to name every species. The leader felt that a reliable record at a broad level was more valuable than an uncertain claim about a particular species. The project retained photographs where they existed, but they were not a condition of taking part."
+            },
+            {
+              "label": "S3-C",
+              "text": "The first survey method was based on a fixed observation point. Each volunteer selected one group of plants within a garden and returned to the same location on future visits. After arriving, the volunteer waited for a short period before beginning the observation. This interval was introduced because a person approaching a plant might influence the behaviour of insects already nearby. For the same reason, observers were asked not to touch the plants while completing the survey. The method was deliberately simple: the organisers wanted people to be able to follow it in several gardens without repeatedly consulting a long manual."
+            },
+            {
+              "label": "S3-D",
+              "text": "A second method was tested at a smaller number of sites. At those sites, volunteers walked slowly around the garden rather than standing at one place. They recorded insects seen near a sequence of plants selected in advance. The walking survey captured information about areas beyond the fixed point, but the researchers noticed that the two methods did not always produce comparable counts. For instance, a volunteer standing near a single plant might record several visits by insects that remained within a limited area. A person walking might see more distinct areas but have less opportunity to observe an individual insect. The team did not combine the resulting numbers into one ranking."
+            },
+            {
+              "label": "S3-E",
+              "text": "One question was whether a survey could reveal the influence of lighting installed near gardens. The organisers divided sites into broad groups according to their surroundings, but they accepted that lighting was not the only difference between them. Garden owners also chose different plants and maintained their gardens differently. The researchers suggested that comparing records from the same site before and after a change would sometimes be more informative than comparing distant sites. They arranged for several owners who already planned to alter garden lighting to participate in extra visits. The researchers did not instruct those owners to install or remove any particular lights."
+            },
+            {
+              "label": "S3-F",
+              "text": "The project faced a less obvious problem when volunteers started to compare their results in online discussions. Some worried that a garden with a small count would be regarded as poorly maintained. The organisers emphasised that a low count during an observation did not establish that insects were generally absent. Conditions during that particular visit, the plants selected and the length of the survey might all have influenced the record. They also removed the public 'highest count' feature from the draft website. They replaced it with a series of maps that showed which places had been surveyed and how much information was still missing."
+            },
+            {
+              "label": "S3-G",
+              "text": "When the records were examined at the end of the season, the researchers discovered that several pathways through the district had scarcely been surveyed. An apparent boundary between areas of high and low recorded activity partly reflected where volunteers lived. To address this, the team arranged visits to a small number of additional gardens with the permission of their owners. These visits were conducted using the original fixed-point method. This allowed the team to fill some of the geographical gaps without introducing an additional survey design. The new observations did not establish a complete record of the district, but they reduced the most obvious imbalance."
+            },
+            {
+              "label": "S3-H",
+              "text": "The project leader concluded that the district could use citizen observations without treating them as a substitute for all other kinds of evidence. A carefully described method can enable future researchers to assess the usefulness of records collected by people with different backgrounds. It can also explain why a tempting conclusion should be withheld. For Fenmere, the new maps were most valuable as a way to decide where further information was needed, not as awards for gardening achievement. The leader proposed publishing the instructions and anonymised locations alongside the observations. This would permit readers to understand the limits of the data rather than depend solely on an attractive map."
+            }
+          ],
+          "questions": [
+            {
+              "type": "mcq_single",
+              "prompt": "A concern that sharing results could unfairly reflect on garden owners.",
+              "instruction": "Choose the paragraph in which this information occurs. A paragraph may be used more than once.",
+              "acceptedAnswers": [
+                "S3-F"
+              ],
+              "evidenceParagraph": "S3-F",
+              "evidenceQuote": "Some worried that a garden with a small count would be regarded as poorly maintained.",
+              "rationaleEn": "Volunteers feared that low counts would be interpreted as poor garden care.",
+              "rationaleBn": "কম গণনাকে বাগান খারাপভাবে পরিচর্যার প্রমাণ ভাবা হতে পারে—এ নিয়ে উদ্বেগ ছিল।",
+              "options": [
+                {
+                  "id": "S3-A",
+                  "label": "Paragraph S3-A"
+                },
+                {
+                  "id": "S3-B",
+                  "label": "Paragraph S3-B"
+                },
+                {
+                  "id": "S3-C",
+                  "label": "Paragraph S3-C"
+                },
+                {
+                  "id": "S3-D",
+                  "label": "Paragraph S3-D"
+                },
+                {
+                  "id": "S3-E",
+                  "label": "Paragraph S3-E"
+                },
+                {
+                  "id": "S3-F",
+                  "label": "Paragraph S3-F"
+                },
+                {
+                  "id": "S3-G",
+                  "label": "Paragraph S3-G"
+                },
+                {
+                  "id": "S3-H",
+                  "label": "Paragraph S3-H"
+                }
+              ],
+              "tag": "paraphrase_miss"
+            },
+            {
+              "type": "mcq_single",
+              "prompt": "A proposal to use observations made before and after a planned alteration.",
+              "instruction": "Choose the paragraph in which this information occurs. A paragraph may be used more than once.",
+              "acceptedAnswers": [
+                "S3-E"
+              ],
+              "evidenceParagraph": "S3-E",
+              "evidenceQuote": "comparing records from the same site before and after a change would sometimes be more informative",
+              "rationaleEn": "The researchers suggested a comparison over time at one site.",
+              "rationaleBn": "একই স্থানে পরিবর্তনের আগে ও পরে তথ্য তুলনার প্রস্তাব দেওয়া হয়েছিল।",
+              "options": [
+                {
+                  "id": "S3-A",
+                  "label": "Paragraph S3-A"
+                },
+                {
+                  "id": "S3-B",
+                  "label": "Paragraph S3-B"
+                },
+                {
+                  "id": "S3-C",
+                  "label": "Paragraph S3-C"
+                },
+                {
+                  "id": "S3-D",
+                  "label": "Paragraph S3-D"
+                },
+                {
+                  "id": "S3-E",
+                  "label": "Paragraph S3-E"
+                },
+                {
+                  "id": "S3-F",
+                  "label": "Paragraph S3-F"
+                },
+                {
+                  "id": "S3-G",
+                  "label": "Paragraph S3-G"
+                },
+                {
+                  "id": "S3-H",
+                  "label": "Paragraph S3-H"
+                }
+              ],
+              "tag": "paraphrase_miss"
+            },
+            {
+              "type": "mcq_single",
+              "prompt": "An explanation of why a stationary observer might record repeated activity in a small area.",
+              "instruction": "Choose the paragraph in which this information occurs. A paragraph may be used more than once.",
+              "acceptedAnswers": [
+                "S3-D"
+              ],
+              "evidenceParagraph": "S3-D",
+              "evidenceQuote": "a volunteer standing near a single plant might record several visits by insects that remained within a limited area",
+              "rationaleEn": "The fixed point can include repeated visits in a small space.",
+              "rationaleBn": "স্থির পর্যবেক্ষক একই ছোট এলাকায় পোকামাকড়ের একাধিক আগমন রেকর্ড করতে পারেন।",
+              "options": [
+                {
+                  "id": "S3-A",
+                  "label": "Paragraph S3-A"
+                },
+                {
+                  "id": "S3-B",
+                  "label": "Paragraph S3-B"
+                },
+                {
+                  "id": "S3-C",
+                  "label": "Paragraph S3-C"
+                },
+                {
+                  "id": "S3-D",
+                  "label": "Paragraph S3-D"
+                },
+                {
+                  "id": "S3-E",
+                  "label": "Paragraph S3-E"
+                },
+                {
+                  "id": "S3-F",
+                  "label": "Paragraph S3-F"
+                },
+                {
+                  "id": "S3-G",
+                  "label": "Paragraph S3-G"
+                },
+                {
+                  "id": "S3-H",
+                  "label": "Paragraph S3-H"
+                }
+              ],
+              "tag": "paraphrase_miss"
+            },
+            {
+              "type": "mcq_single",
+              "prompt": "A response to the uneven geographical distribution of records.",
+              "instruction": "Choose the paragraph in which this information occurs. A paragraph may be used more than once.",
+              "acceptedAnswers": [
+                "S3-G"
+              ],
+              "evidenceParagraph": "S3-G",
+              "evidenceQuote": "the team arranged visits to a small number of additional gardens",
+              "rationaleEn": "Additional sites were selected to address gaps.",
+              "rationaleBn": "ভৌগোলিক ঘাটতি কমাতে আরও কিছু বাগান পরিদর্শনের ব্যবস্থা করা হয়েছিল।",
+              "options": [
+                {
+                  "id": "S3-A",
+                  "label": "Paragraph S3-A"
+                },
+                {
+                  "id": "S3-B",
+                  "label": "Paragraph S3-B"
+                },
+                {
+                  "id": "S3-C",
+                  "label": "Paragraph S3-C"
+                },
+                {
+                  "id": "S3-D",
+                  "label": "Paragraph S3-D"
+                },
+                {
+                  "id": "S3-E",
+                  "label": "Paragraph S3-E"
+                },
+                {
+                  "id": "S3-F",
+                  "label": "Paragraph S3-F"
+                },
+                {
+                  "id": "S3-G",
+                  "label": "Paragraph S3-G"
+                },
+                {
+                  "id": "S3-H",
+                  "label": "Paragraph S3-H"
+                }
+              ],
+              "tag": "paraphrase_miss"
+            },
+            {
+              "type": "mcq_single",
+              "prompt": "A reason why participation should not depend on having photographic equipment.",
+              "instruction": "Choose the paragraph in which this information occurs. A paragraph may be used more than once.",
+              "acceptedAnswers": [
+                "S3-B"
+              ],
+              "evidenceParagraph": "S3-B",
+              "evidenceQuote": "others did not own suitable equipment",
+              "rationaleEn": "Not all volunteers had appropriate cameras.",
+              "rationaleBn": "কিছু স্বেচ্ছাসেবকের উপযুক্ত ক্যামেরা ছিল না।",
+              "options": [
+                {
+                  "id": "S3-A",
+                  "label": "Paragraph S3-A"
+                },
+                {
+                  "id": "S3-B",
+                  "label": "Paragraph S3-B"
+                },
+                {
+                  "id": "S3-C",
+                  "label": "Paragraph S3-C"
+                },
+                {
+                  "id": "S3-D",
+                  "label": "Paragraph S3-D"
+                },
+                {
+                  "id": "S3-E",
+                  "label": "Paragraph S3-E"
+                },
+                {
+                  "id": "S3-F",
+                  "label": "Paragraph S3-F"
+                },
+                {
+                  "id": "S3-G",
+                  "label": "Paragraph S3-G"
+                },
+                {
+                  "id": "S3-H",
+                  "label": "Paragraph S3-H"
+                }
+              ],
+              "tag": "paraphrase_miss"
+            },
+            {
+              "type": "yes_no_not_given",
+              "prompt": "A numerical map needs an explanation of how the survey observations were obtained.",
+              "instruction": "Choose YES if the statement agrees with the views expressed in the passage, NO if it contradicts them, or NOT GIVEN if the view is not stated.",
+              "acceptedAnswers": [
+                "YES"
+              ],
+              "evidenceParagraph": "S3-A",
+              "evidenceQuote": "this would be useful only if people understood what the numbers represented",
+              "rationaleEn": "The scientist’s view is that counts require interpretation.",
+              "rationaleBn": "বিজ্ঞানীর মতে সংখ্যা কী বোঝায়, তা বুঝলেই মানচিত্র কার্যকর হয়।",
+              "options": [
+                {
+                  "id": "YES",
+                  "label": "YES"
+                },
+                {
+                  "id": "NO",
+                  "label": "NO"
+                },
+                {
+                  "id": "NOT GIVEN",
+                  "label": "NOT GIVEN"
+                }
+              ],
+              "tag": "not_given_confusion"
+            },
+            {
+              "type": "yes_no_not_given",
+              "prompt": "According to the project leader, an uncertain species identification is preferable to a reliable identification of a broader group.",
+              "instruction": "Choose YES if the statement agrees with the views expressed in the passage, NO if it contradicts them, or NOT GIVEN if the view is not stated.",
+              "acceptedAnswers": [
+                "NO"
+              ],
+              "evidenceParagraph": "S3-B",
+              "evidenceQuote": "a reliable record at a broad level was more valuable than an uncertain claim about a particular species",
+              "rationaleEn": "The leader explicitly favoured reliable broad classifications.",
+              "rationaleBn": "অনিশ্চিত প্রজাতি শনাক্তকরণের চেয়ে নির্ভরযোগ্য বৃহত্তর গোষ্ঠী শনাক্তকরণকে গুরুত্ব দেওয়া হয়েছিল।",
+              "options": [
+                {
+                  "id": "YES",
+                  "label": "YES"
+                },
+                {
+                  "id": "NO",
+                  "label": "NO"
+                },
+                {
+                  "id": "NOT GIVEN",
+                  "label": "NOT GIVEN"
+                }
+              ],
+              "tag": "not_given_confusion"
+            },
+            {
+              "type": "yes_no_not_given",
+              "prompt": "The project leader believed another district should adopt the walking survey instead of a fixed-point survey.",
+              "instruction": "Choose YES if the statement agrees with the views expressed in the passage, NO if it contradicts them, or NOT GIVEN if the view is not stated.",
+              "acceptedAnswers": [
+                "NOT GIVEN"
+              ],
+              "evidenceParagraph": "S3-D",
+              "evidenceQuote": "The team did not combine the resulting numbers into one ranking.",
+              "rationaleEn": "Differences between the two methods are discussed, but no preference for another district is stated.",
+              "rationaleBn": "দুই পদ্ধতির পার্থক্য বলা হয়েছে, অন্য জেলায় কোনটি ব্যবহার করা উচিত সে মতামত নেই।",
+              "options": [
+                {
+                  "id": "YES",
+                  "label": "YES"
+                },
+                {
+                  "id": "NO",
+                  "label": "NO"
+                },
+                {
+                  "id": "NOT GIVEN",
+                  "label": "NOT GIVEN"
+                }
+              ],
+              "tag": "not_given_confusion"
+            },
+            {
+              "type": "yes_no_not_given",
+              "prompt": "The project leader believed records collected by volunteers could replace every other type of evidence.",
+              "instruction": "Choose YES if the statement agrees with the views expressed in the passage, NO if it contradicts them, or NOT GIVEN if the view is not stated.",
+              "acceptedAnswers": [
+                "NO"
+              ],
+              "evidenceParagraph": "S3-H",
+              "evidenceQuote": "without treating them as a substitute for all other kinds of evidence",
+              "rationaleEn": "The leader would not use citizen records in place of all other evidence.",
+              "rationaleBn": "স্বেচ্ছাসেবকদের তথ্যকে সব ধরনের গবেষণা প্রমাণের বিকল্প হিসেবে গ্রহণ করা হয়নি।",
+              "options": [
+                {
+                  "id": "YES",
+                  "label": "YES"
+                },
+                {
+                  "id": "NO",
+                  "label": "NO"
+                },
+                {
+                  "id": "NOT GIVEN",
+                  "label": "NOT GIVEN"
+                }
+              ],
+              "tag": "not_given_confusion"
+            },
+            {
+              "type": "mcq_single",
+              "prompt": "Why was there a pause at the start of fixed-point observation?",
+              "instruction": "Choose ONE correct answer.",
+              "acceptedAnswers": [
+                "B"
+              ],
+              "evidenceParagraph": "S3-C",
+              "evidenceQuote": "a person approaching a plant might influence the behaviour of insects already nearby",
+              "rationaleEn": "The arrival of the observer might affect the activity the survey records.",
+              "rationaleBn": "পর্যবেক্ষকের আগমনে পোকামাকড়ের আচরণ বদলে যেতে পারে।",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "It allowed the observer to download the survey form."
+                },
+                {
+                  "id": "B",
+                  "label": "It reduced the possible disturbance caused by the observer’s arrival."
+                },
+                {
+                  "id": "C",
+                  "label": "The project required a photograph at the beginning of every visit."
+                },
+                {
+                  "id": "D",
+                  "label": "The organisers wanted every observer to visit at the same time."
+                }
+              ],
+              "tag": "distractor_trap"
+            },
+            {
+              "type": "mcq_single",
+              "prompt": "What difficulty affected attempts to compare gardens with different surroundings?",
+              "instruction": "Choose ONE correct answer.",
+              "acceptedAnswers": [
+                "D"
+              ],
+              "evidenceParagraph": "S3-E",
+              "evidenceQuote": "Garden owners also chose different plants and maintained their gardens differently.",
+              "rationaleEn": "Other features of the gardens could also influence the observations.",
+              "rationaleBn": "আলো ছাড়াও গাছের ধরন ও পরিচর্যার পার্থক্য পর্যবেক্ষণে প্রভাব ফেলতে পারত।",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "All gardens had exactly the same type of lighting."
+                },
+                {
+                  "id": "B",
+                  "label": "Changes to lighting required approval from the project team."
+                },
+                {
+                  "id": "C",
+                  "label": "Volunteers had to abandon their fixed observation points."
+                },
+                {
+                  "id": "D",
+                  "label": "Other characteristics of the sites differed besides their lighting."
+                }
+              ],
+              "tag": "distractor_trap"
+            },
+            {
+              "type": "short_answer",
+              "prompt": "The notes and photographs used for training had been taken at a fictional ______.",
+              "instruction": "Complete the statement using NO MORE THAN 2 WORDS from the text.",
+              "acceptedAnswers": [
+                "demonstration garden"
+              ],
+              "evidenceParagraph": "S3-B",
+              "evidenceQuote": "notes and photographs taken at the same fictional demonstration garden",
+              "rationaleEn": "The training examples were gathered at the demonstration garden.",
+              "rationaleBn": "প্রশিক্ষণের নোট ও ছবিগুলো একই কাল্পনিক প্রদর্শনী বাগান থেকে সংগ্রহ করা হয়েছিল।",
+              "maxWords": 2,
+              "tag": "word_limit"
+            },
+            {
+              "type": "short_answer",
+              "prompt": "Website planners replaced the ranking feature with ______ showing surveyed places and data gaps.",
+              "instruction": "Complete the statement using NO MORE THAN 1 WORD from the text.",
+              "acceptedAnswers": [
+                "maps"
+              ],
+              "evidenceParagraph": "S3-F",
+              "evidenceQuote": "They replaced it with a series of maps",
+              "rationaleEn": "The replacement took the form of maps.",
+              "rationaleBn": "র‍্যাঙ্কিংয়ের বদলে পরিদর্শিত স্থান ও তথ্যের ঘাটতি দেখানো মানচিত্র ব্যবহৃত হয়।",
+              "maxWords": 1,
+              "tag": "word_limit"
+            },
+            {
+              "type": "short_answer",
+              "prompt": "To clarify how the observations could be used, the leader proposed releasing survey instructions and ______.",
+              "instruction": "Complete the statement using NO MORE THAN 2 WORDS from the text.",
+              "acceptedAnswers": [
+                "anonymised locations"
+              ],
+              "evidenceParagraph": "S3-H",
+              "evidenceQuote": "publishing the instructions and anonymised locations alongside the observations",
+              "rationaleEn": "The release would provide location information without identifying owners.",
+              "rationaleBn": "পর্যবেক্ষণের সঙ্গে নির্দেশনা এবং পরিচয় গোপন রাখা অবস্থান প্রকাশের প্রস্তাব ছিল।",
+              "maxWords": 2,
+              "tag": "word_limit"
+            }
+          ]
+        }
+      ]
+    },
+    "general_training": {
+      "sections": [
+        {
+          "title": "Travel and Community Club Notices",
+          "paragraphs": [
+            {
+              "label": "S1-A",
+              "text": "NOTICE 1 — NORTHSHORE FERRY AND WALKING ROUTE: Planning your journey. (All names and arrangements in these practice texts are fictional.) The Northshore ferry service links Quay Street with the visitor centre on Fern Island. During the summer timetable, services normally leave Quay Street every hour from 9 a.m. until 5 p.m. The last return trip leaves the island at 5.30 p.m. The ferry company cannot arrange a later sailing for walkers who miss the final scheduled departure."
+            },
+            {
+              "label": "S1-B",
+              "text": "Booking and tickets. A ticket for the outward trip includes the return crossing on any scheduled sailing that day; you do not reserve a return time. Advance booking is recommended, particularly at weekends, but is not compulsory. If an outward sailing is cancelled by the ferry company, passengers with a booking are offered either a replacement sailing, where one is available, or a full refund. A passenger who decides not to travel must contact the office no later than the day before departure to receive a refund. No booking fee is deducted for cancellations made within this period."
+            },
+            {
+              "label": "S1-C",
+              "text": "Access and facilities. Folding bicycles may be carried if they are packed into a suitable bag before boarding. Conventional bicycles cannot be carried because the ferry has no secure area for them. Visitors may leave bicycles in the covered rack next to the Quay Street office, but they must bring their own locks. There is a small drinking-water station on the island beside the visitor centre. There are no cafés beyond the centre, so walkers should carry what they need. Dogs are permitted on the ferry and most footpaths, but a section of the coastal reserve is closed to dogs throughout the year. Please follow the notices at the entrances."
+            },
+            {
+              "label": "S1-D",
+              "text": "Route information. Two marked walking routes begin at the visitor centre. The blue route makes a short circuit of the inland gardens and returns to the centre. The orange route leads towards the lighthouse, crossing an exposed stretch of open ground. Route maps are supplied free at the centre. If conditions lead to the closure of a footpath, visitors should use the marked alternative route rather than attempt to cross the closed area."
+            },
+            {
+              "label": "S1-E",
+              "text": "NOTICE 2 — HARBOR COMMUNITY CRAFT CLUB: Joining. Harbor Community Craft Club welcomes adults who wish to learn practical skills or work on personal projects in company. Membership runs from the date of joining for twelve months. The membership fee covers regular open sessions, but tutor-led workshops have separate charges. A prospective member may attend a single free introductory session before deciding whether to register. To arrange this, speak to a volunteer at the entrance desk during an open session. It is not necessary to have previously completed a craft course."
+            },
+            {
+              "label": "S1-F",
+              "text": "Equipment. Shared scissors, rulers, brushes and other basic tools are available at open sessions. Members bring their own materials, such as paper, fabric or wood. Before using the larger sewing machines, a new member must attend a short safety demonstration. Demonstrations are arranged individually and do not count as paid workshops. If you wish to use the machines, contact the equipment coordinator before your first visit rather than joining a demonstration without an appointment."
+            },
+            {
+              "label": "S1-G",
+              "text": "Storage and room arrangements. There are lockers for unfinished projects. They are allocated in order of application, and an annual locker charge is payable in addition to the membership fee. Anyone without a locker must take projects home at the end of a session. The club meets on Tuesday evenings and Saturday mornings. The Saturday group currently meets in the upstairs room because the main hall is undergoing repairs. The club will notify members when the main hall becomes available again; there is no change to the time of the Saturday meetings."
+            },
+            {
+              "label": "S1-H",
+              "text": "Workshops. Details of next month's workshops are posted on the club noticeboard and emailed to registered members. Each notice lists the skills participants need to have before attending, the materials to bring and the number of places available. Members reserve places through the club office. If a workshop is full, the office maintains a waiting list and contacts applicants in the order in which they joined it. Please do not send payment until the office has confirmed that a place is available."
+            }
+          ],
+          "questions": [
+            {
+              "type": "true_false_not_given",
+              "prompt": "The ferry company provides an additional sailing for visitors who miss the final scheduled return.",
+              "instruction": "Choose TRUE if the statement agrees with the information, FALSE if it contradicts the information, or NOT GIVEN if the information is not stated.",
+              "acceptedAnswers": [
+                "FALSE"
+              ],
+              "evidenceParagraph": "S1-A",
+              "evidenceQuote": "The ferry company cannot arrange a later sailing for walkers who miss the final scheduled departure.",
+              "rationaleEn": "The company explicitly does not offer a special later sailing.",
+              "rationaleBn": "শেষ ফেরি মিস করলে বিশেষ ফেরির ব্যবস্থা করা হয় না।",
+              "options": [
+                {
+                  "id": "TRUE",
+                  "label": "TRUE"
+                },
+                {
+                  "id": "FALSE",
+                  "label": "FALSE"
+                },
+                {
+                  "id": "NOT GIVEN",
+                  "label": "NOT GIVEN"
+                }
+              ],
+              "tag": "not_given_confusion"
+            },
+            {
+              "type": "true_false_not_given",
+              "prompt": "Passengers may return on any scheduled sailing on the same date as their outward journey.",
+              "instruction": "Choose TRUE if the statement agrees with the information, FALSE if it contradicts the information, or NOT GIVEN if the information is not stated.",
+              "acceptedAnswers": [
+                "TRUE"
+              ],
+              "evidenceParagraph": "S1-B",
+              "evidenceQuote": "the return crossing on any scheduled sailing that day",
+              "rationaleEn": "The ticket does not require a reserved return time.",
+              "rationaleBn": "সেদিনের নির্ধারিত যেকোনো ফেরিতে একই টিকিটে ফেরা যায়।",
+              "options": [
+                {
+                  "id": "TRUE",
+                  "label": "TRUE"
+                },
+                {
+                  "id": "FALSE",
+                  "label": "FALSE"
+                },
+                {
+                  "id": "NOT GIVEN",
+                  "label": "NOT GIVEN"
+                }
+              ],
+              "tag": "not_given_confusion"
+            },
+            {
+              "type": "true_false_not_given",
+              "prompt": "The summer timetable begins on 1 June.",
+              "instruction": "Choose TRUE if the statement agrees with the information, FALSE if it contradicts the information, or NOT GIVEN if the information is not stated.",
+              "acceptedAnswers": [
+                "NOT GIVEN"
+              ],
+              "evidenceParagraph": "S1-A",
+              "evidenceQuote": "During the summer timetable",
+              "rationaleEn": "The notice describes the summer timetable but does not specify when it starts.",
+              "rationaleBn": "গ্রীষ্মকালীন সময়সূচি বলা হয়েছে, শুরুর তারিখ উল্লেখ করা হয়নি।",
+              "options": [
+                {
+                  "id": "TRUE",
+                  "label": "TRUE"
+                },
+                {
+                  "id": "FALSE",
+                  "label": "FALSE"
+                },
+                {
+                  "id": "NOT GIVEN",
+                  "label": "NOT GIVEN"
+                }
+              ],
+              "tag": "not_given_confusion"
+            },
+            {
+              "type": "true_false_not_given",
+              "prompt": "Passengers who cancel by the required deadline must pay a cancellation booking charge.",
+              "instruction": "Choose TRUE if the statement agrees with the information, FALSE if it contradicts the information, or NOT GIVEN if the information is not stated.",
+              "acceptedAnswers": [
+                "FALSE"
+              ],
+              "evidenceParagraph": "S1-B",
+              "evidenceQuote": "No booking fee is deducted for cancellations made within this period.",
+              "rationaleEn": "There is no deduction when a passenger cancels within the permitted period.",
+              "rationaleBn": "নির্ধারিত সময়ের মধ্যে বাতিল করলে বুকিং ফি কাটা হয় না।",
+              "options": [
+                {
+                  "id": "TRUE",
+                  "label": "TRUE"
+                },
+                {
+                  "id": "FALSE",
+                  "label": "FALSE"
+                },
+                {
+                  "id": "NOT GIVEN",
+                  "label": "NOT GIVEN"
+                }
+              ],
+              "tag": "not_given_confusion"
+            },
+            {
+              "type": "short_answer",
+              "prompt": "A folding bicycle must be packed in a ______ before it can be taken aboard.",
+              "instruction": "Complete the statement using NO MORE THAN 2 WORDS from the text.",
+              "acceptedAnswers": [
+                "suitable bag",
+                "bag"
+              ],
+              "evidenceParagraph": "S1-C",
+              "evidenceQuote": "packed into a suitable bag before boarding",
+              "rationaleEn": "A suitable bag is required.",
+              "rationaleBn": "ফেরিতে ওঠার আগে ভাঁজযোগ্য সাইকেল উপযুক্ত ব্যাগে রাখতে হবে।",
+              "maxWords": 2,
+              "tag": "word_limit"
+            },
+            {
+              "type": "short_answer",
+              "prompt": "Cyclists using the covered rack must supply their own ______.",
+              "instruction": "Complete the statement using NO MORE THAN 1 WORD from the text.",
+              "acceptedAnswers": [
+                "locks"
+              ],
+              "evidenceParagraph": "S1-C",
+              "evidenceQuote": "they must bring their own locks",
+              "rationaleEn": "Cyclists provide the locks themselves.",
+              "rationaleBn": "সাইকেল রাখলে নিজস্ব তালা আনতে হবে।",
+              "maxWords": 1,
+              "tag": "word_limit"
+            },
+            {
+              "type": "mcq_single",
+              "prompt": "What should a visitor do if the orange path is closed?",
+              "instruction": "Choose ONE correct answer.",
+              "acceptedAnswers": [
+                "B"
+              ],
+              "evidenceParagraph": "S1-D",
+              "evidenceQuote": "visitors should use the marked alternative route rather than attempt to cross the closed area",
+              "rationaleEn": "Use the marked diversion.",
+              "rationaleBn": "বন্ধ পথ অতিক্রম না করে চিহ্নিত বিকল্প পথে যেতে হবে।",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "Wait beside the lighthouse until it reopens."
+                },
+                {
+                  "id": "B",
+                  "label": "Follow the indicated alternative path."
+                },
+                {
+                  "id": "C",
+                  "label": "Ask for a refund on the ferry ticket."
+                },
+                {
+                  "id": "D",
+                  "label": "Walk through the closed section if accompanied by another person."
+                }
+              ],
+              "tag": "distractor_trap"
+            },
+            {
+              "type": "true_false_not_given",
+              "prompt": "An adult can try one introductory session without paying before deciding whether to join the club.",
+              "instruction": "Choose TRUE if the statement agrees with the information, FALSE if it contradicts the information, or NOT GIVEN if the information is not stated.",
+              "acceptedAnswers": [
+                "TRUE"
+              ],
+              "evidenceParagraph": "S1-E",
+              "evidenceQuote": "A prospective member may attend a single free introductory session before deciding whether to register.",
+              "rationaleEn": "The club permits one free introductory visit.",
+              "rationaleBn": "সদস্য হওয়ার আগে একটি বিনা মূল্যের পরিচিতিমূলক সেশনে যাওয়া যায়।",
+              "options": [
+                {
+                  "id": "TRUE",
+                  "label": "TRUE"
+                },
+                {
+                  "id": "FALSE",
+                  "label": "FALSE"
+                },
+                {
+                  "id": "NOT GIVEN",
+                  "label": "NOT GIVEN"
+                }
+              ],
+              "tag": "not_given_confusion"
+            },
+            {
+              "type": "true_false_not_given",
+              "prompt": "The club membership fee includes all workshops taught by tutors.",
+              "instruction": "Choose TRUE if the statement agrees with the information, FALSE if it contradicts the information, or NOT GIVEN if the information is not stated.",
+              "acceptedAnswers": [
+                "FALSE"
+              ],
+              "evidenceParagraph": "S1-E",
+              "evidenceQuote": "tutor-led workshops have separate charges",
+              "rationaleEn": "Tutor-led workshops carry an additional fee.",
+              "rationaleBn": "শিক্ষকের পরিচালিত কর্মশালার জন্য আলাদা ফি দিতে হয়।",
+              "options": [
+                {
+                  "id": "TRUE",
+                  "label": "TRUE"
+                },
+                {
+                  "id": "FALSE",
+                  "label": "FALSE"
+                },
+                {
+                  "id": "NOT GIVEN",
+                  "label": "NOT GIVEN"
+                }
+              ],
+              "tag": "not_given_confusion"
+            },
+            {
+              "type": "short_answer",
+              "prompt": "Before bringing a project to use the sewing machines, a new member should contact the ______.",
+              "instruction": "Complete the statement using NO MORE THAN 2 WORDS from the text.",
+              "acceptedAnswers": [
+                "equipment coordinator"
+              ],
+              "evidenceParagraph": "S1-F",
+              "evidenceQuote": "contact the equipment coordinator before your first visit",
+              "rationaleEn": "The coordinator arranges the required demonstration.",
+              "rationaleBn": "প্রয়োজনীয় প্রদর্শনের ব্যবস্থা করতে সরঞ্জাম সমন্বয়কারীর সঙ্গে যোগাযোগ করতে হবে।",
+              "maxWords": 2,
+              "tag": "word_limit"
+            },
+            {
+              "type": "short_answer",
+              "prompt": "A person who wants to leave a project at the club needs one of the ______.",
+              "instruction": "Complete the statement using NO MORE THAN 1 WORD from the text.",
+              "acceptedAnswers": [
+                "lockers"
+              ],
+              "evidenceParagraph": "S1-G",
+              "evidenceQuote": "There are lockers for unfinished projects.",
+              "rationaleEn": "Unfinished projects may be stored in allocated lockers.",
+              "rationaleBn": "অসমাপ্ত কাজ রাখার জন্য বরাদ্দকৃত লকার প্রয়োজন।",
+              "maxWords": 1,
+              "tag": "word_limit"
+            },
+            {
+              "type": "mcq_single",
+              "prompt": "What has temporarily changed for the Saturday group?",
+              "instruction": "Choose ONE correct answer.",
+              "acceptedAnswers": [
+                "C"
+              ],
+              "evidenceParagraph": "S1-G",
+              "evidenceQuote": "The Saturday group currently meets in the upstairs room because the main hall is undergoing repairs.",
+              "rationaleEn": "The meeting location has changed, not the time.",
+              "rationaleBn": "শনিবারের সেশনের স্থান সাময়িকভাবে উপরের ঘরে নেওয়া হয়েছে, সময় বদলায়নি।",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "It begins earlier than normal."
+                },
+                {
+                  "id": "B",
+                  "label": "It has been cancelled until repairs finish."
+                },
+                {
+                  "id": "C",
+                  "label": "It uses a different room."
+                },
+                {
+                  "id": "D",
+                  "label": "It has moved to Tuesday."
+                }
+              ],
+              "tag": "distractor_trap"
+            },
+            {
+              "type": "short_answer",
+              "prompt": "If no place is immediately available in a workshop, applicants can be added to a ______.",
+              "instruction": "Complete the statement using NO MORE THAN 2 WORDS from the text.",
+              "acceptedAnswers": [
+                "waiting list"
+              ],
+              "evidenceParagraph": "S1-H",
+              "evidenceQuote": "the office maintains a waiting list",
+              "rationaleEn": "The office records applicants on the waiting list.",
+              "rationaleBn": "জায়গা না থাকলে অপেক্ষমাণ তালিকায় নাম রাখা হয়।",
+              "maxWords": 2,
+              "tag": "word_limit"
+            }
+          ]
+        },
+        {
+          "title": "Workplace Induction and Training Policies",
+          "paragraphs": [
+            {
+              "label": "S2-A",
+              "text": "DOCUMENT 1 — MORLEY SUPPLY SERVICES: Induction for new warehouse office staff. This fictional company requires every new employee to attend an induction session on the first working day. Report to the main reception desk at the appointed starting time. The receptionist will issue a temporary identification card after checking your name on the list supplied by Human Resources. Return this card before leaving the building at the end of each day until your permanent card has been issued. Permanent cards are issued by the facilities technician, not by your department manager. The technician will tell you when your card is ready."
+            },
+            {
+              "label": "S2-B",
+              "text": "Working with an induction partner. Your department manager will introduce you to an experienced colleague, who will act as your induction partner for the first two weeks. During this period, the partner can demonstrate office procedures, explain where documents are stored and introduce staff in other departments. The induction partner does not have authority to approve annual leave or changes in your scheduled working hours. Discuss either of these matters with the department manager. If your induction partner is not at work, the manager will identify another colleague to assist you rather than expect you to perform unfamiliar tasks independently."
+            },
+            {
+              "label": "S2-C",
+              "text": "Learning records. During the induction period, keep a record of procedures you have practised. Your manager will give you a checklist, which is retained in your personal training folder. Tick a procedure only once you have carried it out yourself. Observing your partner perform a task does not count as completion. If you make a mistake, record it in the notes area and discuss it with the partner so that you can try the procedure again. The manager will review the folder at the end of the second week."
+            },
+            {
+              "label": "S2-D",
+              "text": "Reporting access problems. Some of the company's software requires permission to view particular types of information. If a system displays an access warning, take a screenshot of the warning and email it to the technical support address, explaining the task you were trying to perform. Never ask another employee to enter their password for you. If support staff need to examine the issue further, they will send an appointment request. Leave the affected document closed until they respond. Employees should not delay reporting a problem until their next scheduled review."
+            },
+            {
+              "label": "S2-E",
+              "text": "DOCUMENT 2 — HAWTHORNE ADULT LEARNING CENTRE: Guidance for employees applying for further training. Staff who have completed their initial induction may request a funded place on a short external course. Requests are considered monthly by the staff development committee. Applicants should choose a course relevant to their current work and explain one way they expect to use the newly acquired skill. Membership of a professional association is not required. Course fees and essential examination charges are eligible for support, but the committee does not fund the purchase of a personal laptop."
+            },
+            {
+              "label": "S2-F",
+              "text": "Application dates. Forms must reach the staff development office by the twentieth day of the month before the course is due to begin. Send the application to the office after obtaining approval from your line manager. This approval confirms that the department can accommodate the proposed absence; it is not a promise that the committee will pay for the course. An applicant should wait for a committee decision before making a booking or paying any course fees."
+            },
+            {
+              "label": "S2-G",
+              "text": "Study arrangements. If an approved course takes place during your usual working hours, you may apply to your manager for study leave. The maximum allowance is five working days in a calendar year. Travel costs can be reimbursed only if the journey is necessary for attending an approved course. Keep the original tickets and attach them to the expense form, even if you initially purchased them online. Where an employee travels to the same location for private purposes, the centre will not reimburse those additional journeys. The training office can advise on expense claims but cannot authorise study leave."
+            },
+            {
+              "label": "S2-H",
+              "text": "After the course. Every employee who receives funding is asked to complete an evaluation form within ten working days of finishing the course. The form includes a question about how the staff member has used, or expects to use, the skills learned. Some employees will be invited to run a short voluntary discussion for interested colleagues. This invitation is not a condition of funding: the evaluation form is the only compulsory report after completion."
+            }
+          ],
+          "questions": [
+            {
+              "type": "mcq_single",
+              "prompt": "Who issues permanent identification cards to new Morley staff?",
+              "instruction": "Choose ONE correct answer.",
+              "acceptedAnswers": [
+                "C"
+              ],
+              "evidenceParagraph": "S2-A",
+              "evidenceQuote": "Permanent cards are issued by the facilities technician",
+              "rationaleEn": "The technician is responsible for permanent cards.",
+              "rationaleBn": "স্থায়ী পরিচয়পত্র দেওয়ার দায়িত্ব ফ্যাসিলিটিজ টেকনিশিয়ানের।",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "The department manager"
+                },
+                {
+                  "id": "B",
+                  "label": "The induction partner"
+                },
+                {
+                  "id": "C",
+                  "label": "The facilities technician"
+                },
+                {
+                  "id": "D",
+                  "label": "The receptionist"
+                }
+              ],
+              "tag": "distractor_trap"
+            },
+            {
+              "type": "mcq_single",
+              "prompt": "What must employees discuss with their department manager rather than their induction partner?",
+              "instruction": "Choose ONE correct answer.",
+              "acceptedAnswers": [
+                "B"
+              ],
+              "evidenceParagraph": "S2-B",
+              "evidenceQuote": "The induction partner does not have authority to approve annual leave or changes in your scheduled working hours.",
+              "rationaleEn": "The manager handles leave and changes to hours.",
+              "rationaleBn": "ছুটি বা নির্ধারিত কাজের সময় পরিবর্তনের অনুমোদন ব্যবস্থাপকের কাছ থেকে নিতে হয়।",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "The location of office documents"
+                },
+                {
+                  "id": "B",
+                  "label": "Changes to scheduled hours"
+                },
+                {
+                  "id": "C",
+                  "label": "How to use an office procedure"
+                },
+                {
+                  "id": "D",
+                  "label": "How to meet colleagues"
+                }
+              ],
+              "tag": "distractor_trap"
+            },
+            {
+              "type": "true_false_not_given",
+              "prompt": "Watching another employee complete a procedure is sufficient to tick that item in the training record.",
+              "instruction": "Choose TRUE if the statement agrees with the information, FALSE if it contradicts the information, or NOT GIVEN if the information is not stated.",
+              "acceptedAnswers": [
+                "FALSE"
+              ],
+              "evidenceParagraph": "S2-C",
+              "evidenceQuote": "Observing your partner perform a task does not count as completion.",
+              "rationaleEn": "New staff must perform the procedure themselves.",
+              "rationaleBn": "শুধু অন্যকে কাজ করতে দেখলে কাজটি সম্পন্ন হিসেবে গণ্য হয় না।",
+              "options": [
+                {
+                  "id": "TRUE",
+                  "label": "TRUE"
+                },
+                {
+                  "id": "FALSE",
+                  "label": "FALSE"
+                },
+                {
+                  "id": "NOT GIVEN",
+                  "label": "NOT GIVEN"
+                }
+              ],
+              "tag": "not_given_confusion"
+            },
+            {
+              "type": "true_false_not_given",
+              "prompt": "Induction partners receive an additional payment for performing this role.",
+              "instruction": "Choose TRUE if the statement agrees with the information, FALSE if it contradicts the information, or NOT GIVEN if the information is not stated.",
+              "acceptedAnswers": [
+                "NOT GIVEN"
+              ],
+              "evidenceParagraph": "S2-B",
+              "evidenceQuote": "Your department manager will introduce you to an experienced colleague, who will act as your induction partner for the first two weeks.",
+              "rationaleEn": "The duties of the induction partner are explained, but no additional payment is mentioned.",
+              "rationaleBn": "ইনডাকশন পার্টনারের দায়িত্ব বর্ণনা করা হয়েছে, অতিরিক্ত বেতনের কথা বলা হয়নি।",
+              "options": [
+                {
+                  "id": "TRUE",
+                  "label": "TRUE"
+                },
+                {
+                  "id": "FALSE",
+                  "label": "FALSE"
+                },
+                {
+                  "id": "NOT GIVEN",
+                  "label": "NOT GIVEN"
+                }
+              ],
+              "tag": "not_given_confusion"
+            },
+            {
+              "type": "short_answer",
+              "prompt": "Mistakes made during practice should be noted in the ______ of the training record.",
+              "instruction": "Complete the statement using NO MORE THAN 2 WORDS from the text.",
+              "acceptedAnswers": [
+                "notes area"
+              ],
+              "evidenceParagraph": "S2-C",
+              "evidenceQuote": "record it in the notes area",
+              "rationaleEn": "The notes area is provided for recording mistakes.",
+              "rationaleBn": "অনুশীলনে ভুল হলে রেকর্ডের নোট অংশে লিখতে হয়।",
+              "maxWords": 2,
+              "tag": "word_limit"
+            },
+            {
+              "type": "short_answer",
+              "prompt": "When reporting a software access warning, send technical support a ______ of it.",
+              "instruction": "Complete the statement using NO MORE THAN 1 WORD from the text.",
+              "acceptedAnswers": [
+                "screenshot"
+              ],
+              "evidenceParagraph": "S2-D",
+              "evidenceQuote": "take a screenshot of the warning and email it to the technical support address",
+              "rationaleEn": "A screenshot accompanies the report.",
+              "rationaleBn": "অ্যাক্সেস সতর্কবার্তার স্ক্রিনশট পাঠাতে হয়।",
+              "maxWords": 1,
+              "tag": "word_limit"
+            },
+            {
+              "type": "true_false_not_given",
+              "prompt": "Employees must wait for the next training review before reporting a software access problem.",
+              "instruction": "Choose TRUE if the statement agrees with the information, FALSE if it contradicts the information, or NOT GIVEN if the information is not stated.",
+              "acceptedAnswers": [
+                "FALSE"
+              ],
+              "evidenceParagraph": "S2-D",
+              "evidenceQuote": "Employees should not delay reporting a problem until their next scheduled review.",
+              "rationaleEn": "Problems should be reported without waiting for review.",
+              "rationaleBn": "পরবর্তী পর্যালোচনা পর্যন্ত সমস্যা প্রতিবেদন বিলম্বিত করা উচিত নয়।",
+              "options": [
+                {
+                  "id": "TRUE",
+                  "label": "TRUE"
+                },
+                {
+                  "id": "FALSE",
+                  "label": "FALSE"
+                },
+                {
+                  "id": "NOT GIVEN",
+                  "label": "NOT GIVEN"
+                }
+              ],
+              "tag": "not_given_confusion"
+            },
+            {
+              "type": "true_false_not_given",
+              "prompt": "Only employees belonging to a professional association may request a funded course at Hawthorne.",
+              "instruction": "Choose TRUE if the statement agrees with the information, FALSE if it contradicts the information, or NOT GIVEN if the information is not stated.",
+              "acceptedAnswers": [
+                "FALSE"
+              ],
+              "evidenceParagraph": "S2-E",
+              "evidenceQuote": "Membership of a professional association is not required.",
+              "rationaleEn": "No such membership is necessary.",
+              "rationaleBn": "পেশাজীবী সংগঠনের সদস্য হওয়া বাধ্যতামূলক নয়।",
+              "options": [
+                {
+                  "id": "TRUE",
+                  "label": "TRUE"
+                },
+                {
+                  "id": "FALSE",
+                  "label": "FALSE"
+                },
+                {
+                  "id": "NOT GIVEN",
+                  "label": "NOT GIVEN"
+                }
+              ],
+              "tag": "not_given_confusion"
+            },
+            {
+              "type": "true_false_not_given",
+              "prompt": "The committee has set a maximum of three external courses for each employee per year.",
+              "instruction": "Choose TRUE if the statement agrees with the information, FALSE if it contradicts the information, or NOT GIVEN if the information is not stated.",
+              "acceptedAnswers": [
+                "NOT GIVEN"
+              ],
+              "evidenceParagraph": "S2-E",
+              "evidenceQuote": "Requests are considered monthly by the staff development committee.",
+              "rationaleEn": "Monthly review is stated, but no annual course-count limit is given.",
+              "rationaleBn": "প্রতি মাসে আবেদন বিবেচনা করা হয়, বছরে কোর্স সংখ্যার সীমা বলা হয়নি।",
+              "options": [
+                {
+                  "id": "TRUE",
+                  "label": "TRUE"
+                },
+                {
+                  "id": "FALSE",
+                  "label": "FALSE"
+                },
+                {
+                  "id": "NOT GIVEN",
+                  "label": "NOT GIVEN"
+                }
+              ],
+              "tag": "not_given_confusion"
+            },
+            {
+              "type": "mcq_single",
+              "prompt": "What does the line manager’s initial application approval establish?",
+              "instruction": "Choose ONE correct answer.",
+              "acceptedAnswers": [
+                "A"
+              ],
+              "evidenceParagraph": "S2-F",
+              "evidenceQuote": "This approval confirms that the department can accommodate the proposed absence",
+              "rationaleEn": "Manager approval relates to absence from the department, not funding.",
+              "rationaleBn": "ব্যবস্থাপকের অনুমোদন মানে বিভাগ কর্মীর অনুপস্থিতি সামলাতে পারবে, অর্থায়ন নিশ্চিত নয়।",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "The employee’s absence can be accommodated."
+                },
+                {
+                  "id": "B",
+                  "label": "The committee has agreed to pay all fees."
+                },
+                {
+                  "id": "C",
+                  "label": "The course provider has reserved a place."
+                },
+                {
+                  "id": "D",
+                  "label": "The employee has completed the evaluation form."
+                }
+              ],
+              "tag": "distractor_trap"
+            },
+            {
+              "type": "short_answer",
+              "prompt": "Employees claiming travel expenses must retain their ______.",
+              "instruction": "Complete the statement using NO MORE THAN 2 WORDS from the text.",
+              "acceptedAnswers": [
+                "original tickets"
+              ],
+              "evidenceParagraph": "S2-G",
+              "evidenceQuote": "Keep the original tickets and attach them to the expense form",
+              "rationaleEn": "Original tickets support the expense claim.",
+              "rationaleBn": "ভ্রমণ ব্যয়ের দাবির জন্য মূল টিকিট রাখতে হয়।",
+              "maxWords": 2,
+              "tag": "word_limit"
+            },
+            {
+              "type": "short_answer",
+              "prompt": "Funded learners must submit an ______ after their external course.",
+              "instruction": "Complete the statement using NO MORE THAN 2 WORDS from the text.",
+              "acceptedAnswers": [
+                "evaluation form"
+              ],
+              "evidenceParagraph": "S2-H",
+              "evidenceQuote": "the evaluation form is the only compulsory report after completion",
+              "rationaleEn": "The written evaluation is mandatory.",
+              "rationaleBn": "অর্থায়িত কোর্স শেষে মূল্যায়ন ফর্ম জমা দিতে হয়।",
+              "maxWords": 2,
+              "tag": "word_limit"
+            },
+            {
+              "type": "true_false_not_given",
+              "prompt": "Every funded employee must deliver a session to colleagues after completing the course.",
+              "instruction": "Choose TRUE if the statement agrees with the information, FALSE if it contradicts the information, or NOT GIVEN if the information is not stated.",
+              "acceptedAnswers": [
+                "FALSE"
+              ],
+              "evidenceParagraph": "S2-H",
+              "evidenceQuote": "This invitation is not a condition of funding",
+              "rationaleEn": "A voluntary discussion invitation is not compulsory.",
+              "rationaleBn": "সহকর্মীদের জন্য ঐচ্ছিক আলোচনায় অংশ নেওয়া অর্থায়নের শর্ত নয়।",
+              "options": [
+                {
+                  "id": "TRUE",
+                  "label": "TRUE"
+                },
+                {
+                  "id": "FALSE",
+                  "label": "FALSE"
+                },
+                {
+                  "id": "NOT GIVEN",
+                  "label": "NOT GIVEN"
+                }
+              ],
+              "tag": "not_given_confusion"
+            }
+          ]
+        },
+        {
+          "title": "When the Garden Became a Meeting Place",
+          "paragraphs": [
+            {
+              "label": "S3-A",
+              "text": "When the garden became a meeting place (Original fictional feature article). When an empty piece of land beside the community hall was offered for a public project, the committee suggested a shared garden. It was not the only possible use of the site: some residents preferred building a covered seating area. The committee eventually chose a garden because it could include seating and activities requiring different levels of commitment."
+            },
+            {
+              "label": "S3-B",
+              "text": "The group responsible for preparing the site thought that they would be ready to start planting within a month. However, they soon discovered that discussing who would do which task took longer than removing rubbish or preparing the planting boxes. At the first work session, several experienced gardeners had arrived early and completed a number of jobs before other volunteers turned up. Late arrivals stood beside the tool cupboard, uncertain whether they were supposed to start another task or wait for instructions. They introduced a system of short task cards that volunteers could select according to their interests and available time."
+            },
+            {
+              "label": "S3-C",
+              "text": "The cards did not resolve every difficulty. Some work, such as maintaining a path, needed to be completed before another team could move equipment through the site. Other work could be postponed without affecting anyone else. The committee began to use a simple wall chart to indicate the sequence of jobs. Its purpose was not to measure how much each volunteer had contributed. Several members argued that recording individual hours would make the garden resemble their workplaces. Instead, the chart showed what had to happen, which jobs could be done at any time and which ones needed two or more people to work together."
+            },
+            {
+              "label": "S3-D",
+              "text": "During the first summer, produce began to accumulate. The group had agreed that anyone helping in the garden could take home some vegetables. They had not anticipated how difficult it would be for volunteers who visited at different times to know what constituted a reasonable share. At first, one member suggested a weighing system that would allow produce to be distributed equally. Others pointed out that an equal weight of different crops was not necessarily an equal share of useful food. In the end, the volunteers put out several small baskets, asked anyone taking vegetables to leave a note of what they had taken, and reviewed the arrangement regularly."
+            },
+            {
+              "label": "S3-E",
+              "text": "A particularly successful activity was the quiet session held on Wednesday afternoons. It was originally proposed by a volunteer who wanted to garden without accompanying conversation on some days. The organisers had assumed that it would be a small, informal arrangement, but it attracted several people who had previously found busy weekend sessions uncomfortable. Volunteers could work quietly beside one another and were not expected to explain their reasons for selecting that session. The committee retained the usual weekend gatherings for those who enjoyed company and conversation. By offering different ways to participate, the group discovered that it could reach people who had never been interested in joining a large community event."
+            },
+            {
+              "label": "S3-F",
+              "text": "At the end of its first year, the committee invited people living nearby to an open evening. What surprised its members was how many questions visitors asked about the garden's layout rather than its harvest. People wanted to know why it had several small seating areas instead of a large central bench. Some visitors asked whether there were tasks they could do at home. One resident volunteered to make replacement signs, even though they could not regularly travel to the site. The committee added that kind of remote contribution to its task list, making the project more accessible without requiring every person to take up gardening."
+            },
+            {
+              "label": "S3-G",
+              "text": "The garden's location beside a community building initially made its expenses fairly easy to manage. Access to a water supply had been included in the original agreement for using the land. Supplies, including gloves and small tools, had been donated or bought using occasional contributions. However, that arrangement did not provide a reliable sum for replacing equipment. Rather than increase the cost of participation by introducing a compulsory fee, the committee decided to organise an annual sale of donated plants. It was important that the sale remained separate from the garden sessions. Volunteers who had little money could therefore continue taking part without being expected to buy anything."
+            },
+            {
+              "label": "S3-H",
+              "text": "Westmere's experience did not demonstrate that planting vegetables could overcome every difficulty in a neighbourhood. Indeed, the committee's most useful achievements had less to do with the amount grown than with the design of its activities. The introduction of task cards, the choice of quiet and conversational sessions, and the opportunities to help without attending in person all depended on paying attention to how people wished to participate. Another neighbourhood might discover a quite different combination of activities that suited its residents. The fictional story offers no reason to prefer horticulture over every other shared activity; rather, it suggests judging a project by whether its arrangements offer meaningful ways for different people to contribute."
+            }
+          ],
+          "questions": [
+            {
+              "type": "mcq_single",
+              "prompt": "An example of people who complete work before others arrive, unintentionally making later arrivals feel uncertain.",
+              "instruction": "Choose the paragraph in which this information occurs. A paragraph may be used more than once.",
+              "acceptedAnswers": [
+                "S3-B"
+              ],
+              "evidenceParagraph": "S3-B",
+              "evidenceQuote": "Late arrivals stood beside the tool cupboard, uncertain whether they were supposed to start another task or wait for instructions.",
+              "rationaleEn": "The early group’s efficiency left late volunteers unsure how to join.",
+              "rationaleBn": "আগে আসা দল কাজ করে ফেলায় পরে আসা স্বেচ্ছাসেবকেরা কী করবেন তা বুঝতে পারছিলেন না।",
+              "options": [
+                {
+                  "id": "S3-A",
+                  "label": "Paragraph S3-A"
+                },
+                {
+                  "id": "S3-B",
+                  "label": "Paragraph S3-B"
+                },
+                {
+                  "id": "S3-C",
+                  "label": "Paragraph S3-C"
+                },
+                {
+                  "id": "S3-D",
+                  "label": "Paragraph S3-D"
+                },
+                {
+                  "id": "S3-E",
+                  "label": "Paragraph S3-E"
+                },
+                {
+                  "id": "S3-F",
+                  "label": "Paragraph S3-F"
+                },
+                {
+                  "id": "S3-G",
+                  "label": "Paragraph S3-G"
+                },
+                {
+                  "id": "S3-H",
+                  "label": "Paragraph S3-H"
+                }
+              ],
+              "tag": "paraphrase_miss"
+            },
+            {
+              "type": "mcq_single",
+              "prompt": "An objection to assessing the amount of vegetables people received by their weight alone.",
+              "instruction": "Choose the paragraph in which this information occurs. A paragraph may be used more than once.",
+              "acceptedAnswers": [
+                "S3-D"
+              ],
+              "evidenceParagraph": "S3-D",
+              "evidenceQuote": "an equal weight of different crops was not necessarily an equal share of useful food",
+              "rationaleEn": "Identical weights of different crops did not equate to equal usefulness.",
+              "rationaleBn": "ভিন্ন ফসলের সমান ওজন মানেই ব্যবহারযোগ্য খাবারের সমান অংশ নয়।",
+              "options": [
+                {
+                  "id": "S3-A",
+                  "label": "Paragraph S3-A"
+                },
+                {
+                  "id": "S3-B",
+                  "label": "Paragraph S3-B"
+                },
+                {
+                  "id": "S3-C",
+                  "label": "Paragraph S3-C"
+                },
+                {
+                  "id": "S3-D",
+                  "label": "Paragraph S3-D"
+                },
+                {
+                  "id": "S3-E",
+                  "label": "Paragraph S3-E"
+                },
+                {
+                  "id": "S3-F",
+                  "label": "Paragraph S3-F"
+                },
+                {
+                  "id": "S3-G",
+                  "label": "Paragraph S3-G"
+                },
+                {
+                  "id": "S3-H",
+                  "label": "Paragraph S3-H"
+                }
+              ],
+              "tag": "paraphrase_miss"
+            },
+            {
+              "type": "mcq_single",
+              "prompt": "A suggestion that some useful activities could be completed away from the site.",
+              "instruction": "Choose the paragraph in which this information occurs. A paragraph may be used more than once.",
+              "acceptedAnswers": [
+                "S3-F"
+              ],
+              "evidenceParagraph": "S3-F",
+              "evidenceQuote": "One resident volunteered to make replacement signs, even though they could not regularly travel to the site.",
+              "rationaleEn": "The signs could be made without regular attendance.",
+              "rationaleBn": "নিয়মিত বাগানে না গেলেও একজন বাসিন্দা নতুন সাইন তৈরির কাজ করতে চেয়েছিলেন।",
+              "options": [
+                {
+                  "id": "S3-A",
+                  "label": "Paragraph S3-A"
+                },
+                {
+                  "id": "S3-B",
+                  "label": "Paragraph S3-B"
+                },
+                {
+                  "id": "S3-C",
+                  "label": "Paragraph S3-C"
+                },
+                {
+                  "id": "S3-D",
+                  "label": "Paragraph S3-D"
+                },
+                {
+                  "id": "S3-E",
+                  "label": "Paragraph S3-E"
+                },
+                {
+                  "id": "S3-F",
+                  "label": "Paragraph S3-F"
+                },
+                {
+                  "id": "S3-G",
+                  "label": "Paragraph S3-G"
+                },
+                {
+                  "id": "S3-H",
+                  "label": "Paragraph S3-H"
+                }
+              ],
+              "tag": "paraphrase_miss"
+            },
+            {
+              "type": "mcq_single",
+              "prompt": "A plan for generating funds without charging people to participate in the regular activities.",
+              "instruction": "Choose the paragraph in which this information occurs. A paragraph may be used more than once.",
+              "acceptedAnswers": [
+                "S3-G"
+              ],
+              "evidenceParagraph": "S3-G",
+              "evidenceQuote": "the committee decided to organise an annual sale of donated plants",
+              "rationaleEn": "Plant sales would provide funds separately from participation.",
+              "rationaleBn": "অংশগ্রহণ ফি না নিয়ে দানকৃত গাছ বিক্রির মাধ্যমে অর্থ সংগ্রহের পরিকল্পনা করা হয়েছিল।",
+              "options": [
+                {
+                  "id": "S3-A",
+                  "label": "Paragraph S3-A"
+                },
+                {
+                  "id": "S3-B",
+                  "label": "Paragraph S3-B"
+                },
+                {
+                  "id": "S3-C",
+                  "label": "Paragraph S3-C"
+                },
+                {
+                  "id": "S3-D",
+                  "label": "Paragraph S3-D"
+                },
+                {
+                  "id": "S3-E",
+                  "label": "Paragraph S3-E"
+                },
+                {
+                  "id": "S3-F",
+                  "label": "Paragraph S3-F"
+                },
+                {
+                  "id": "S3-G",
+                  "label": "Paragraph S3-G"
+                },
+                {
+                  "id": "S3-H",
+                  "label": "Paragraph S3-H"
+                }
+              ],
+              "tag": "paraphrase_miss"
+            },
+            {
+              "type": "mcq_single",
+              "prompt": "A description of why some tasks must occur in a particular order.",
+              "instruction": "Choose the paragraph in which this information occurs. A paragraph may be used more than once.",
+              "acceptedAnswers": [
+                "S3-C"
+              ],
+              "evidenceParagraph": "S3-C",
+              "evidenceQuote": "maintaining a path, needed to be completed before another team could move equipment through the site",
+              "rationaleEn": "One team’s work could depend on a path being prepared first.",
+              "rationaleBn": "কিছু কাজ অন্য কাজ শুরু করার আগেই সম্পন্ন হওয়া দরকার।",
+              "options": [
+                {
+                  "id": "S3-A",
+                  "label": "Paragraph S3-A"
+                },
+                {
+                  "id": "S3-B",
+                  "label": "Paragraph S3-B"
+                },
+                {
+                  "id": "S3-C",
+                  "label": "Paragraph S3-C"
+                },
+                {
+                  "id": "S3-D",
+                  "label": "Paragraph S3-D"
+                },
+                {
+                  "id": "S3-E",
+                  "label": "Paragraph S3-E"
+                },
+                {
+                  "id": "S3-F",
+                  "label": "Paragraph S3-F"
+                },
+                {
+                  "id": "S3-G",
+                  "label": "Paragraph S3-G"
+                },
+                {
+                  "id": "S3-H",
+                  "label": "Paragraph S3-H"
+                }
+              ],
+              "tag": "paraphrase_miss"
+            },
+            {
+              "type": "true_false_not_given",
+              "prompt": "Every resident who took part in the debate initially preferred a shared garden.",
+              "instruction": "Choose TRUE if the statement agrees with the information, FALSE if it contradicts the information, or NOT GIVEN if the information is not stated.",
+              "acceptedAnswers": [
+                "FALSE"
+              ],
+              "evidenceParagraph": "S3-A",
+              "evidenceQuote": "some residents preferred building a covered seating area",
+              "rationaleEn": "Some residents suggested something else.",
+              "rationaleBn": "কিছু বাসিন্দা বাগানের পরিবর্তে ছাউনিযুক্ত বসার জায়গা চেয়েছিলেন।",
+              "options": [
+                {
+                  "id": "TRUE",
+                  "label": "TRUE"
+                },
+                {
+                  "id": "FALSE",
+                  "label": "FALSE"
+                },
+                {
+                  "id": "NOT GIVEN",
+                  "label": "NOT GIVEN"
+                }
+              ],
+              "tag": "not_given_confusion"
+            },
+            {
+              "type": "true_false_not_given",
+              "prompt": "The garden took exactly four months to prepare for planting.",
+              "instruction": "Choose TRUE if the statement agrees with the information, FALSE if it contradicts the information, or NOT GIVEN if the information is not stated.",
+              "acceptedAnswers": [
+                "NOT GIVEN"
+              ],
+              "evidenceParagraph": "S3-B",
+              "evidenceQuote": "they would be ready to start planting within a month",
+              "rationaleEn": "The initial hope was one month, but the actual preparation duration is not stated.",
+              "rationaleBn": "এক মাসের প্রত্যাশা উল্লেখ আছে, বাস্তবে ঠিক কত সময় লেগেছে তা বলা হয়নি।",
+              "options": [
+                {
+                  "id": "TRUE",
+                  "label": "TRUE"
+                },
+                {
+                  "id": "FALSE",
+                  "label": "FALSE"
+                },
+                {
+                  "id": "NOT GIVEN",
+                  "label": "NOT GIVEN"
+                }
+              ],
+              "tag": "not_given_confusion"
+            },
+            {
+              "type": "true_false_not_given",
+              "prompt": "The quiet afternoon gathering replaced the weekend gatherings.",
+              "instruction": "Choose TRUE if the statement agrees with the information, FALSE if it contradicts the information, or NOT GIVEN if the information is not stated.",
+              "acceptedAnswers": [
+                "FALSE"
+              ],
+              "evidenceParagraph": "S3-E",
+              "evidenceQuote": "The committee retained the usual weekend gatherings",
+              "rationaleEn": "The quiet option was added alongside the weekend gatherings.",
+              "rationaleBn": "আগের সপ্তাহান্তের সেশনগুলোও চালু রাখা হয়েছিল।",
+              "options": [
+                {
+                  "id": "TRUE",
+                  "label": "TRUE"
+                },
+                {
+                  "id": "FALSE",
+                  "label": "FALSE"
+                },
+                {
+                  "id": "NOT GIVEN",
+                  "label": "NOT GIVEN"
+                }
+              ],
+              "tag": "not_given_confusion"
+            },
+            {
+              "type": "true_false_not_given",
+              "prompt": "The organisers initially expected the Wednesday quiet sessions to be a small arrangement.",
+              "instruction": "Choose TRUE if the statement agrees with the information, FALSE if it contradicts the information, or NOT GIVEN if the information is not stated.",
+              "acceptedAnswers": [
+                "TRUE"
+              ],
+              "evidenceParagraph": "S3-E",
+              "evidenceQuote": "The organisers had assumed that it would be a small, informal arrangement",
+              "rationaleEn": "They initially expected limited participation, but the sessions attracted new people.",
+              "rationaleBn": "আয়োজকেরা শুরুতে ভেবেছিলেন এটি ছোট একটি আয়োজন হবে; পরে আরও মানুষ এতে আগ্রহী হয়।",
+              "options": [
+                {
+                  "id": "TRUE",
+                  "label": "TRUE"
+                },
+                {
+                  "id": "FALSE",
+                  "label": "FALSE"
+                },
+                {
+                  "id": "NOT GIVEN",
+                  "label": "NOT GIVEN"
+                }
+              ],
+              "tag": "not_given_confusion"
+            },
+            {
+              "type": "mcq_single",
+              "prompt": "What was the purpose of displaying the wall chart?",
+              "instruction": "Choose ONE correct answer.",
+              "acceptedAnswers": [
+                "B"
+              ],
+              "evidenceParagraph": "S3-C",
+              "evidenceQuote": "the chart showed what had to happen, which jobs could be done at any time and which ones needed two or more people to work together",
+              "rationaleEn": "It explained job sequencing, timing and collaboration needs.",
+              "rationaleBn": "কাজের ক্রম, সময়ের নমনীয়তা ও একসঙ্গে কাজের প্রয়োজন বোঝানোই চার্টের উদ্দেশ্য ছিল।",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "To compare the number of hours individual volunteers worked."
+                },
+                {
+                  "id": "B",
+                  "label": "To help volunteers understand how jobs depended on one another."
+                },
+                {
+                  "id": "C",
+                  "label": "To count vegetables taken home by members."
+                },
+                {
+                  "id": "D",
+                  "label": "To decide which residents deserved a membership discount."
+                }
+              ],
+              "tag": "distractor_trap"
+            },
+            {
+              "type": "mcq_single",
+              "prompt": "What drew the committee’s attention during the first open evening?",
+              "instruction": "Choose ONE correct answer.",
+              "acceptedAnswers": [
+                "A"
+              ],
+              "evidenceParagraph": "S3-F",
+              "evidenceQuote": "how many questions visitors asked about the garden's layout rather than its harvest",
+              "rationaleEn": "Visitors focused on how the space was organised.",
+              "rationaleBn": "দর্শকেরা ফলনের চেয়ে বাগানের বিন্যাস ও ব্যবস্থাপনা নিয়ে বেশি প্রশ্ন করেছিলেন।",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "Visitors were interested in the arrangement of the space."
+                },
+                {
+                  "id": "B",
+                  "label": "Visitors complained that they could not buy vegetables."
+                },
+                {
+                  "id": "C",
+                  "label": "Visitors asked the committee to stop quiet sessions."
+                },
+                {
+                  "id": "D",
+                  "label": "Visitors mainly wanted technical advice on crop growth."
+                }
+              ],
+              "tag": "distractor_trap"
+            },
+            {
+              "type": "short_answer",
+              "prompt": "The organisers provided short ______ so participants could pick suitable work.",
+              "instruction": "Complete the statement using NO MORE THAN 2 WORDS from the text.",
+              "acceptedAnswers": [
+                "task cards"
+              ],
+              "evidenceParagraph": "S3-B",
+              "evidenceQuote": "a system of short task cards that volunteers could select",
+              "rationaleEn": "Volunteers selected task cards.",
+              "rationaleBn": "উপযুক্ত কাজ বেছে নিতে স্বেচ্ছাসেবকদের ছোট টাস্ক কার্ড দেওয়া হয়েছিল।",
+              "maxWords": 2,
+              "tag": "word_limit"
+            },
+            {
+              "type": "short_answer",
+              "prompt": "The initial agreement for using the land covered access to a ______.",
+              "instruction": "Complete the statement using NO MORE THAN 2 WORDS from the text.",
+              "acceptedAnswers": [
+                "water supply"
+              ],
+              "evidenceParagraph": "S3-G",
+              "evidenceQuote": "Access to a water supply had been included in the original agreement",
+              "rationaleEn": "Water was already provided under the agreement.",
+              "rationaleBn": "জমি ব্যবহারের মূল চুক্তিতে পানি সরবরাহের সুবিধা ছিল।",
+              "maxWords": 2,
+              "tag": "word_limit"
+            },
+            {
+              "type": "mcq_single",
+              "prompt": "What does the writer suggest other neighbourhoods should learn from Westmere?",
+              "instruction": "Choose ONE correct answer.",
+              "acceptedAnswers": [
+                "D"
+              ],
+              "evidenceParagraph": "S3-H",
+              "evidenceQuote": "judging a project by whether its arrangements offer meaningful ways for different people to contribute",
+              "rationaleEn": "A project should fit the residents’ different ways of participating.",
+              "rationaleBn": "বিভিন্ন বাসিন্দার অর্থবহ অবদানের সুযোগ নিশ্চিত করার ভিত্তিতে প্রকল্পের মূল্যায়ন করা উচিত।",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "Produce as many vegetables as possible to maintain interest."
+                },
+                {
+                  "id": "B",
+                  "label": "Use exactly the same activities in every neighbourhood."
+                },
+                {
+                  "id": "C",
+                  "label": "Always prefer a gardening scheme to other communal activities."
+                },
+                {
+                  "id": "D",
+                  "label": "Design activities so people with different preferences can participate."
+                }
+              ],
+              "tag": "distractor_trap"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "writing": {
+    "academic": {
+      "task1": {
+        "prompt": "The table shows the percentage of residents in three age groups who used four facilities at the fictional Harbor Community Learning Centre at least once during a six-month period. Summarise the information by selecting and reporting the main features, and make comparisons where relevant. Write at least 150 words.",
+        "chart": {
+          "title": "Residents using facilities at least once, fictional six-month survey",
+          "unit": "% of residents in each age group",
+          "columns": [
+            "18–34",
+            "35–54",
+            "55 and over"
+          ],
+          "rows": [
+            {
+              "label": "Computer room",
+              "values": [
+                68,
+                49,
+                28
+              ]
+            },
+            {
+              "label": "Craft workshop",
+              "values": [
+                31,
+                44,
+                52
+              ]
+            },
+            {
+              "label": "Reading room",
+              "values": [
+                46,
+                58,
+                61
+              ]
+            },
+            {
+              "label": "Exercise hall",
+              "values": [
+                55,
+                51,
+                36
+              ]
+            }
+          ]
+        },
+        "checklist": [
+          "Write at least 150 words.",
+          "Introduce what the table measures and identify the three age groups.",
+          "Give a clear overview: computer-room and exercise-hall usage fall with age, while craft-workshop and reading-room usage rise.",
+          "Compare figures across age groups and facilities, selecting important differences rather than listing every value.",
+          "Use percentage terminology accurately; the percentages are per age group and should not be added to produce overall usage.",
+          "Use connected paragraphs, accurate tense and comparison language."
+        ]
+      },
+      "task2": {
+        "prompt": "In many places, households throw away a substantial amount of food that could still be eaten. What are the main reasons for this problem, and what measures could households and retailers take to reduce it? Give reasons for your answer and include relevant examples. Write at least 250 words.",
+        "checklist": [
+          "Address the reasons for household food waste and practical measures at both household and retailer level.",
+          "Develop clear links between each reason and a proposed solution rather than merely listing ideas.",
+          "Use relevant examples and a coherent introduction, body and conclusion.",
+          "Review vocabulary, grammar, cohesion and the minimum 250-word length."
+        ]
+      }
+    },
+    "general_training": {
+      "task1": {
+        "prompt": "You ordered a piece of household equipment from an online shop, but the item delivered was different from the one you ordered. Write a letter to the customer service manager. In your letter:",
+        "bullets": [
+          "Describe what you ordered and what arrived instead.",
+          "Explain why the incorrect delivery is causing you a problem.",
+          "Say what you would like the shop to do to resolve the situation."
+        ],
+        "salutation": "Dear Sir or Madam,",
+        "checklist": [
+          "Clearly identify the original order and the incorrect delivery.",
+          "Explain the practical impact of the problem.",
+          "Request a specific and reasonable resolution.",
+          "Use a polite formal tone, connected paragraphs and an appropriate closing. Write at least 150 words."
+        ]
+      },
+      "task2": {
+        "prompt": "In some communities, people are encouraged to help with activities run by local organisations in their free time. Do the advantages of encouraging adults to take part in such activities outweigh the disadvantages? Give reasons for your answer and include relevant examples from your own knowledge or experience. Write at least 250 words.",
+        "checklist": [
+          "Write at least 250 words.",
+          "Consider both benefits and drawbacks.",
+          "Make the overall judgement clear and support it with reasons.",
+          "Use relevant examples rather than unsupported generalisations.",
+          "Organise paragraphs logically and proofread the essay."
+        ]
+      }
+    }
+  },
+  "speaking": {
+    "part1": {
+      "topics": [
+        {
+          "title": "Cooking and eating",
+          "questions": [
+            "How often do you prepare your own meals?",
+            "Is there a meal you particularly enjoy making? Why?",
+            "Do you prefer to eat at home or somewhere else?",
+            "Have your eating habits changed in recent years?"
+          ]
+        },
+        {
+          "title": "Keeping in touch",
+          "questions": [
+            "How do you usually keep in touch with friends or relatives who live far away?",
+            "Do you prefer sending messages or making phone calls? Why?",
+            "When is it important for you to meet someone in person?",
+            "Have the ways you communicate with people changed in recent years?"
+          ]
+        }
+      ]
+    },
+    "part2": {
+      "prompt": "Describe a meal that you enjoyed on a special occasion.",
+      "bulletPoints": [
+        "when and where the meal took place",
+        "who you shared it with",
+        "what you particularly remember about the meal",
+        "and explain why the occasion was special to you."
+      ],
+      "followUps": [
+        "Would you like to have a similar meal again?",
+        "Do you often celebrate occasions by sharing food?"
+      ]
+    },
+    "part3": {
+      "topic": "Food and social occasions",
+      "questions": [
+        "Why do many societies associate particular foods with celebrations?",
+        "How have people’s eating habits changed as their working lives have changed?",
+        "What are the advantages and disadvantages of cooking together as a family?",
+        "How might restaurants contribute to a sense of local identity?",
+        "What could communities do to reduce waste when organising large events involving food?",
+        "Do you think traditional dishes will remain important to younger generations? Why or why not?"
+      ]
+    }
+  }
+}

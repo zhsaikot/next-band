@@ -30,6 +30,7 @@ export const ProfileSettingsPage: React.FC = () => {
   } = useAppStore();
 
   const [avatarError, setAvatarError] = useState<string | null>(null);
+  const [resetStatus,setResetStatus]=useState('');
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   const initials =
@@ -416,8 +417,7 @@ export const ProfileSettingsPage: React.FC = () => {
         </label>
 
         <p style={{ fontSize: '0.88rem', color: 'var(--nb-muted)' }}>
-          All study data currently stays in this browser&apos;s local storage. Exporting downloads
-          a copy of the current learner’s records, not a restorable backup. Resetting removes only this learner’s local study data.
+          Study progress and written responses stay in this browser&apos;s local storage. Saved full-mock voice recordings are stored separately on this device. JSON export includes the learner’s text records, not audio or a restorable backup. Resetting removes only this learner’s study data and recordings; shared downloaded study materials remain.
         </p>
 
         <div className="nb-row">
@@ -427,14 +427,15 @@ export const ProfileSettingsPage: React.FC = () => {
           <Button
             variant="ghost"
             onClick={() => {
-              if (window.confirm('Reset only this learner’s local NextBand study progress?')) {
-                resetDemoData();
+              if (window.confirm('Reset only this learner’s local NextBand study progress and saved speaking recordings?')) {
+                void resetDemoData().then(result=>setResetStatus(result.studyCleared?(result.audioCleared?'This learner’s local study data and recordings were reset.':'Study data was reset, but some local recordings could not be removed. Try the reset again.'):'Local data could not be reset. Try again.'));
               }
             }}
           >
             <RotateCcw size={15} /> Reset This Learner’s Data
           </Button>
         </div>
+        {resetStatus&&<p role="status" style={{color:'var(--nb-muted)',fontSize:'.85rem'}}>{resetStatus}</p>}
       </Card>
 
       <p className="nb-disclaimer">

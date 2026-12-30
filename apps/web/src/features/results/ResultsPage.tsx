@@ -11,7 +11,7 @@ import { useAppStore } from '../../app/store.tsx';
 export const ResultsPage: React.FC = () => {
   const { attemptId } = useParams();
   const navigate=useNavigate();
-  const { attempts, reviewItems, updateReviewTag, showBn, profile, updateProfile } = useAppStore();
+  const { attempts, reviewItems, updateReviewTag, showBn, profile, updateProfile,fullMockSessions } = useAppStore();
 
   // BUG #3 FIX: Strictly match attemptId — NEVER fall back to an unrelated recent attempt!
   const attempt = attemptId ? attempts.find((a) => a.attemptId === attemptId) : undefined;
@@ -50,6 +50,8 @@ export const ResultsPage: React.FC = () => {
     );
   }
 
+  const linkedSession=attempt.fullMockSessionId?fullMockSessions[attempt.fullMockSessionId]:undefined;
+  if(linkedSession?.status==='active'&&attempt.assessmentStatus!=='interrupted')return <div className="nb-stack-lg" style={{maxWidth:640,margin:'0 auto'}}><Card className="nb-stack"><Badge tone="success"><CheckCircle2 size={15}/> Section saved</Badge><h1>Continue your full mock</h1><p>To keep the four-skill simulation separate from practice, detailed answers and scores are shown when the session finishes or is closed.</p><Link className="nb-btn nb-btn-primary" to={'/mock/session/'+linkedSession.id}>Return to full mock <ArrowRight size={16}/></Link></Card></div>;
   const matchedSet=getSet(attempt.setId);
   const passage=attempt.passageSnapshot??matchedSet?.passage;
   const questionMap=new Map(matchedSet?.questions.map(q=>[q.id,q])??[]);
@@ -70,6 +72,7 @@ export const ResultsPage: React.FC = () => {
           <Link to="/today" className="nb-btn nb-btn-ghost nb-btn-sm">
             <ArrowLeft size={15} /> Today
           </Link>
+          {attempt.fullMockSessionId&&<Link to={'/mock/session/'+attempt.fullMockSessionId} className="nb-btn nb-btn-secondary nb-btn-sm">Return to full mock <ArrowRight size={14}/></Link>}
           <Badge tone="primary">
             {attempt.track === 'academic' ? 'Academic' : 'General Training'} · {attempt.skill}
           </Badge>

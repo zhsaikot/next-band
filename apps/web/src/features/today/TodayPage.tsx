@@ -18,7 +18,7 @@ import { ASSETS_3D } from '../../assets/3d/index.ts';
 import { StudyCalendar } from '../../components/StudyWidgets.tsx';
 import { TRAINING_WRITING_TASKS } from '../../fixtures/trainingContent.ts';
 import { MOCK_BANK } from '../../fixtures/contentBank.ts';
-import { FULL_LISTENING_PACKS } from '../../fixtures/fullListening.ts';
+import { FULL_MOCK_PACKS,fullMockReadingId } from '../../fixtures/fullMocks.ts';
 import { useAppStore } from '../../app/store.tsx';
 
 export const TodayPage: React.FC = () => {
@@ -45,7 +45,7 @@ export const TodayPage: React.FC = () => {
   const latestListening = baseline.find(a => a.skill === 'listening');
   const writingCount = TRAINING_WRITING_TASKS.filter(t => (t.track === 'both' || t.track === profile.track) && writingDrafts[t.id]?.submitted).length;
   const speakingCount = speakingCompletedIds.length;
-  const freshFull=FULL_LISTENING_PACKS.filter(p=>!seenSetIds.includes(p.id)&&!attempts.some(a=>a.setId===p.id)).length;
+  const freshFull=FULL_MOCK_PACKS.filter(p=>!seenSetIds.includes(p.listening.id)&&!seenSetIds.includes(fullMockReadingId(p.id,profile.track))&&!attempts.some(a=>a.setId===p.listening.id)).length;
   const freshMocks = MOCK_BANK.filter(set => availableFor(set, profile.track) && !seenSetIds.includes(set.id) && !attempts.some(a => a.setId === set.id)).length;
   const completedToday = tasks.filter(t => t.completed).length;
   const trackName = profile.track === 'academic' ? 'Academic' : 'General Training';

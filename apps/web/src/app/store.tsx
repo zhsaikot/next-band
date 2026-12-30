@@ -1,6 +1,8 @@
 import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import {
   addDaysIso,
+  countWords,
+  type ExamTrack,
   getDhakaDateKey,
   nextSrsInterval,
   type AttemptResult,
@@ -11,9 +13,12 @@ import {
 } from '@nextband/domain';
 import { getSet } from "../fixtures/contentBank.ts";
 import { family } from "./training.ts";
+import { findFullMock, fullMockReadingId } from "../fixtures/fullMocks.ts";
+import { nextMockStage, newMockSession, canAttachMockObjective, attachMockObjective, finishMockSpeakingPart, elapsedTimed, MOCK_SECTION_SECONDS, type FullMockSession, type MockReadingDraft, type MockWritingDraft, type MockSpeakingPart } from "./fullMockSession.ts";
 import { applyVocabularyReview, vocabularyGoal, migrateLearnerVocabulary, getDailyVocabulary, learnDailyVocabulary, type DailyVocabularyHistory, type DailyVocabularySession } from './vocabulary.ts';
 import { DEFAULT_COLLECTION, SAVED_WORD_LIMIT, snapshotEntry, type DictionaryEntry, type SavedVocabulary } from './dictionary.ts';
 
+import { clearMockRecordingsForLearner } from "../features/full-mock/mockSpeechStorage.ts";
 import { studyKey, type AccountIdentity } from './demoAuth.ts';
 
 export interface ActiveDraft {
@@ -55,6 +60,7 @@ interface PersistedState {
   dailyLogs: Record<string, DailyLogEntry>;
   writingDrafts: Record<string, WritingDraftRecord>;
   speakingSessionCount: number;
+  fullMockSessions: Record<string,FullMockSession>;
   /** Legacy field preserved during migration only */
   studyMinutesToday?: number;
 }
@@ -93,6 +99,7 @@ const DEFAULT_STATE: PersistedState = {
   dailyLogs: {},
   writingDrafts: {},
   speakingSessionCount: 0,
+  fullMockSessions: {},
 };
 
 function defaultFor(account:AccountIdentity):PersistedState {
@@ -127,6 +134,7 @@ function loadState(storageKey:string,account:AccountIdentity): PersistedState {
       dailyLogs,
       writingDrafts: parsed.writingDrafts ?? {},
       speakingSessionCount: parsed.speakingSessionCount ?? 0,
+      fullMockSessions: parsed.fullMockSessions && typeof parsed.fullMockSessions==='object' && !Array.isArray(parsed.fullMockSessions)?parsed.fullMockSessions:{},
       speakingCompletedIds: parsed.speakingCompletedIds ?? [],
       readingDrafts: {...(parsed.activeDraft?{[parsed.activeDraft.setId]:parsed.activeDraft}:{}),...(parsed.readingDrafts??{})},
       seenSetIds: Array.from(new Set([...(parsed.seenSetIds??[]),...(parsed.attempts??[]).map(family),...(parsed.activeDraft?[parsed.activeDraft.setId]:[])])),
@@ -158,7 +166,15 @@ interface AppStoreContextValue extends PersistedState {
   logMinutesToday: (minutes: number, taskId?: string) => void;
   saveDraft: (draft: ActiveDraft | null) => void;
   markSetSeen: (id:string)=>void;
-  recordAttempt: (result: AttemptResult) => boolean;
+  recordAttempt: (result: AttemptResult, mockSessionId?:string) => boolean;
+  startFullMock: (packId:string,track:ExamTrack)=>string|null;
+  abandonFullMock: (sessionId:string)=>boolean;
+  beginMockReading: (sessionId:string)=>boolean;
+  saveMockReading: (sessionId:string,patch:Partial<Pick<MockReadingDraft,'responses'|'flags'|'section'>>)=>boolean;
+  beginMockWriting: (sessionId:string)=>boolean;
+  saveMockWriting: (sessionId:string,patch:Partial<Pick<MockWritingDraft,'responses'|'activeTask'>>)=>boolean;
+  submitMockWriting: (sessionId:string,responses:[string,string])=>boolean;
+  saveMockSpeakingPart: (sessionId:string,part:MockSpeakingPart)=>boolean;
   updateReviewTag: (reviewId: string, errorTag: ErrorTag) => void;
   completeReviewItem: (reviewId: string, outcome: 'again' | 'good' | 'easy') => void;
   reviewVocabCard: (cardId: string, outcome: 'again' | 'good' | 'easy') => void;
@@ -169,7 +185,7 @@ interface AppStoreContextValue extends PersistedState {
   saveWritingDraft: (record: WritingDraftRecord) => void;
   incrementSpeakingSessions: (minutes?: number, promptId?:string) => void;
   exportDataJson: () => string;
-  resetDemoData: () => void;
+  resetDemoData: () => Promise<{studyCleared:boolean;audioCleared:boolean}>;
 }
 
 const AppStoreContext = createContext<AppStoreContextValue | null>(null);
@@ -323,11 +339,17 @@ export const AppStoreProvider: React.FC<{ children: React.ReactNode;account:Acco
   const markSetSeen=useCallback((id:string)=>mutateWithPersist(prev=>prev.seenSetIds.includes(id)?prev:{...prev,seenSetIds:[...prev.seenSetIds,id]}),[mutateWithPersist]);
 
   const recordAttempt = useCallback(
-    (result: AttemptResult) => {
-      return mutateWithPersist((prev) => {
-        if(prev.attempts.some(a=>a.attemptId===result.attemptId))return prev;
+    (result: AttemptResult,mockSessionId?:string) => {
+      let accepted=false;
+      const saved=mutateWithPersist((prev) => {
+        const duplicate=prev.attempts.find(a=>a.attemptId===result.attemptId);
+        if(duplicate){accepted=duplicate.fullMockSessionId===mockSessionId;return prev;}
+        const session=mockSessionId?prev.fullMockSessions[mockSessionId]:undefined;
+        const pack=session?findFullMock(session.packId):undefined;
+        if(mockSessionId&&(!session||!pack||session.version!==pack.version||!canAttachMockObjective(session,result,fullMockReadingId(pack.id,session.track),pack.listening.id)||(result.skill==='reading'&&!session.readingDraft)))return prev;
         const previous=prev.attempts.some(a=>family(a)===family(result));
-        const savedResult={...result,isRetake:previous||result.isRetake===true};
+        const savedResult={...result,isRetake:previous||result.isRetake===true,...(mockSessionId?{fullMockSessionId:mockSessionId}:{})};
+        accepted=true;
         const questionMap = new Map(getSet(result.setId)?.questions.map(q=>[q.id,q])??[]);
         const nextReviewItems = [...prev.reviewItems];
 
@@ -372,6 +394,7 @@ export const AppStoreProvider: React.FC<{ children: React.ReactNode;account:Acco
         return {
           ...prev,
           attempts: [savedResult, ...prev.attempts],
+          fullMockSessions:session?{...prev.fullMockSessions,[session.id]:attachMockObjective(session,savedResult)}:prev.fullMockSessions,
           seenSetIds:Array.from(new Set([...prev.seenSetIds,result.setId])),
           readingDrafts,
           activeDraft: prev.activeDraft?.setId===result.setId ? null : prev.activeDraft,
@@ -379,9 +402,65 @@ export const AppStoreProvider: React.FC<{ children: React.ReactNode;account:Acco
           dailyLogs: appendDailyLog(prev.dailyLogs, minutesSpent, taskId),
         };
       });
+      return saved&&accepted;
     },
     [mutateWithPersist],
   );
+
+  const startFullMock=useCallback((packId:string,track:ExamTrack)=>{
+    const pack=findFullMock(packId);if(!pack)return null;
+    let id:string|null=null;
+    const persisted=mutateWithPersist(prev=>{
+      const active=Object.values(prev.fullMockSessions).find(s=>s.packId===packId&&s.track===track&&s.status==='active'&&s.version===pack.version);
+      if(active){id=active.id;return prev;}
+      id=crypto.randomUUID();
+      const retake=prev.seenSetIds.includes(pack.listening.id)||prev.seenSetIds.includes(fullMockReadingId(pack.id,track))||Object.values(prev.fullMockSessions).some(s=>s.packId===packId&&s.track===track&&s.status!=='abandoned');
+      const session=newMockSession(id,packId,track,pack.version,retake);
+      return {...prev,fullMockSessions:{...prev.fullMockSessions,[id]:session}};
+    });
+    return persisted?id:null;
+  },[mutateWithPersist]);
+
+  const changeMock=useCallback((sessionId:string,update:(s:FullMockSession,prev:PersistedState)=>PersistedState|null)=>{
+    let applied=false;
+    const saved=mutateWithPersist(prev=>{
+      const s=prev.fullMockSessions[sessionId],pack=s?findFullMock(s.packId):undefined;
+      if(!s||!pack||s.version!==pack.version)return prev;
+      const next=update(s,prev);if(!next)return prev;applied=true;return next;
+    });return saved&&applied;
+  },[mutateWithPersist]);
+  const replaceMock=(prev:PersistedState,s:FullMockSession):PersistedState=>({...prev,fullMockSessions:{...prev.fullMockSessions,[s.id]:s}});
+  const abandonFullMock=useCallback((id:string)=>changeMock(id,(s,prev)=>s.status==='active'?replaceMock(prev,{...s,status:'abandoned',updatedAt:new Date().toISOString()}):null),[changeMock]);
+  const beginMockReading=useCallback((id:string)=>changeMock(id,(s,prev)=>{
+    if(nextMockStage(s)!=='reading')return null;if(s.readingDraft)return prev;
+    const setId=fullMockReadingId(s.packId,s.track),now=Date.now();
+    const draft:MockReadingDraft={startedAt:now,deadline:now+MOCK_SECTION_SECONDS*1000,responses:{},flags:[],section:0,retake:prev.seenSetIds.includes(setId)||prev.attempts.some(a=>a.setId===setId)};
+    return {...replaceMock(prev,{...s,updatedAt:new Date(now).toISOString(),readingDraft:draft}),seenSetIds:Array.from(new Set([...prev.seenSetIds,setId]))};
+  }),[changeMock]);
+  const saveMockReading=useCallback((id:string,patch:Partial<Pick<MockReadingDraft,'responses'|'flags'|'section'>>)=>changeMock(id,(s,prev)=>{
+    if(nextMockStage(s)!=='reading'||!s.readingDraft||Date.now()>=s.readingDraft.deadline)return null;
+    return replaceMock(prev,{...s,updatedAt:new Date().toISOString(),readingDraft:{...s.readingDraft,...patch,...(patch.responses?{responses:{...s.readingDraft.responses,...patch.responses}}:{})}});
+  }),[changeMock]);
+  const beginMockWriting=useCallback((id:string)=>changeMock(id,(s,prev)=>{
+    if(nextMockStage(s)!=='writing')return null;if(s.writingDraft)return prev;
+    const now=Date.now();return replaceMock(prev,{...s,updatedAt:new Date(now).toISOString(),writingDraft:{startedAt:now,deadline:now+MOCK_SECTION_SECONDS*1000,responses:['',''],activeTask:0}});
+  }),[changeMock]);
+  const saveMockWriting=useCallback((id:string,patch:Partial<Pick<MockWritingDraft,'responses'|'activeTask'>>)=>changeMock(id,(s,prev)=>{
+    if(nextMockStage(s)!=='writing'||!s.writingDraft||Date.now()>=s.writingDraft.deadline)return null;
+    return replaceMock(prev,{...s,updatedAt:new Date().toISOString(),writingDraft:{...s.writingDraft,...patch}});
+  }),[changeMock]);
+  const submitMockWriting=useCallback((id:string,responses:[string,string])=>changeMock(id,(s,prev)=>{
+    if(nextMockStage(s)!=='writing'||!s.writingDraft)return null;
+    const submittedAt=new Date().toISOString(),elapsedSeconds=elapsedTimed(s.writingDraft.startedAt,s.writingDraft.deadline);
+    const writing={responses,wordCounts:[countWords(responses[0]),countWords(responses[1])] as [number,number],elapsedSeconds,submittedAt};
+    const next=replaceMock(prev,{...s,writing,writingDraft:undefined,updatedAt:submittedAt});
+    return {...next,dailyLogs:appendDailyLog(prev.dailyLogs,Math.max(1,Math.round(elapsedSeconds/60)),'full-mock-writing:'+s.id)};
+  }),[changeMock]);
+  const saveMockSpeakingPart=useCallback((id:string,part:MockSpeakingPart)=>changeMock(id,(s,prev)=>{
+    if(nextMockStage(s)!=='speaking'||part.part!==s.speakingParts.length+1||part.promptCount<0||part.promptCount>part.totalPrompts)return null;
+    const next=finishMockSpeakingPart(s,part);
+    return {...replaceMock(prev,next),dailyLogs:appendDailyLog(prev.dailyLogs,Math.max(1,Math.round(part.durationSeconds/60)),'full-mock-speaking:'+s.id+':'+part.part),speakingSessionCount:prev.speakingSessionCount+(next.status==='completed'?1:0)};
+  }),[changeMock]);
 
   const updateReviewTag = useCallback(
     (reviewId: string, errorTag: ErrorTag) => {
@@ -478,10 +557,12 @@ export const AppStoreProvider: React.FC<{ children: React.ReactNode;account:Acco
 
   const exportDataJson = () => JSON.stringify(state, null, 2);
 
-  const resetDemoData = () => {
+  const resetDemoData = async () => {
     const next=defaultFor(account);
-    if(!persistStateImmediate(storageKey,next)){setStorageError(true);return false;}
+    if(!persistStateImmediate(storageKey,next)){setStorageError(true);return {studyCleared:false,audioCleared:false};}
     stateRef.current=next;setState(next);setStorageError(false);
+    try{await clearMockRecordingsForLearner(account.id);return {studyCleared:true,audioCleared:true};}
+    catch{return {studyCleared:true,audioCleared:false};}
   };
 
   const todayEntry = state.dailyLogs[todayKey] ?? { minutes: 0, completedTaskIds: [] };
@@ -506,6 +587,7 @@ export const AppStoreProvider: React.FC<{ children: React.ReactNode;account:Acco
         saveDraft,
         markSetSeen,
         recordAttempt,
+        startFullMock,abandonFullMock,beginMockReading,saveMockReading,beginMockWriting,saveMockWriting,submitMockWriting,saveMockSpeakingPart,
         updateReviewTag,
         completeReviewItem,
         reviewVocabCard,

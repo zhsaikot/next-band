@@ -1,25 +1,33 @@
 import {useEffect,useMemo,useRef,useState} from 'react';
-import {Link,useNavigate,useParams,useSearchParams} from 'react-router-dom';
+import {Link,Navigate,useNavigate,useParams,useSearchParams} from 'react-router-dom';
 import {ArrowLeft,ArrowRight,CheckCircle2,Clock,Flag,Headphones,Volume2,Captions,AlertCircle} from 'lucide-react';
 import {Badge,BrandMark,Button,Card} from '@nextband/ui';
 import {useAppStore} from '../../app/store.tsx';
 import {FULL_LISTENING_PACKS,fullPartId,fullListeningDuration,fullListeningBytes,gradeFullListening,cueAt,FULL_REVIEW_SECONDS,type FullListeningPack} from '../../fixtures/fullListening.ts';
 import {loadPart,hasPack} from './fullAudio.ts';
+import { findFullMock } from '../../fixtures/fullMocks.ts';
+import { nextMockStage,type FullMockSession } from '../../app/fullMockSession.ts';
 
 type Phase='loading'|'ready'|'playing'|'next'|'review'|'practice'|'interrupted'|'error';
 const fmt=(s:number)=>{const n=Math.max(0,Math.ceil(s));return Math.floor(n/60)+':'+String(n%60).padStart(2,'0')};
 export function FullListeningExamRoute(){
  const {packId}=useParams(),[params]=useSearchParams();
+ const {fullMockSessions}=useAppStore();
+ const mockSessionId=params.get('mockSession');
+ const session=mockSessionId?fullMockSessions[mockSessionId]:undefined;
+ const suite=session?findFullMock(session.packId):undefined;
  const pack=FULL_LISTENING_PACKS.find(p=>p.id===packId);
  const requested=Number(params.get('practice'));
  const part=pack?.parts.find(p=>p.part===requested)?.part;
+ if(mockSessionId&&(!session||!suite||suite.listening.id!==packId||session.version!==suite.version||part))return <Navigate to="/mock" replace/>;
+ if(session&&nextMockStage(session)!=='listening')return <Navigate to={'/mock/session/'+session.id} replace/>;
  if(!pack)return <div className="nb-exam-page"><Card><h1>Test unavailable</h1><Link to="/listening">Back to Listening Studio</Link></Card></div>;
- return <FullListeningExam key={pack.id+':'+(part??'exam')} pack={pack} practicePart={part}/>;
+ return <FullListeningExam key={pack.id+':'+(part??'exam')+':'+(mockSessionId??'standalone')} pack={pack} practicePart={part} mockSession={session} mockTitle={suite?.title}/>;
 }
 function BotanicalParkMap(){
  return <figure className="nb-exam-map"><figcaption>Botanical park · site map</figcaption><svg viewBox="0 0 360 330" role="img" aria-label="Park map, entrance at bottom, main path north. A and B on left and right before the crossing. C and D on left and right beyond the crossing. E at the northern end."><rect x="9" y="9" width="342" height="312" rx="16" fill="#dceee0" stroke="#6c9b83"/><path d="M180 306V57 M38 180H322" stroke="#f5f0d8" strokeWidth="26" strokeLinecap="round"/><path d="M180 306V57 M38 180H322" stroke="#b2a68e" strokeWidth="1.5" strokeDasharray="5 6"/><rect x="25" y="18" width="75" height="55" rx="23" fill="#9dcadd" stroke="#699baa"/><text x="63" y="50" textAnchor="middle" fontSize="12" fill="#244659">Pond</text><path d="M160 306h40" stroke="#286c56" strokeWidth="6"/><text x="180" y="323" textAnchor="middle" fontSize="11" fill="#204d3c">Entrance</text><rect x="151" y="164" width="58" height="32" rx="6" fill="#fffdf2" stroke="#b2a68e"/><text x="180" y="183" textAnchor="middle" fontSize="11" fill="#4d493b">Crossing</text><text x="197" y="270" fontSize="11" fill="#4d493b" transform="rotate(-90 197 270)">Main path</text>{[['A',99,239],['B',261,239],['C',99,125],['D',261,125],['E',180,54]].map(([letter,x,y])=><g key={letter}><rect x={Number(x)-30} y={Number(y)-20} width="60" height="40" rx="7" fill="#fff" stroke="#527960" strokeWidth="1.5"/><text x={x} y={Number(y)+6} textAnchor="middle" fontSize="20" fontWeight="700" fill="#1a4b36">{letter}</text></g>)}<path d="M323 45v-20m-7 8 7-8 7 8" stroke="#244659" strokeWidth="2" fill="none"/><text x="323" y="59" textAnchor="middle" fontSize="12" fill="#244659">N</text></svg></figure>
 }
-function FullListeningExam({pack,practicePart}:{pack:FullListeningPack;practicePart?:number}){
+function FullListeningExam({pack,practicePart,mockSession,mockTitle}:{pack:FullListeningPack;practicePart?:number;mockSession?:FullMockSession;mockTitle?:string}){
  const practice=!!practicePart;
  const sections=useMemo(()=>practice?pack.parts.filter(p=>p.part===practicePart):pack.parts,[pack,practicePart,practice]);
  const questions=sections.flatMap(s=>s.questions);
@@ -27,6 +35,8 @@ function FullListeningExam({pack,practicePart}:{pack:FullListeningPack;practiceP
  const id=practice?fullPartId(pack,practicePart!):pack.id;
  const retake=useRef(seenSetIds.includes(id)||attempts.some(a=>a.setId===id)||(practice&&attempts.some(a=>a.setId===pack.id))).current;
  const navigate=useNavigate();
+ const exitTarget=mockSession?'/mock/session/'+mockSession.id:'/listening';
+ const displayTitle=mockTitle?mockTitle+' · Listening':pack.title;
  const [phase,setPhase]=useState<Phase>('loading'),[urls,setUrls]=useState<string[]>([]),[retry,setRetry]=useState(0),[loadingCount,setLoadingCount]=useState(0),[error,setError]=useState('');
  const [partIndex,setPartIndex]=useState(0),[activePart,setActivePart]=useState(0),[position,setPosition]=useState(0),[responses,setResponses]=useState<Record<string,string>>({}),[flags,setFlags]=useState<number[]>([]);
  const [caption,setCaption]=useState(false),[speed,setSpeed]=useState(1),[volume,setVolume]=useState(.85),[reviewLeft,setReviewLeft]=useState(FULL_REVIEW_SECONDS),[savingError,setSavingError]=useState(false),[offline,setOffline]=useState(false);
@@ -66,8 +76,8 @@ function FullListeningExam({pack,practicePart}:{pack:FullListeningPack;practiceP
  function submit(interrupted=false){
   if(submitted.current||(!startTime.current))return;
   submitted.current=true;transitioning.current=true;audio.current?.pause();
-  const result=gradeFullListening(pack,profile.track,latest.current,Math.max(0,Math.floor((Date.now()-startTime.current)/1000)),attemptId.current,retake,practicePart,interrupted);
-  if(recordAttempt(result)){navigate('/results/'+result.attemptId,{replace:true});}
+  const result=gradeFullListening(pack,mockSession?.track??profile.track,latest.current,Math.max(0,Math.floor((Date.now()-startTime.current)/1000)),attemptId.current,retake,practicePart,interrupted);
+  if(recordAttempt(result,mockSession?.id)){navigate(mockSession&&!interrupted?exitTarget:'/results/'+result.attemptId,{replace:true});}
   else{submitted.current=false;setSavingError(true);if(phaseRef.current==='playing')setP('interrupted')}
  }
  const autoSubmitted=useRef(false);
@@ -103,13 +113,13 @@ function FullListeningExam({pack,practicePart}:{pack:FullListeningPack;practiceP
  return <div className="nb-exam-page">
   <header className="nb-exam-header">
    <BrandMark size={29} showWordmark/>
-   <div className="nb-exam-name"><strong>{pack.title}</strong><span>{practice?'Part '+practicePart+' practice':phase==='review'?'Two-minute answer review':'Computer-based listening simulation'}</span></div>
-   <div className="nb-exam-top-actions">{started&&!practice&&<span className="nb-exam-clock"><Clock size={18}/><span className="nb-exam-clock-inner">{phase==='review'&&<small>Review</small>}{fmt(remaining)}</span></span>}<Button variant="ghost" size="sm" onClick={()=>started?setConfirm('leave'):navigate('/listening')}><ArrowLeft size={16}/> Exit</Button></div>
+   <div className="nb-exam-name"><strong>{displayTitle}</strong><span>{practice?'Part '+practicePart+' practice':phase==='review'?'Two-minute answer review':'Computer-based listening simulation'}</span></div>
+   <div className="nb-exam-top-actions">{started&&!practice&&<span className="nb-exam-clock"><Clock size={18}/><span className="nb-exam-clock-inner">{phase==='review'&&<small>Review</small>}{fmt(remaining)}</span></span>}<Button variant="ghost" size="sm" onClick={()=>started?setConfirm('leave'):navigate(exitTarget)}><ArrowLeft size={16}/> Exit</Button></div>
   </header>
   <audio ref={audio} controls={practice&&started} preload="auto" className={practice&&started?'nb-exam-audio':'nb-listening-hidden-audio'} aria-label="Exam audio" onTimeUpdate={e=>{const t=e.currentTarget.currentTime;setPosition(t);if(!e.currentTarget.seeking)lastTime.current=t;}} onSeeking={e=>{if(!practice&&!transitioning.current&&Math.abs(e.currentTarget.currentTime-lastTime.current)>.25)e.currentTarget.currentTime=lastTime.current;}} onPause={interrupted} onEnded={endSection} onError={()=>{if(started&&phaseRef.current==='playing')interrupted();else if(practice)setError('Audio playback failed. Return to the library and retry.')}}/>
   {!started?<main className="nb-exam-setup nb-stack-lg">
    <Card className="nb-stack">
-    <Badge tone="skill-listening"><Headphones size={15}/> {practice?'Practice Mode':'Exam Mode'}</Badge><h1>{practice?playingPart.title:pack.title}</h1>
+    <Badge tone="skill-listening"><Headphones size={15}/> {practice?'Practice Mode':'Exam Mode'}</Badge><h1>{practice?playingPart.title:displayTitle}</h1>
     <p className="nb-full-muted">{practice?'Learn with captions, replay and playback speed.':'40 questions · 4 original recordings · '+Math.ceil((fullListeningDuration(pack)+FULL_REVIEW_SECONDS)/60)+' minutes including a 2-minute review.'}</p>
     <div className="nb-exam-instructions">
      <strong>{practice?'Practice instructions':'Before you begin'}</strong>
@@ -123,7 +133,7 @@ function FullListeningExam({pack,practicePart}:{pack:FullListeningPack;practiceP
    </Card>
   </main>:<>
    <section className="nb-exam-status">
-    <div><Badge tone="skill-listening"><Headphones size={15}/> {practice?'Practice':phase==='review'?'Answer review':phase==='interrupted'?'Interrupted':'Listening'}</Badge><span className="nb-exam-pack-mobile">{pack.title}</span><strong>{phase==='review'?'Two-minute answer review':phase==='next'?'Part '+playingPart.part+' ready':'Recording · Part '+playingPart.part}</strong><span className="nb-full-muted">{phase==='review'?'Audio has finished. Submit or review your answers.':practice?'Replay and captions available.':phase==='interrupted'?'Playback stopped; partial result only.':'Audio plays once. Navigate freely.'}</span></div>
+    <div><Badge tone="skill-listening"><Headphones size={15}/> {practice?'Practice':phase==='review'?'Answer review':phase==='interrupted'?'Interrupted':'Listening'}</Badge><span className="nb-exam-pack-mobile">{displayTitle}</span><strong>{phase==='review'?'Two-minute answer review':phase==='next'?'Part '+playingPart.part+' ready':'Recording · Part '+playingPart.part}</strong><span className="nb-full-muted">{phase==='review'?'Audio has finished. Submit or review your answers.':practice?'Replay and captions available.':phase==='interrupted'?'Playback stopped; partial result only.':'Audio plays once. Navigate freely.'}</span></div>
     {practice?<div className="nb-exam-practice-controls"><Button size="sm" variant={caption?'primary':'secondary'} onClick={()=>setCaption(x=>!x)} aria-pressed={caption}><Captions size={17}/> CC {caption?'On':'Off'}</Button><label>Speed <select className="nb-text-input" value={speed} onChange={e=>setSpeed(Number(e.target.value))}><option value={.75}>0.75×</option><option value={1}>1×</option><option value={1.25}>1.25×</option></select></label></div>:<div className="nb-exam-timing"><progress aria-label="Recording progress" value={phase==='review'?FULL_REVIEW_SECONDS-reviewLeft:position} max={phase==='review'?FULL_REVIEW_SECONDS:playingPart.duration}/><label className="nb-exam-volume"><Volume2 size={16}/><input type="range" min={0} max={1} step={.05} value={volume} aria-label="Audio volume" onChange={e=>setVolume(Number(e.target.value))}/></label></div>}
    </section>
    {practice&&caption&&<div className="nb-exam-caption" role="status"><Captions size={18}/><span>{cue?<><strong>Speaker {cue.speaker}: </strong>{cue.text}</>:'…'}</span></div>}
@@ -152,6 +162,6 @@ function FullListeningExam({pack,practicePart}:{pack:FullListeningPack;practiceP
     <Button size="sm" onClick={()=>setConfirm('submit')}><CheckCircle2 size={16}/> {practice?'Check answers':'Submit test'}</Button>
    </footer>
   </>}
-  {confirm&&<div className="nb-exam-overlay"><Card className="nb-stack" role="dialog" aria-modal="true" aria-label={confirm==='leave'?'Exit test':'Submit test'}><h2>{confirm==='leave'?'Leave this attempt?':'Submit your answers?'}</h2><p>{answered}/{questions.length} answered. {confirm==='leave'?'Your answers will not be saved. This test remains marked as seen.':!practice&&phase!=='review'?'The recording has not finished. Your result will be marked partial.':'You will see the answers and transcript after submission.'}</p><div className="nb-row"><Button variant="secondary" onClick={()=>setConfirm(null)}>Continue test</Button><Button onClick={()=>{setConfirm(null);if(confirm==='leave'){transitioning.current=true;audio.current?.pause();navigate('/listening')}else submit(!practice&&phase!=='review')}}>{confirm==='leave'?'Exit test':'Submit now'}</Button></div></Card></div>}
+  {confirm&&<div className="nb-exam-overlay"><Card className="nb-stack" role="dialog" aria-modal="true" aria-label={confirm==='leave'?'Exit test':'Submit test'}><h2>{confirm==='leave'?'Leave this attempt?':'Submit your answers?'}</h2><p>{answered}/{questions.length} answered. {confirm==='leave'?'Your answers will not be saved. This test remains marked as seen.':!practice&&phase!=='review'?'The recording has not finished. Your result will be marked partial.':mockSession?'Your Listening score will be saved and Reading will unlock.':'You will see the answers and transcript after submission.'}</p><div className="nb-row"><Button variant="secondary" onClick={()=>setConfirm(null)}>Continue test</Button><Button onClick={()=>{setConfirm(null);if(confirm==='leave'){transitioning.current=true;audio.current?.pause();navigate(exitTarget)}else submit(!practice&&phase!=='review')}}>{confirm==='leave'?'Exit test':'Submit now'}</Button></div></Card></div>}
  </div>
 }

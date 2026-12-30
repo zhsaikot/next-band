@@ -1,0 +1,1890 @@
+{
+  "id": "mock-full-01",
+  "title": "Full Mock Test 01",
+  "theme": "Design, learning and community services",
+  "reading": {
+    "academic": {
+      "sections": [
+        {
+          "title": "Passage 1 — Designing a street for heavy rain",
+          "paragraphs": [
+            {
+              "label": "S1-A",
+              "text": "The following is a fictional case study of Glenwick, a small town that decided to change an ordinary shopping street after several unusually wet autumns. Rather than install a larger underground drain, the council chose to test a surface redesign. A central question was whether the street itself could temporarily hold or redirect rainwater while remaining usable by pedestrians and delivery vehicles. The designers did not promise to eliminate flooding across the town. Their aim was narrower: to reduce the water reaching two vulnerable junctions during the first hour of a storm. This modest objective helped the project team establish a measurable target."
+            },
+            {
+              "label": "S1-B",
+              "text": "The original street had a continuous paved surface, with gutters running beside both kerbs. Water from nearby roofs entered the same drainage system as rain falling on the roadway. In the redesigned stretch, the council retained a conventional lane for vehicles but introduced a series of shallow planting beds beside the footpath. Each bed was lower than the surrounding paving and was separated from the traffic lane by a low kerb. Small openings allowed runoff to enter the beds. The depressions were connected by narrow channels so that water could move between them rather than collect in only one place."
+            },
+            {
+              "label": "S1-C",
+              "text": "Early sketches showed a single large planted area in the middle of the street. This proved unpopular with delivery drivers, who explained that they needed repeated opportunities to cross between the two sides. A series of smaller beds offered greater flexibility. Some could be omitted near shop doors, while others could be placed near existing trees. The council tested the proposed layout by marking the future kerbs with removable paint. For three weeks, staff observed vehicle movements and pedestrian routes. They adjusted the design several times before construction, avoiding what they described as the expensive mistake of treating drawings as finished solutions."
+            },
+            {
+              "label": "S1-D",
+              "text": "Plant selection required a different approach from that used in the town's decorative gardens. The beds would be wet after a storm but could become dry between storms, and winter road treatment could introduce salt. The landscape team therefore compared several planting combinations in small outdoor containers. They monitored leaf damage and recorded whether plants recovered after periods without watering. Plants with striking flowers did not automatically perform best. The final combination was chosen primarily for survival under changing conditions, not for colour. Decorative flowering species were added only where the trial indicated that they could tolerate the site."
+            },
+            {
+              "label": "S1-E",
+              "text": "The council expected maintenance to be the most uncertain aspect of the scheme. For the first year, maintenance staff inspected the small openings in the kerbs every fortnight, removing leaves and litter that could obstruct entry. After the initial period, the inspection interval was altered according to the season. More frequent visits were scheduled in late autumn, when tree leaves accumulated. Staff also maintained a shared record of damaged plants and blocked channels. Unlike the construction budget, which was fixed before work began, the maintenance allocation could be revised when the recorded workload changed."
+            },
+            {
+              "label": "S1-F",
+              "text": "To investigate whether the redesign met its target, engineers installed water-level sensors upstream and downstream of the test stretch. Measurements were collected before and after construction. The team knew that rainfall varied from storm to storm, however, and that a simple comparison of street water levels could be misleading. They therefore compared events with similar rainfall durations and intensities. They excluded one event because a fallen branch blocked a nearby drain, an obstruction unrelated to the new layout. Their resulting report contained fewer events than originally planned, but the research team considered the comparisons more defensible."
+            },
+            {
+              "label": "S1-G",
+              "text": "The study found that water arrived at the downstream junction later in most of the comparable storms after the redesign. The greatest delay occurred when the beds were relatively dry before rainfall began. When a second heavy shower followed soon after the first, the beds were already full and the benefit was smaller. The sensors did not measure water quality, and the researchers made no claim about whether the beds removed pollutants. Several shopkeepers nevertheless reported that their entrances stayed drier during moderate storms. Their observations were useful, although they had not been gathered using a uniform questionnaire."
+            },
+            {
+              "label": "S1-H",
+              "text": "The council eventually decided not to replicate the layout across every shopping street. It first published a guide describing the design decisions, the monitoring method and the maintenance records. Other neighbourhoods were invited to identify their particular drainage problems before requesting a similar project. Glenwick's designers argued that the useful lesson was not the shape of the beds but the sequence of decisions: agree on a limited target, consult users, allow for maintenance and measure performance honestly. A street built to the same dimensions but placed in a very different setting might produce different results. Copying an attractive photograph, they concluded, was not a substitute for understanding the problem."
+            }
+          ],
+          "questions": [
+            {
+              "type": "true_false_not_given",
+              "prompt": "The main goal was to prevent flooding everywhere in Glenwick.",
+              "instruction": "Choose TRUE if the statement agrees with the passage, FALSE if it contradicts the passage, or NOT GIVEN if the passage does not provide the information.",
+              "acceptedAnswers": [
+                "FALSE"
+              ],
+              "evidenceParagraph": "S1-A",
+              "evidenceQuote": "Their aim was narrower: to reduce the water reaching two vulnerable junctions during the first hour of a storm.",
+              "rationaleEn": "The project had a limited target at two junctions, not town-wide flood prevention.",
+              "rationaleBn": "লক্ষ্য ছিল নির্দিষ্ট দুটি মোড়ে প্রথম ঘণ্টায় পানি কমানো, পুরো শহরের বন্যা বন্ধ করা নয়।"
+            },
+            {
+              "type": "true_false_not_given",
+              "prompt": "The redesigned roadway continued to provide a lane for motor vehicles.",
+              "instruction": "Choose TRUE if the statement agrees with the passage, FALSE if it contradicts the passage, or NOT GIVEN if the passage does not provide the information.",
+              "acceptedAnswers": [
+                "TRUE"
+              ],
+              "evidenceParagraph": "S1-B",
+              "evidenceQuote": "the council retained a conventional lane for vehicles",
+              "rationaleEn": "A traffic lane remained part of the redesigned street.",
+              "rationaleBn": "পরিকল্পনায় যানবাহনের জন্য প্রচলিত লেন রাখা হয়েছিল।"
+            },
+            {
+              "type": "true_false_not_given",
+              "prompt": "Delivery drivers said they had no need to cross between the two sides of the street.",
+              "instruction": "Choose TRUE if the statement agrees with the passage, FALSE if it contradicts the passage, or NOT GIVEN if the passage does not provide the information.",
+              "acceptedAnswers": [
+                "FALSE"
+              ],
+              "evidenceParagraph": "S1-C",
+              "evidenceQuote": "they needed repeated opportunities to cross between the two sides",
+              "rationaleEn": "The drivers explicitly needed opportunities to cross.",
+              "rationaleBn": "চালকেরা দুই পাশের মধ্যে বারবার যাতায়াত করার সুযোগ চেয়েছিলেন।"
+            },
+            {
+              "type": "true_false_not_given",
+              "prompt": "A local university supplied the removable paint used in the trial.",
+              "instruction": "Choose TRUE if the statement agrees with the passage, FALSE if it contradicts the passage, or NOT GIVEN if the passage does not provide the information.",
+              "acceptedAnswers": [
+                "NOT GIVEN"
+              ],
+              "evidenceParagraph": "S1-C",
+              "evidenceQuote": "The council tested the proposed layout by marking the future kerbs with removable paint.",
+              "rationaleEn": "The text describes the test, but does not identify a paint supplier.",
+              "rationaleBn": "রং দিয়ে পরীক্ষা করার কথা আছে, কিন্তু রং কে সরবরাহ করেছে তা বলা হয়নি।"
+            },
+            {
+              "type": "mcq_single",
+              "prompt": "Which feature allowed runoff to move from the road into the beds?",
+              "instruction": "Choose ONE correct answer.",
+              "acceptedAnswers": [
+                "C"
+              ],
+              "evidenceParagraph": "S1-B",
+              "evidenceQuote": "Small openings allowed runoff to enter the beds.",
+              "rationaleEn": "Water passed through openings in the kerb.",
+              "rationaleBn": "কার্বের ছোট ফাঁক দিয়ে পানি বেডে প্রবেশ করত।",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "Widened traffic lanes"
+                },
+                {
+                  "id": "B",
+                  "label": "New roof pipes"
+                },
+                {
+                  "id": "C",
+                  "label": "Openings in the kerb"
+                },
+                {
+                  "id": "D",
+                  "label": "Raised paving at the shop entrances"
+                }
+              ]
+            },
+            {
+              "type": "mcq_single",
+              "prompt": "What was the principal consideration when the team selected plants?",
+              "instruction": "Choose ONE correct answer.",
+              "acceptedAnswers": [
+                "B"
+              ],
+              "evidenceParagraph": "S1-D",
+              "evidenceQuote": "The final combination was chosen primarily for survival under changing conditions, not for colour.",
+              "rationaleEn": "The main criterion was whether plants survived varying conditions.",
+              "rationaleBn": "পরিবর্তনশীল অবস্থায় গাছের টিকে থাকাই ছিল মূল মানদণ্ড।",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "Brightness of the flowers"
+                },
+                {
+                  "id": "B",
+                  "label": "Ability to survive difficult conditions"
+                },
+                {
+                  "id": "C",
+                  "label": "Similarity to the ornamental gardens"
+                },
+                {
+                  "id": "D",
+                  "label": "Frequency of flowering"
+                }
+              ]
+            },
+            {
+              "type": "short_answer",
+              "prompt": "The maintenance budget could change in response to the recorded ______.",
+              "instruction": "Complete the answer using NO MORE THAN 1 WORD from the passage.",
+              "acceptedAnswers": [
+                "workload"
+              ],
+              "evidenceParagraph": "S1-E",
+              "evidenceQuote": "the maintenance allocation could be revised when the recorded workload changed",
+              "rationaleEn": "Recorded workload determined whether the budget would change.",
+              "rationaleBn": "নথিভুক্ত কাজের পরিমাণ বদলালে রক্ষণাবেক্ষণের বরাদ্দ পরিবর্তন করা যেত।",
+              "maxWords": 1
+            },
+            {
+              "type": "mcq_single",
+              "prompt": "Why was a single storm event omitted from the engineers’ report?",
+              "instruction": "Choose ONE correct answer.",
+              "acceptedAnswers": [
+                "D"
+              ],
+              "evidenceParagraph": "S1-F",
+              "evidenceQuote": "They excluded one event because a fallen branch blocked a nearby drain, an obstruction unrelated to the new layout.",
+              "rationaleEn": "An unrelated blockage distorted the comparison.",
+              "rationaleBn": "নতুন নকশার সঙ্গে সম্পর্কহীন ড্রেনের বাধা তুলনাকে বিকৃত করেছিল।",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "The water-level sensors failed"
+                },
+                {
+                  "id": "B",
+                  "label": "Its rainfall was not recorded"
+                },
+                {
+                  "id": "C",
+                  "label": "The council opposed the engineers’ conclusion"
+                },
+                {
+                  "id": "D",
+                  "label": "A drainage obstruction affected the event"
+                }
+              ]
+            },
+            {
+              "type": "short_answer",
+              "prompt": "Which equipment did the engineers install to record conditions at opposite ends of the test stretch? ______.",
+              "instruction": "Complete the answer using NO MORE THAN 2 WORDS from the passage.",
+              "acceptedAnswers": [
+                "water-level sensors"
+              ],
+              "evidenceParagraph": "S1-F",
+              "evidenceQuote": "engineers installed water-level sensors upstream and downstream of the test stretch",
+              "rationaleEn": "The engineers used water-level sensors at both ends.",
+              "rationaleBn": "পরীক্ষামূলক অংশের উজানে এবং ভাটিতে পানির স্তর মাপার সেন্সর বসানো হয়েছিল।",
+              "maxWords": 2
+            },
+            {
+              "type": "true_false_not_given",
+              "prompt": "The greatest delay occurred when the planting beds already held a large quantity of water before the storm.",
+              "instruction": "Choose TRUE if the statement agrees with the passage, FALSE if it contradicts the passage, or NOT GIVEN if the passage does not provide the information.",
+              "acceptedAnswers": [
+                "FALSE"
+              ],
+              "evidenceParagraph": "S1-G",
+              "evidenceQuote": "The greatest delay occurred when the beds were relatively dry before rainfall began.",
+              "rationaleEn": "The strongest delay was found when beds were relatively dry, not full.",
+              "rationaleBn": "বেডে বেশি পানি জমে থাকা অবস্থায় নয়, অপেক্ষাকৃত শুকনো অবস্থায় সবচেয়ে বেশি বিলম্ব দেখা যায়।"
+            },
+            {
+              "type": "true_false_not_given",
+              "prompt": "Pollutant concentrations were lower after the redesign.",
+              "instruction": "Choose TRUE if the statement agrees with the passage, FALSE if it contradicts the passage, or NOT GIVEN if the passage does not provide the information.",
+              "acceptedAnswers": [
+                "NOT GIVEN"
+              ],
+              "evidenceParagraph": "S1-G",
+              "evidenceQuote": "The sensors did not measure water quality, and the researchers made no claim about whether the beds removed pollutants.",
+              "rationaleEn": "Pollutant concentrations were not measured, so no concentration change is established.",
+              "rationaleBn": "দূষকের ঘনত্ব মাপা হয়নি; কমেছে কি না বলা যায় না।"
+            },
+            {
+              "type": "mcq_single",
+              "prompt": "Which paragraph describes adapting the frequency of routine inspections to changing conditions?",
+              "instruction": "Choose the paragraph containing the information described.",
+              "acceptedAnswers": [
+                "E"
+              ],
+              "evidenceParagraph": "S1-E",
+              "evidenceQuote": "More frequent visits were scheduled in late autumn, when tree leaves accumulated.",
+              "rationaleEn": "Paragraph E describes seasonal adjustments to inspection frequency.",
+              "rationaleBn": "E অনুচ্ছেদে ঋতু অনুযায়ী পরিদর্শনের সময়সূচি পরিবর্তনের কথা বলা হয়েছে।",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "S1-A"
+                },
+                {
+                  "id": "B",
+                  "label": "S1-B"
+                },
+                {
+                  "id": "C",
+                  "label": "S1-C"
+                },
+                {
+                  "id": "D",
+                  "label": "S1-D"
+                },
+                {
+                  "id": "E",
+                  "label": "S1-E"
+                },
+                {
+                  "id": "F",
+                  "label": "S1-F"
+                },
+                {
+                  "id": "G",
+                  "label": "S1-G"
+                },
+                {
+                  "id": "H",
+                  "label": "S1-H"
+                }
+              ],
+              "tag": "matching_information"
+            },
+            {
+              "type": "mcq_single",
+              "prompt": "Which heading best fits paragraph S1-H?",
+              "instruction": "Choose the heading that best summarises the main idea.",
+              "acceptedAnswers": [
+                "A"
+              ],
+              "evidenceParagraph": "S1-H",
+              "evidenceQuote": "Copying an attractive photograph, they concluded, was not a substitute for understanding the problem.",
+              "rationaleEn": "The decision process was transferable, but the layout itself was not necessarily suitable elsewhere.",
+              "rationaleBn": "সিদ্ধান্ত নেওয়ার পদ্ধতি অন্যত্র কাজে লাগতে পারে, কিন্তু একই নকশা সব জায়গার উপযোগী নাও হতে পারে।",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "One design should not be copied without considering local needs"
+                },
+                {
+                  "id": "B",
+                  "label": "Attractive photographs are essential to gain public support"
+                },
+                {
+                  "id": "C",
+                  "label": "Maintenance becomes unnecessary once a street is completed"
+                },
+                {
+                  "id": "D",
+                  "label": "Monitoring should be stopped after construction"
+                }
+              ],
+              "tag": "matching_heading"
+            }
+          ]
+        },
+        {
+          "title": "Passage 2 — The making of a dependable timetable",
+          "paragraphs": [
+            {
+              "label": "S2-A",
+              "text": "This fictional historical account follows the development of a bus system in the port district of Marden between 1920 and 1960. The earliest operators regarded their vehicles as an extension of existing passenger services rather than as part of a single network. A vehicle generally left when enough passengers were waiting. Its departure time was painted on a board near the stop, but drivers were allowed to delay departure if they expected a profitable group of passengers to arrive. The custom suited travellers with flexible plans. It caused particular difficulty for workers who had to reach the docks before a shift began."
+            },
+            {
+              "label": "S2-B",
+              "text": "The first coordinated timetable was introduced by a group of three private operators, not by the municipal authority. Each operator agreed to retain its own name on its vehicles while contributing information about journeys to a shared paper leaflet. By comparing proposed departure times, the group identified stretches of road where two buses frequently passed within minutes of each other and then left passengers waiting for a long interval. They redistributed some departures without buying additional vehicles. The joint leaflet was initially sold at cafés near the port, and the cost of printing it was divided among the operators."
+            },
+            {
+              "label": "S2-C",
+              "text": "At first, the leaflet included every stop and every scheduled time, which made it difficult to read. An employee named Elin Carr proposed a different layout. She presented journeys along each route as columns and displayed a selected set of major stops as rows. Minute figures were aligned vertically, so readers could scan across possible departures without following dense lines of text. Smaller stops appeared in a separate list rather than in the main grid. The next edition was slightly thicker because it had a larger typeface, but most passengers considered it easier to use. Carr's approach was adopted throughout the district."
+            },
+            {
+              "label": "S2-D",
+              "text": "A timetable could not by itself solve problems on the road. The greatest uncertainty occurred when goods wagons occupied the narrow entrance to the dock area. Buses that passed through this entrance could lose several minutes even when they left their starting point at the scheduled time. Drivers complained that a rigid timetable punished them for conditions beyond their control. In response, the operators introduced a planned waiting interval at a stop just before the busy area. A bus that reached that stop early could wait; a late vehicle could proceed immediately. The interval reduced short fluctuations in arrival time without requiring excessive speeding."
+            },
+            {
+              "label": "S2-E",
+              "text": "Public opinions about the revised service were collected mainly through letters to the offices of the operators. Shop owners wanted vehicles to arrive in regular intervals so that customers could plan short visits. Dock workers, by contrast, repeatedly requested earlier departures in the morning. Some people objected to the idea of scheduled waiting because they saw stationary buses as wasted time. The operators explained that arriving a few minutes early at an intermediate stop could be as disruptive as arriving late. They kept the waiting arrangement but published a brief note in the leaflet describing its purpose, and made the morning changes requested by the workers."
+            },
+            {
+              "label": "S2-F",
+              "text": "The arrangement survived until the local authority assumed responsibility for planning bus routes. It then introduced passes that could be used on the vehicles of any participating operator. The authority paid for a small office to consolidate data from the individual companies. Initially the office depended on paper logs kept by conductors, who recorded departure times at two points along each route. Analysis of these records revealed that many late arrivals could be traced to just a few repeated causes. The planners paid special attention to these causes rather than simply adding the same amount of extra time to every journey."
+            },
+            {
+              "label": "S2-G",
+              "text": "A new approach became possible when the authority introduced a trial service across the district's longest route. Buses carried simple radio equipment so that drivers could inform the central office when an unusual delay had occurred. Staff could then notify the major stops and, in exceptional circumstances, redirect an empty vehicle. The radios were used for operational messages rather than for conversations with passengers. Because some sections of the route lacked reliable reception, the initial trial retained the paper records. The trial report judged radio communication useful, not because it prevented obstruction on the road, but because it allowed disruptions to be handled with less guesswork."
+            },
+            {
+              "label": "S2-H",
+              "text": "Marden's history illustrates how a timetable became more than a sheet of departure times. It gradually became a shared agreement involving planners, drivers and passengers. What appeared to be a technical design problem was also a question of conflicting needs: workers valued reliable arrival before a shift, businesses wanted regular service, and drivers needed schedules that reflected real conditions. The system improved when those differences were acknowledged rather than when a single rule was enforced everywhere. By the end of the period, success was increasingly judged by the consistency of journeys rather than by the number of scheduled departures listed in the leaflet."
+            }
+          ],
+          "questions": [
+            {
+              "type": "mcq_single",
+              "prompt": "What was a disadvantage of the first departure system?",
+              "instruction": "Choose ONE correct answer.",
+              "acceptedAnswers": [
+                "B"
+              ],
+              "evidenceParagraph": "S2-A",
+              "evidenceQuote": "It caused particular difficulty for workers who had to reach the docks before a shift began.",
+              "rationaleEn": "Workers needed predictable arrival times, unlike travellers with flexible plans.",
+              "rationaleBn": "নির্দিষ্ট সময়ে কাজে পৌঁছাতে হতো এমন শ্রমিকদের জন্য অনির্দিষ্ট ছাড়ার সময় সমস্যা তৈরি করত।",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "Operators could never display departures"
+                },
+                {
+                  "id": "B",
+                  "label": "It was difficult for time-sensitive travellers"
+                },
+                {
+                  "id": "C",
+                  "label": "Drivers were obliged to leave immediately"
+                },
+                {
+                  "id": "D",
+                  "label": "Flexible travellers could not board"
+                }
+              ]
+            },
+            {
+              "type": "true_false_not_given",
+              "prompt": "The first shared timetable was organised by the town’s municipal authority.",
+              "instruction": "Choose TRUE if the statement agrees with the passage, FALSE if it contradicts the passage, or NOT GIVEN if the passage does not provide the information.",
+              "acceptedAnswers": [
+                "FALSE"
+              ],
+              "evidenceParagraph": "S2-B",
+              "evidenceQuote": "The first coordinated timetable was introduced by a group of three private operators, not by the municipal authority.",
+              "rationaleEn": "The three private operators initiated it.",
+              "rationaleBn": "তিনটি বেসরকারি অপারেটর প্রথম যৌথ সময়সূচি চালু করেছিল, পৌর কর্তৃপক্ষ নয়।"
+            },
+            {
+              "type": "true_false_not_given",
+              "prompt": "The operators purchased new buses to redistribute departure times.",
+              "instruction": "Choose TRUE if the statement agrees with the passage, FALSE if it contradicts the passage, or NOT GIVEN if the passage does not provide the information.",
+              "acceptedAnswers": [
+                "FALSE"
+              ],
+              "evidenceParagraph": "S2-B",
+              "evidenceQuote": "They redistributed some departures without buying additional vehicles.",
+              "rationaleEn": "They adjusted schedules using the existing fleet.",
+              "rationaleBn": "অতিরিক্ত গাড়ি না কিনেই যাত্রার সময় পুনর্বণ্টন করেছিল।"
+            },
+            {
+              "type": "short_answer",
+              "prompt": "The first common timetable leaflet was originally available for purchase at ______.",
+              "instruction": "Complete the answer using NO MORE THAN 1 WORD from the passage.",
+              "acceptedAnswers": [
+                "cafés",
+                "cafes"
+              ],
+              "evidenceParagraph": "S2-B",
+              "evidenceQuote": "The joint leaflet was initially sold at cafés near the port",
+              "rationaleEn": "The leaflet was sold at cafés near the port.",
+              "rationaleBn": "বন্দরের কাছের ক্যাফেগুলোতে প্রথম লিফলেট বিক্রি হতো।",
+              "maxWords": 1
+            },
+            {
+              "type": "mcq_single",
+              "prompt": "Which paragraph describes a change intended to make printed information easier to compare?",
+              "instruction": "Choose the paragraph containing the information described.",
+              "acceptedAnswers": [
+                "C"
+              ],
+              "evidenceParagraph": "S2-C",
+              "evidenceQuote": "Minute figures were aligned vertically, so readers could scan across possible departures without following dense lines of text.",
+              "rationaleEn": "Carr’s grid allowed readers to compare departures more easily.",
+              "rationaleBn": "কারের ছক যাত্রীদের ছাড়ার সময় সহজে তুলনা করতে সাহায্য করেছিল।",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "S2-A"
+                },
+                {
+                  "id": "B",
+                  "label": "S2-B"
+                },
+                {
+                  "id": "C",
+                  "label": "S2-C"
+                },
+                {
+                  "id": "D",
+                  "label": "S2-D"
+                },
+                {
+                  "id": "E",
+                  "label": "S2-E"
+                },
+                {
+                  "id": "F",
+                  "label": "S2-F"
+                },
+                {
+                  "id": "G",
+                  "label": "S2-G"
+                },
+                {
+                  "id": "H",
+                  "label": "S2-H"
+                }
+              ],
+              "tag": "matching_information"
+            },
+            {
+              "type": "short_answer",
+              "prompt": "Carr decided to give less prominent space in the grid to the ______.",
+              "instruction": "Complete the answer using NO MORE THAN 2 WORDS from the passage.",
+              "acceptedAnswers": [
+                "smaller stops"
+              ],
+              "evidenceParagraph": "S2-C",
+              "evidenceQuote": "Smaller stops appeared in a separate list rather than in the main grid.",
+              "rationaleEn": "The smaller stops were moved to a separate list.",
+              "rationaleBn": "ছোট স্টপগুলো মূল ছকের বদলে আলাদা তালিকায় দেওয়া হয়েছিল।",
+              "maxWords": 2
+            },
+            {
+              "type": "mcq_single",
+              "prompt": "What was the function of the planned stop before the docks?",
+              "instruction": "Choose ONE correct answer.",
+              "acceptedAnswers": [
+                "C"
+              ],
+              "evidenceParagraph": "S2-D",
+              "evidenceQuote": "A bus that reached that stop early could wait; a late vehicle could proceed immediately.",
+              "rationaleEn": "Flexible waiting absorbed short variations in arrival time.",
+              "rationaleBn": "আগে আসা বাস অপেক্ষা করতে পারত, দেরি করা বাস সরাসরি যেতে পারত; এতে সময়ের ছোট ওঠানামা কমত।",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "It was a place to unload goods wagons"
+                },
+                {
+                  "id": "B",
+                  "label": "It encouraged buses to overtake slow vehicles"
+                },
+                {
+                  "id": "C",
+                  "label": "It helped compensate for small timing differences"
+                },
+                {
+                  "id": "D",
+                  "label": "It allowed drivers to change routes without permission"
+                }
+              ]
+            },
+            {
+              "type": "mcq_single",
+              "prompt": "Which change did dock workers particularly request?",
+              "instruction": "Choose ONE correct answer.",
+              "acceptedAnswers": [
+                "A"
+              ],
+              "evidenceParagraph": "S2-E",
+              "evidenceQuote": "Dock workers, by contrast, repeatedly requested earlier departures in the morning.",
+              "rationaleEn": "Workers specifically asked for buses leaving earlier in the morning.",
+              "rationaleBn": "ডক শ্রমিকেরা বিশেষভাবে সকালে আগে বাস ছাড়ার অনুরোধ করেছিল।",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "Earlier morning journeys"
+                },
+                {
+                  "id": "B",
+                  "label": "Longer stationary intervals"
+                },
+                {
+                  "id": "C",
+                  "label": "Fewer stops at shops"
+                },
+                {
+                  "id": "D",
+                  "label": "Free travel during shifts"
+                }
+              ]
+            },
+            {
+              "type": "true_false_not_given",
+              "prompt": "The revised waiting arrangement was abandoned because it received public criticism.",
+              "instruction": "Choose TRUE if the statement agrees with the passage, FALSE if it contradicts the passage, or NOT GIVEN if the passage does not provide the information.",
+              "acceptedAnswers": [
+                "FALSE"
+              ],
+              "evidenceParagraph": "S2-E",
+              "evidenceQuote": "They kept the waiting arrangement but published a brief note in the leaflet describing its purpose",
+              "rationaleEn": "The operators retained the waiting arrangement and explained it.",
+              "rationaleBn": "অপেক্ষার ব্যবস্থা তুলে নেওয়া হয়নি; লিফলেটে এর উদ্দেশ্য ব্যাখ্যা করা হয়েছিল।"
+            },
+            {
+              "type": "short_answer",
+              "prompt": "At the beginning, the central planning office analysed the paper logs kept by ______.",
+              "instruction": "Complete the answer using NO MORE THAN 1 WORD from the passage.",
+              "acceptedAnswers": [
+                "conductors"
+              ],
+              "evidenceParagraph": "S2-F",
+              "evidenceQuote": "the office depended on paper logs kept by conductors",
+              "rationaleEn": "Conductors kept the original logs used in the new office.",
+              "rationaleBn": "নতুন অফিস প্রথমে কন্ডাক্টরদের রাখা কাগজের নথির ওপর নির্ভর করত।",
+              "maxWords": 1
+            },
+            {
+              "type": "true_false_not_given",
+              "prompt": "Radio reception was reliable throughout the longest route.",
+              "instruction": "Choose TRUE if the statement agrees with the passage, FALSE if it contradicts the passage, or NOT GIVEN if the passage does not provide the information.",
+              "acceptedAnswers": [
+                "FALSE"
+              ],
+              "evidenceParagraph": "S2-G",
+              "evidenceQuote": "some sections of the route lacked reliable reception",
+              "rationaleEn": "The radio reception was unreliable on some parts of the route.",
+              "rationaleBn": "রুটের কিছু অংশে রেডিও সিগন্যাল নির্ভরযোগ্য ছিল না।"
+            },
+            {
+              "type": "true_false_not_given",
+              "prompt": "The authority invited a radio manufacturer to design its new office.",
+              "instruction": "Choose TRUE if the statement agrees with the passage, FALSE if it contradicts the passage, or NOT GIVEN if the passage does not provide the information.",
+              "acceptedAnswers": [
+                "NOT GIVEN"
+              ],
+              "evidenceParagraph": "S2-G",
+              "evidenceQuote": "Buses carried simple radio equipment so that drivers could inform the central office when an unusual delay had occurred.",
+              "rationaleEn": "The use of radio equipment is described, but neither the manufacturer nor its involvement with the office is stated.",
+              "rationaleBn": "রেডিওর ব্যবহার বর্ণিত হয়েছে, কিন্তু নির্মাতা প্রতিষ্ঠান অফিস নকশায় জড়িত ছিল কি না বলা হয়নি।"
+            },
+            {
+              "type": "mcq_single",
+              "prompt": "Which heading best fits paragraph S2-H?",
+              "instruction": "Choose the heading that best summarises the main idea.",
+              "acceptedAnswers": [
+                "D"
+              ],
+              "evidenceParagraph": "S2-H",
+              "evidenceQuote": "By the end of the period, success was increasingly judged by the consistency of journeys rather than by the number of scheduled departures listed in the leaflet.",
+              "rationaleEn": "The focus shifted from a schedule on paper to dependable journeys meeting different needs.",
+              "rationaleBn": "কাগজের সময়সূচির সংখ্যা নয়, বিভিন্ন প্রয়োজন মেটাতে নির্ভরযোগ্য যাত্রার ওপর গুরুত্ব বেড়েছিল।",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "The number of routes mattered more than passenger needs"
+                },
+                {
+                  "id": "B",
+                  "label": "Central planning eliminated every conflict between travellers"
+                },
+                {
+                  "id": "C",
+                  "label": "A timetable is successful only if it contains every stop"
+                },
+                {
+                  "id": "D",
+                  "label": "Dependability became more important than the quantity of advertised departures"
+                }
+              ],
+              "tag": "matching_heading"
+            }
+          ]
+        },
+        {
+          "title": "Passage 3 — What a word list cannot tell us",
+          "paragraphs": [
+            {
+              "label": "S3-A",
+              "text": "In this fictional research report, a group of adult learners studying a new language took part in a study at Alder Institute. Their teacher had noticed that students could often recognise recently introduced words in short written quizzes but hesitated when they met the same words in conversation. The research group set out to examine whether the way a vocabulary item was practiced might account for this gap. It did not compare different languages or try to identify a universal best method. Instead, the researchers selected a set of unfamiliar invented words, so that nobody could arrive at the study already knowing their meanings."
+            },
+            {
+              "label": "S3-B",
+              "text": "The participants were randomly allocated to one of two groups. Both groups received the same definitions, heard the same recordings and spent an equal amount of time on the training. The first group repeatedly matched words to their definitions on a screen. The second group had to choose appropriate words to complete brief dialogues, then received written feedback showing why an option was appropriate or inappropriate. No learner was informed that the researchers were especially interested in performance in conversations. The teachers leading the sessions followed identical instructions, apart from the difference in the practice tasks, and were not told which condition the researchers expected to be more effective."
+            },
+            {
+              "label": "S3-C",
+              "text": "At the end of the first session, the participants completed a recognition test that asked them to identify the meanings of words presented alone. The two groups achieved similar scores on this measure. A second test asked them to respond to recorded questions in which the unfamiliar vocabulary appeared. The dialogue-practice group performed better on this second test, even though it had not rehearsed the exact questions. The researchers were careful not to interpret this result as proof of conversational fluency. Each response had a short and predictable structure, unlike the complicated exchanges that often arise when people speak naturally."
+            },
+            {
+              "label": "S3-D",
+              "text": "The researchers then asked the participants to return a week later without further study of the invented vocabulary. On this occasion, the most interesting result was not the average recognition score, but the wide variation between individuals. Some learners retained nearly all the words; others remembered substantially fewer. The group difference on the conversation-like task still appeared, but it was smaller than immediately after training. The researchers did not infer that this reduction would continue at a constant rate, since they had no measurements between the two testing points. They argued that additional follow-up sessions would be needed to describe how performance changed over longer periods."
+            },
+            {
+              "label": "S3-E",
+              "text": "The team interviewed a subset of volunteers after both tests were complete. Several members of the dialogue group reported that they recalled the situations in which the words had appeared, rather than recalling the definitions independently. Others indicated that the feedback had helped them notice the difference between two words with similar meanings. However, voluntary interviews were susceptible to selection bias: people who were willing to discuss their learning might differ from those who declined. For this reason, the interview findings were presented as possible explanations for the observed scores, not as an independent demonstration of what had happened in the minds of all participants."
+            },
+            {
+              "label": "S3-F",
+              "text": "A colleague who reviewed the report suggested a weakness in the design. Although the amount of training time had been controlled, the two activities may have required different levels of concentration. Completing a dialogue involved decisions about the situation and the people in it, while matching a definition demanded a narrower decision. A difference in effort might therefore account for part of the result. The researchers accepted this objection. They proposed that future studies should compare two tasks requiring similar levels of mental effort, while changing only the degree to which the words had to be interpreted in relation to a situation."
+            },
+            {
+              "label": "S3-G",
+              "text": "There was also a difficulty in making recommendations for classrooms. The unfamiliar items used in the study had been created for the experiment. This avoided the difficulty of measuring learners' previous encounters with genuine vocabulary, but it also restricted what the results could establish about naturally occurring language. Real words can have histories, associations and patterns of use already familiar to learners, even if those learners cannot yet define them precisely. The researchers advised teachers to use the findings as a reason to include context-based exercises alongside other activities, rather than abandon definition practice altogether. The two forms of practice could meet different learning goals."
+            },
+            {
+              "label": "S3-H",
+              "text": "The report concluded that learning should be evaluated in relation to what students are expected to do. A short meaning-recognition quiz can provide valuable information about one achievement. It cannot, on its own, show whether a learner can interpret a word while also trying to understand a speaker's intention. Similarly, a brief spoken response is not equivalent to a lengthy unscripted conversation. By identifying the exact performance being measured, teachers and researchers may become more cautious about the conclusions they draw from any one score. The central recommendation was to combine assessments rather than assume that one type of test provides a complete description of knowledge."
+            }
+          ],
+          "questions": [
+            {
+              "type": "mcq_single",
+              "prompt": "Why did the team use newly created vocabulary items?",
+              "instruction": "Choose ONE correct answer.",
+              "acceptedAnswers": [
+                "B"
+              ],
+              "evidenceParagraph": "S3-A",
+              "evidenceQuote": "the researchers selected a set of unfamiliar invented words, so that nobody could arrive at the study already knowing their meanings.",
+              "rationaleEn": "Invented words helped control participants’ previous knowledge.",
+              "rationaleBn": "কল্পিত শব্দ ব্যবহার করায় কোনো অংশগ্রহণকারী আগে থেকেই শব্দের অর্থ জানবে না।",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "To compare the structures of different languages"
+                },
+                {
+                  "id": "B",
+                  "label": "To control prior knowledge of the items"
+                },
+                {
+                  "id": "C",
+                  "label": "To make pronunciation the main test criterion"
+                },
+                {
+                  "id": "D",
+                  "label": "To reduce the number of participants needed"
+                }
+              ]
+            },
+            {
+              "type": "true_false_not_given",
+              "prompt": "The total amount of instructional time differed between the two groups.",
+              "instruction": "Choose TRUE if the statement agrees with the passage, FALSE if it contradicts the passage, or NOT GIVEN if the passage does not provide the information.",
+              "acceptedAnswers": [
+                "FALSE"
+              ],
+              "evidenceParagraph": "S3-B",
+              "evidenceQuote": "Both groups received the same definitions, heard the same recordings and spent an equal amount of time on the training.",
+              "rationaleEn": "Training time was equal.",
+              "rationaleBn": "দুই দলের প্রশিক্ষণের সময় সমান ছিল।"
+            },
+            {
+              "type": "true_false_not_given",
+              "prompt": "The researchers told the learners which kind of final assessment interested them most.",
+              "instruction": "Choose TRUE if the statement agrees with the passage, FALSE if it contradicts the passage, or NOT GIVEN if the passage does not provide the information.",
+              "acceptedAnswers": [
+                "FALSE"
+              ],
+              "evidenceParagraph": "S3-B",
+              "evidenceQuote": "No learner was informed that the researchers were especially interested in performance in conversations.",
+              "rationaleEn": "Learners were not told about the researchers’ particular interest in conversation-based performance.",
+              "rationaleBn": "কথোপকথনভিত্তিক পারফরম্যান্সের প্রতি গবেষকদের বিশেষ আগ্রহ শিক্ষার্থীদের জানানো হয়নি।"
+            },
+            {
+              "type": "true_false_not_given",
+              "prompt": "The participants had studied the same foreign language before the experiment.",
+              "instruction": "Choose TRUE if the statement agrees with the passage, FALSE if it contradicts the passage, or NOT GIVEN if the passage does not provide the information.",
+              "acceptedAnswers": [
+                "NOT GIVEN"
+              ],
+              "evidenceParagraph": "S3-A",
+              "evidenceQuote": "a group of adult learners studying a new language took part in a study at Alder Institute.",
+              "rationaleEn": "The account says they were adult language learners but does not specify their study history.",
+              "rationaleBn": "তারা প্রাপ্তবয়স্ক ভাষাশিক্ষার্থী ছিল; পরীক্ষার আগের ভাষাশিক্ষার ইতিহাস বলা হয়নি।"
+            },
+            {
+              "type": "mcq_single",
+              "prompt": "When did a difference between the groups first become clear?",
+              "instruction": "Choose ONE correct answer.",
+              "acceptedAnswers": [
+                "C"
+              ],
+              "evidenceParagraph": "S3-C",
+              "evidenceQuote": "The dialogue-practice group performed better on this second test, even though it had not rehearsed the exact questions.",
+              "rationaleEn": "There was a difference in the test requiring responses to recorded questions.",
+              "rationaleBn": "রেকর্ড করা প্রশ্নের উত্তর দেওয়ার পরীক্ষায় দলের পার্থক্য স্পষ্ট হয়।",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "During the isolated-word test"
+                },
+                {
+                  "id": "B",
+                  "label": "During the selection of the invented words"
+                },
+                {
+                  "id": "C",
+                  "label": "During the test involving recorded questions"
+                },
+                {
+                  "id": "D",
+                  "label": "During the assignment of teachers"
+                }
+              ]
+            },
+            {
+              "type": "yes_no_not_given",
+              "prompt": "The writer regards the spoken-response test as adequate proof of conversational fluency.",
+              "instruction": "Choose YES if the claim agrees with the writer’s view, NO if it contradicts the writer’s view, or NOT GIVEN if the writer does not express the view.",
+              "acceptedAnswers": [
+                "NO"
+              ],
+              "evidenceParagraph": "S3-C",
+              "evidenceQuote": "The researchers were careful not to interpret this result as proof of conversational fluency.",
+              "rationaleEn": "The writer explicitly distinguishes limited response tasks from full conversational fluency.",
+              "rationaleBn": "লেখক স্পষ্টভাবে সীমিত উত্তর দেওয়ার কাজকে পূর্ণ কথোপকথনের দক্ষতার প্রমাণ হিসেবে গণ্য করেননি।"
+            },
+            {
+              "type": "short_answer",
+              "prompt": "After one week, the team observed considerable differences between ______.",
+              "instruction": "Complete the answer using NO MORE THAN 1 WORD from the passage.",
+              "acceptedAnswers": [
+                "individuals"
+              ],
+              "evidenceParagraph": "S3-D",
+              "evidenceQuote": "the wide variation between individuals",
+              "rationaleEn": "The result highlighted differences among individuals.",
+              "rationaleBn": "এক সপ্তাহ পর ব্যক্তিভেদে ব্যাপক পার্থক্য দেখা যায়।",
+              "maxWords": 1
+            },
+            {
+              "type": "yes_no_not_given",
+              "prompt": "The writer considers the two testing points sufficient to describe how performance changed over longer periods.",
+              "instruction": "Choose YES if the claim agrees with the writer’s view, NO if it contradicts the writer’s view, or NOT GIVEN if the writer does not express the view.",
+              "acceptedAnswers": [
+                "NO"
+              ],
+              "evidenceParagraph": "S3-D",
+              "evidenceQuote": "additional follow-up sessions would be needed to describe how performance changed over longer periods",
+              "rationaleEn": "The writer explicitly says more follow-up is needed.",
+              "rationaleBn": "দীর্ঘ সময়ের পরিবর্তন বর্ণনা করতে আরও ফলোআপ সেশন প্রয়োজন বলে লেখক উল্লেখ করেছেন।"
+            },
+            {
+              "type": "short_answer",
+              "prompt": "What aspect of the post-test interviews could make the findings unrepresentative? ______.",
+              "instruction": "Complete the answer using NO MORE THAN 2 WORDS from the passage.",
+              "acceptedAnswers": [
+                "selection bias"
+              ],
+              "evidenceParagraph": "S3-E",
+              "evidenceQuote": "voluntary interviews were susceptible to selection bias",
+              "rationaleEn": "Volunteers may differ from non-volunteers, causing selection bias.",
+              "rationaleBn": "স্বেচ্ছায় সাক্ষাৎকার দেওয়া ব্যক্তিরা অন্যদের চেয়ে আলাদা হতে পারে; একে selection bias বলে।",
+              "maxWords": 2
+            },
+            {
+              "type": "mcq_single",
+              "prompt": "Which criticism of the investigation was made in the review?",
+              "instruction": "Choose ONE correct answer.",
+              "acceptedAnswers": [
+                "A"
+              ],
+              "evidenceParagraph": "S3-F",
+              "evidenceQuote": "the two activities may have required different levels of concentration",
+              "rationaleEn": "The activities might have involved different levels of mental effort.",
+              "rationaleBn": "দুটি অনুশীলনে ভিন্ন মাত্রার মানসিক প্রচেষ্টা প্রয়োজন হতে পারে।",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "The tasks may have demanded unequal mental effort"
+                },
+                {
+                  "id": "B",
+                  "label": "The researchers gave the groups different amounts of time"
+                },
+                {
+                  "id": "C",
+                  "label": "The same learners were counted in both groups"
+                },
+                {
+                  "id": "D",
+                  "label": "The final test was unavailable to one of the groups"
+                }
+              ]
+            },
+            {
+              "type": "mcq_single",
+              "prompt": "Which paragraph discusses how the use of artificial items limits classroom implications?",
+              "instruction": "Choose the paragraph containing the information described.",
+              "acceptedAnswers": [
+                "G"
+              ],
+              "evidenceParagraph": "S3-G",
+              "evidenceQuote": "it also restricted what the results could establish about naturally occurring language",
+              "rationaleEn": "Paragraph G identifies a limitation of invented vocabulary.",
+              "rationaleBn": "G অনুচ্ছেদে কল্পিত শব্দ ব্যবহারের কারণে বাস্তব ভাষায় ফল প্রযোজ্য হওয়ার সীমাবদ্ধতা আলোচনা করা হয়েছে।",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "S3-A"
+                },
+                {
+                  "id": "B",
+                  "label": "S3-B"
+                },
+                {
+                  "id": "C",
+                  "label": "S3-C"
+                },
+                {
+                  "id": "D",
+                  "label": "S3-D"
+                },
+                {
+                  "id": "E",
+                  "label": "S3-E"
+                },
+                {
+                  "id": "F",
+                  "label": "S3-F"
+                },
+                {
+                  "id": "G",
+                  "label": "S3-G"
+                },
+                {
+                  "id": "H",
+                  "label": "S3-H"
+                }
+              ],
+              "tag": "matching_information"
+            },
+            {
+              "type": "yes_no_not_given",
+              "prompt": "The writer recommends completely replacing definition practice with contextual exercises.",
+              "instruction": "Choose YES if the claim agrees with the writer’s view, NO if it contradicts the writer’s view, or NOT GIVEN if the writer does not express the view.",
+              "acceptedAnswers": [
+                "NO"
+              ],
+              "evidenceParagraph": "S3-G",
+              "evidenceQuote": "include context-based exercises alongside other activities, rather than abandon definition practice altogether",
+              "rationaleEn": "The recommendation is to complement existing practice, not replace it.",
+              "rationaleBn": "বিদ্যমান অনুশীলন বাদ নয়, তার সঙ্গে প্রাসঙ্গিক অনুশীলন যুক্ত করার পরামর্শ দেওয়া হয়েছে।"
+            },
+            {
+              "type": "yes_no_not_given",
+              "prompt": "The writer thinks the use of images in vocabulary exercises would outperform all other methods.",
+              "instruction": "Choose YES if the claim agrees with the writer’s view, NO if it contradicts the writer’s view, or NOT GIVEN if the writer does not express the view.",
+              "acceptedAnswers": [
+                "NOT GIVEN"
+              ],
+              "evidenceParagraph": "S3-H",
+              "evidenceQuote": "The central recommendation was to combine assessments rather than assume that one type of test provides a complete description of knowledge.",
+              "rationaleEn": "The passage recommends varied assessment; it does not evaluate images in vocabulary activities.",
+              "rationaleBn": "লেখা বিভিন্ন মূল্যায়নকে একসঙ্গে ব্যবহারের পরামর্শ দেয়; চিত্রভিত্তিক অনুশীলন অন্য সব পদ্ধতির চেয়ে ভালো কি না বলে না।"
+            },
+            {
+              "type": "mcq_single",
+              "prompt": "What conclusion is best supported by the passage as a whole?",
+              "instruction": "Choose ONE correct answer.",
+              "acceptedAnswers": [
+                "D"
+              ],
+              "evidenceParagraph": "S3-H",
+              "evidenceQuote": "learning should be evaluated in relation to what students are expected to do",
+              "rationaleEn": "An assessment should match the learning outcome being investigated; one test is incomplete.",
+              "rationaleBn": "যে দক্ষতা অর্জন কাম্য, মূল্যায়ন তার সঙ্গে সামঞ্জস্যপূর্ণ হওয়া উচিত; একটি পরীক্ষা পূর্ণ চিত্র দেয় না।",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "Recognition quizzes are useless to every language learner"
+                },
+                {
+                  "id": "B",
+                  "label": "Only invented words can be used in valid learning studies"
+                },
+                {
+                  "id": "C",
+                  "label": "Conversation practice benefits every student equally"
+                },
+                {
+                  "id": "D",
+                  "label": "Assessment results must be interpreted in relation to the skills measured"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "general_training": {
+      "sections": [
+        {
+          "title": "Section 1 — Everyday information: tool library and community transport",
+          "paragraphs": [
+            {
+              "label": "S1-A",
+              "text": "FERNBROOK COMMUNITY TOOL LIBRARY — Borrowing. This fictional local service lends household equipment for members' own projects. Membership is open to adults who live within Fernbrook district. When joining, bring a photo identity document and a recent document showing your local address. The office cannot accept an application sent through a friend. Staff register you at the counter and explain the borrowing system. Registration is free; there is a small charge for borrowing most items. A list showing which equipment is currently available can be viewed on the library’s website, but only staff can confirm a reservation. The website does not take payments. Children may accompany members to the building, but only the registered adult may collect or return an item."
+            },
+            {
+              "label": "S1-B",
+              "text": "Reservations and collection. Ordinary hand tools can be reserved up to two weeks ahead. A powered floor sander must be reserved at least three working days before collection because a member of staff needs to inspect it. When collecting a powered item, the borrower must attend a short demonstration, even if they have used a similar machine elsewhere. These demonstrations take place at the collection counter during opening hours. If a reserved item has not been collected by closing time on the agreed day, the reservation is cancelled and the equipment can be offered to another member. Members who cannot arrive on time should contact the office before it closes to ask whether collection can be rearranged."
+            },
+            {
+              "label": "S1-C",
+              "text": "Returning equipment. Borrowing periods are recorded on the receipt issued to the member. Extensions may be arranged if nobody else has reserved the item, but an extension must be requested before the original due date. Do not leave equipment outside the building, including when the premises are locked. Staff must check returned items in the member's presence. This check includes counting removable parts against the inventory attached to the container. Minor signs of normal use are expected; missing components must be reported when returning the equipment. The library closes completely on public holidays. When a due date falls on one, the receipt will show the next day on which the library opens, so no separate extension request is needed."
+            },
+            {
+              "label": "S1-D",
+              "text": "EASTBANK COMMUNITY MINIBUS — Booking. This separate fictional service operates four seated minibuses on fixed daytime journeys between the villages of the Eastbank area. A printed schedule can be obtained from the public library. Travellers may also request the latest schedule by telephone. This number is answered by a volunteer only between nine in the morning and midday on weekdays, so please do not expect an immediate response at weekends. A recorded message explains where to find the timetable online. Bookings must be made by telephone no later than midday on the working day before travel. The service does not collect travellers from their homes. Each village has a designated public meeting point, shown on the timetable."
+            },
+            {
+              "label": "S1-E",
+              "text": "Fares and luggage. A standard fare covers a single journey. There is no discounted return fare, because a passenger may choose another means of transport for the second part of the trip. Payment is accepted in cash by the driver when passengers board, and the exact fare is preferred. The driver cannot accept card payments. Every passenger must occupy a seat; people cannot travel standing. A bag that fits safely beneath a seat may be carried without a separate booking. Large folding shopping trolleys can be carried only if space has been reserved in advance. Ordinary pets are not permitted, but assistance dogs may travel free of charge. Tell the booking volunteer if you intend to take any luggage requiring reserved space."
+            },
+            {
+              "label": "S1-F",
+              "text": "Service changes. During severe weather a journey may be cancelled. When this occurs, volunteers attempt to telephone passengers who have made reservations. If there is no answer, the volunteer will leave a message wherever possible. Travellers should nevertheless consult the service noticeboard shortly before leaving home. When a journey has to be diverted, the website gives details of the alternative meeting point. A voluntary passenger survey runs for one week each September. It is not necessary to complete a survey in order to travel. Suggestions received during the year are passed to the service coordinator, who checks whether a proposed change can be accommodated within existing vehicle and driver availability."
+            }
+          ],
+          "questions": [
+            {
+              "type": "true_false_not_given",
+              "prompt": "Children who accompany members to the building are themselves eligible to register as borrowers.",
+              "instruction": "Choose TRUE if the statement agrees with the passage, FALSE if it contradicts the passage, or NOT GIVEN if the passage does not provide the information.",
+              "acceptedAnswers": [
+                "FALSE"
+              ],
+              "evidenceParagraph": "S1-A",
+              "evidenceQuote": "Membership is open to adults who live within Fernbrook district.",
+              "rationaleEn": "Membership is limited to adults in the district.",
+              "rationaleBn": "শুধু ফের্নব্রুক জেলার প্রাপ্তবয়স্করাই সদস্য হতে পারে।"
+            },
+            {
+              "type": "short_answer",
+              "prompt": "What kind of document must applicants bring, in addition to photo ID, to demonstrate eligibility? Proof of their local ______.",
+              "instruction": "Complete the answer using NO MORE THAN 1 WORD from the passage.",
+              "acceptedAnswers": [
+                "address"
+              ],
+              "evidenceParagraph": "S1-A",
+              "evidenceQuote": "a recent document showing your local address",
+              "rationaleEn": "Applicants need a recent document indicating their local address.",
+              "rationaleBn": "সদস্য হতে স্থানীয় ঠিকানা উল্লেখ করা সাম্প্রতিক নথি দরকার।",
+              "maxWords": 1
+            },
+            {
+              "type": "true_false_not_given",
+              "prompt": "The tool library’s website processes borrowing payments.",
+              "instruction": "Choose TRUE if the statement agrees with the passage, FALSE if it contradicts the passage, or NOT GIVEN if the passage does not provide the information.",
+              "acceptedAnswers": [
+                "FALSE"
+              ],
+              "evidenceParagraph": "S1-A",
+              "evidenceQuote": "The website does not take payments.",
+              "rationaleEn": "The website does not accept payments.",
+              "rationaleBn": "ওয়েবসাইটে টাকা পরিশোধ করা যায় না।"
+            },
+            {
+              "type": "short_answer",
+              "prompt": "How many working days ahead, at minimum, must a powered floor sander be booked? ______.",
+              "instruction": "Complete the answer using ONE WORD OR A NUMBER from the passage.",
+              "acceptedAnswers": [
+                "three",
+                "3"
+              ],
+              "evidenceParagraph": "S1-B",
+              "evidenceQuote": "must be reserved at least three working days before collection",
+              "rationaleEn": "The minimum advance reservation period is three working days.",
+              "rationaleBn": "কমপক্ষে তিন কর্মদিবস আগে বুক করতে হবে।",
+              "maxWords": 1
+            },
+            {
+              "type": "true_false_not_given",
+              "prompt": "Someone experienced in using powered equipment can skip the collection demonstration.",
+              "instruction": "Choose TRUE if the statement agrees with the passage, FALSE if it contradicts the passage, or NOT GIVEN if the passage does not provide the information.",
+              "acceptedAnswers": [
+                "FALSE"
+              ],
+              "evidenceParagraph": "S1-B",
+              "evidenceQuote": "the borrower must attend a short demonstration, even if they have used a similar machine elsewhere",
+              "rationaleEn": "Previous experience does not remove the requirement.",
+              "rationaleBn": "আগের অভিজ্ঞতা থাকলেও প্রদর্শনীতে অংশ নেওয়া বাধ্যতামূলক।"
+            },
+            {
+              "type": "mcq_single",
+              "prompt": "When can a reserved tool be offered to another person?",
+              "instruction": "Choose ONE correct answer.",
+              "acceptedAnswers": [
+                "C"
+              ],
+              "evidenceParagraph": "S1-B",
+              "evidenceQuote": "If a reserved item has not been collected by closing time on the agreed day, the reservation is cancelled",
+              "rationaleEn": "An uncollected reservation expires when the library closes on the arranged collection day.",
+              "rationaleBn": "নির্ধারিত সংগ্রহের দিনে বন্ধের সময়ের মধ্যে না নিলে বুকিং বাতিল হয়।",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "As soon as another user requests it"
+                },
+                {
+                  "id": "B",
+                  "label": "One week before the agreed collection date"
+                },
+                {
+                  "id": "C",
+                  "label": "After the collection deadline has been missed"
+                },
+                {
+                  "id": "D",
+                  "label": "When the borrower first contacts staff"
+                }
+              ]
+            },
+            {
+              "type": "short_answer",
+              "prompt": "Staff count removable pieces against an ______ when an item is returned.",
+              "instruction": "Complete the answer using NO MORE THAN 1 WORD from the passage.",
+              "acceptedAnswers": [
+                "inventory"
+              ],
+              "evidenceParagraph": "S1-C",
+              "evidenceQuote": "against the inventory attached to the container",
+              "rationaleEn": "The attached inventory is used to check the removable components.",
+              "rationaleBn": "সংযুক্ত তালিকা দেখে খুলে নেওয়া যায় এমন অংশগুলো গুনে দেখা হয়।",
+              "maxWords": 1
+            },
+            {
+              "type": "true_false_not_given",
+              "prompt": "The library charges a standard fee of five pounds for every missing component.",
+              "instruction": "Choose TRUE if the statement agrees with the passage, FALSE if it contradicts the passage, or NOT GIVEN if the passage does not provide the information.",
+              "acceptedAnswers": [
+                "NOT GIVEN"
+              ],
+              "evidenceParagraph": "S1-C",
+              "evidenceQuote": "missing components must be reported when returning the equipment",
+              "rationaleEn": "Missing items must be reported, but there is no stated charge amount.",
+              "rationaleBn": "হারানো অংশ জানাতে হয়, কিন্তু নির্দিষ্ট পাঁচ পাউন্ড ফি বলা হয়নি।"
+            },
+            {
+              "type": "short_answer",
+              "prompt": "What is the latest time of day on the preceding working day for a minibus booking? ______.",
+              "instruction": "Complete the answer using NO MORE THAN 1 WORD from the passage.",
+              "acceptedAnswers": [
+                "midday"
+              ],
+              "evidenceParagraph": "S1-D",
+              "evidenceQuote": "no later than midday on the working day before travel",
+              "rationaleEn": "Bookings close at midday on the preceding working day.",
+              "rationaleBn": "যাত্রার আগের কর্মদিবসে দুপুরের মধ্যেই বুক করতে হবে।",
+              "maxWords": 1
+            },
+            {
+              "type": "true_false_not_given",
+              "prompt": "Passengers are picked up at their own houses.",
+              "instruction": "Choose TRUE if the statement agrees with the passage, FALSE if it contradicts the passage, or NOT GIVEN if the passage does not provide the information.",
+              "acceptedAnswers": [
+                "FALSE"
+              ],
+              "evidenceParagraph": "S1-D",
+              "evidenceQuote": "The service does not collect travellers from their homes.",
+              "rationaleEn": "Passengers use public meeting points.",
+              "rationaleBn": "নিজস্ব বাড়ি থেকে যাত্রী নেওয়া হয় না।"
+            },
+            {
+              "type": "mcq_single",
+              "prompt": "Which passenger would need to arrange extra luggage space when booking?",
+              "instruction": "Choose ONE correct answer.",
+              "acceptedAnswers": [
+                "B"
+              ],
+              "evidenceParagraph": "S1-E",
+              "evidenceQuote": "Large folding shopping trolleys can be carried only if space has been reserved in advance.",
+              "rationaleEn": "A large shopping trolley requires advance reservation of space.",
+              "rationaleBn": "বড় ভাঁজযোগ্য শপিং ট্রলির জন্য আগে জায়গা সংরক্ষণ করতে হয়।",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "Someone with a bag that fits under a seat"
+                },
+                {
+                  "id": "B",
+                  "label": "Someone bringing a large folding shopping trolley"
+                },
+                {
+                  "id": "C",
+                  "label": "Someone paying the exact cash fare"
+                },
+                {
+                  "id": "D",
+                  "label": "Someone travelling without luggage"
+                }
+              ]
+            },
+            {
+              "type": "true_false_not_given",
+              "prompt": "The minibus driver accepts bank cards as well as cash.",
+              "instruction": "Choose TRUE if the statement agrees with the passage, FALSE if it contradicts the passage, or NOT GIVEN if the passage does not provide the information.",
+              "acceptedAnswers": [
+                "FALSE"
+              ],
+              "evidenceParagraph": "S1-E",
+              "evidenceQuote": "The driver cannot accept card payments.",
+              "rationaleEn": "Card payments are not accepted by the driver.",
+              "rationaleBn": "চালক কার্ড পেমেন্ট গ্রহণ করেন না।"
+            },
+            {
+              "type": "short_answer",
+              "prompt": "In which month is the annual optional passenger survey held? ______.",
+              "instruction": "Complete the answer using NO MORE THAN 1 WORD from the passage.",
+              "acceptedAnswers": [
+                "September"
+              ],
+              "evidenceParagraph": "S1-F",
+              "evidenceQuote": "A voluntary passenger survey runs for one week each September.",
+              "rationaleEn": "The survey is held annually in September.",
+              "rationaleBn": "প্রতি সেপ্টেম্বর এক সপ্তাহ ঐচ্ছিক জরিপ চলে।",
+              "maxWords": 1
+            }
+          ]
+        },
+        {
+          "title": "Section 2 — Workplace information: deliveries and flexible work requests",
+          "paragraphs": [
+            {
+              "label": "S2-A",
+              "text": "RIVERWAY BOOK SUPPLIES — Guidance for new dispatch assistants. This fictional company distributes books to independent shops. At the beginning of each shift, the supervisor assigns assistants to one of the numbered packing stations. Each station has a supply of cartons, paper filling and tape. Staff should only use cartons supplied by the company because the sizes listed in the order system correspond to those cartons. Do not select a different size simply because a similarly shaped box seems convenient. If the listed size is unavailable, inform the supervisor before packing. The supervisor can amend the order record, ensuring that the recorded parcel dimensions agree with the actual item that the carrier collects."
+            },
+            {
+              "label": "S2-B",
+              "text": "Before sealing a carton, place the picking list alongside the books and check each title and its edition against the list. Some titles appear in more than one edition and may have similar covers. If the editions differ, do not rely on the cover illustration or price printed on the book. Scan the identification number on the back of each book and compare it with the order record. A damaged book must not be packed, even if the customer’s order is urgent. Put the book on the inspection shelf and record its order number on the attached card. The supervisor will arrange a replacement or contact the customer. Only supervisors can change the number of copies in an order."
+            },
+            {
+              "label": "S2-C",
+              "text": "Attach the address label immediately after sealing each carton. Avoid producing labels for multiple orders before the cartons are prepared, as this increases the possibility of exchanging two labels accidentally. If a label cannot be read by the scanner, remove it and print another. Do not place a second label over the first. When the carrier collects a completed order, staff should mark it as collected in the order system. If the carrier declines a parcel because the packaging is damaged, it remains at the station and its status must not be changed. The shift leader reviews uncollected orders at the end of each shift and arranges any necessary action. Assistants should not make delivery promises directly to customers."
+            },
+            {
+              "label": "S2-D",
+              "text": "MARLOWE ARTS OFFICE — Applying for a change in working hours. This is a fictional internal policy for a small office in which many employees work with visitors and workshop participants. Employees who wish to request a regular change to their weekly working hours should first read the staffing calendar for their team. In preparing a request, consider which duties would fall during the proposed new hours and which colleagues would be present. Informal conversations about a change are encouraged, but an agreement with a colleague is not the same as an approved change of hours. Every request must be submitted using the office's electronic request form. The applicant should give a proposed starting date and explain whether the change is expected to be temporary or permanent."
+            },
+            {
+              "label": "S2-E",
+              "text": "A manager normally meets with the applicant within ten working days of receiving the form. The meeting is intended to help both parties identify workable arrangements, not merely to accept or refuse the applicant's first proposal. For example, a manager might suggest a later start date if a major event would otherwise be understaffed. Where the manager and employee agree to a trial arrangement, they must record an end date and schedule a review meeting two weeks before the trial ends. During the trial, the employee's duties may be adjusted by agreement, but the agreed total number of working hours is to remain unchanged unless a further formal request is approved."
+            },
+            {
+              "label": "S2-F",
+              "text": "A written decision is sent to the applicant after the meeting. If a request cannot be accepted, the manager must state the reason in writing and describe any alternative arrangements that were considered. An employee may request a second review by sending a copy of the original form and the written decision to the human resources coordinator within five working days. The coordinator checks that the stated procedure has been followed and arranges a meeting with a different manager. Making a second review request does not authorise the employee to work the proposed hours while waiting for a decision. Once a change is approved, the manager updates the staffing calendar and notifies the payroll team. The staff member should verify the revised calendar before the starting date and raise any errors promptly."
+            }
+          ],
+          "questions": [
+            {
+              "type": "mcq_single",
+              "prompt": "What should dispatch assistants do when a carton of the size stated in an order cannot be found?",
+              "instruction": "Choose ONE correct answer.",
+              "acceptedAnswers": [
+                "B"
+              ],
+              "evidenceParagraph": "S2-A",
+              "evidenceQuote": "If the listed size is unavailable, inform the supervisor before packing.",
+              "rationaleEn": "The supervisor can update the order when a specified carton is unavailable.",
+              "rationaleBn": "উল্লিখিত আকারের কার্টন পাওয়া না গেলে প্যাক করার আগে সুপারভাইজারকে জানাতে হবে।",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "Use any available carton"
+                },
+                {
+                  "id": "B",
+                  "label": "Refer the problem to their supervisor"
+                },
+                {
+                  "id": "C",
+                  "label": "Cancel the order immediately"
+                },
+                {
+                  "id": "D",
+                  "label": "Buy their own box"
+                }
+              ]
+            },
+            {
+              "type": "true_false_not_given",
+              "prompt": "The order system contains parcel dimensions that relate to company-issued cartons.",
+              "instruction": "Choose TRUE if the statement agrees with the passage, FALSE if it contradicts the passage, or NOT GIVEN if the passage does not provide the information.",
+              "acceptedAnswers": [
+                "TRUE"
+              ],
+              "evidenceParagraph": "S2-A",
+              "evidenceQuote": "the sizes listed in the order system correspond to those cartons",
+              "rationaleEn": "The order dimensions correspond to company carton sizes.",
+              "rationaleBn": "অর্ডার সিস্টেমে তালিকাভুক্ত মাপ কোম্পানির দেওয়া কার্টনের সঙ্গে মেলে।"
+            },
+            {
+              "type": "short_answer",
+              "prompt": "What number on each book should staff compare against the order record? The ______.",
+              "instruction": "Complete the answer using NO MORE THAN 2 WORDS from the passage.",
+              "acceptedAnswers": [
+                "identification number"
+              ],
+              "evidenceParagraph": "S2-B",
+              "evidenceQuote": "Scan the identification number on the back of each book and compare it with the order record.",
+              "rationaleEn": "The identification number is the reliable way to distinguish editions.",
+              "rationaleBn": "বইয়ের পরিচিতি নম্বর স্ক্যান করে অর্ডার রেকর্ডের সঙ্গে মিলাতে হবে।",
+              "maxWords": 2
+            },
+            {
+              "type": "short_answer",
+              "prompt": "Where should a damaged book be placed? On the ______.",
+              "instruction": "Complete the answer using NO MORE THAN 2 WORDS from the passage.",
+              "acceptedAnswers": [
+                "inspection shelf"
+              ],
+              "evidenceParagraph": "S2-B",
+              "evidenceQuote": "Put the book on the inspection shelf",
+              "rationaleEn": "Damaged books go on the inspection shelf rather than into parcels.",
+              "rationaleBn": "ক্ষতিগ্রস্ত বইটি প্যাক না করে পরিদর্শনের তাকটিতে রাখতে হয়।",
+              "maxWords": 2
+            },
+            {
+              "type": "true_false_not_given",
+              "prompt": "Ordinary dispatch assistants are authorised to alter the quantity of books in an order.",
+              "instruction": "Choose TRUE if the statement agrees with the passage, FALSE if it contradicts the passage, or NOT GIVEN if the passage does not provide the information.",
+              "acceptedAnswers": [
+                "FALSE"
+              ],
+              "evidenceParagraph": "S2-B",
+              "evidenceQuote": "Only supervisors can change the number of copies in an order.",
+              "rationaleEn": "Only supervisors may make this change.",
+              "rationaleBn": "শুধু সুপারভাইজাররা অর্ডারের বইয়ের সংখ্যা বদলাতে পারেন।"
+            },
+            {
+              "type": "true_false_not_given",
+              "prompt": "If an address label cannot be scanned, assistants should place the replacement directly on top of it.",
+              "instruction": "Choose TRUE if the statement agrees with the passage, FALSE if it contradicts the passage, or NOT GIVEN if the passage does not provide the information.",
+              "acceptedAnswers": [
+                "FALSE"
+              ],
+              "evidenceParagraph": "S2-C",
+              "evidenceQuote": "Do not place a second label over the first.",
+              "rationaleEn": "The old unreadable label must be removed, rather than covered.",
+              "rationaleBn": "পুরনো লেবেলের ওপর নতুন লেবেল লাগানো নিষিদ্ধ।"
+            },
+            {
+              "type": "mcq_single",
+              "prompt": "When is an order’s status supposed to become collected?",
+              "instruction": "Choose ONE correct answer.",
+              "acceptedAnswers": [
+                "C"
+              ],
+              "evidenceParagraph": "S2-C",
+              "evidenceQuote": "When the carrier collects a completed order, staff should mark it as collected in the order system.",
+              "rationaleEn": "The status should reflect actual collection by the carrier.",
+              "rationaleBn": "পরিবহনকারী সত্যিই অর্ডারটি সংগ্রহ করলে তার স্ট্যাটাস পরিবর্তন হবে।",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "When the title is first scanned"
+                },
+                {
+                  "id": "B",
+                  "label": "When the parcel has been sealed"
+                },
+                {
+                  "id": "C",
+                  "label": "When the carrier has actually collected the parcel"
+                },
+                {
+                  "id": "D",
+                  "label": "When the customer has placed the order"
+                }
+              ]
+            },
+            {
+              "type": "short_answer",
+              "prompt": "How must all regular working-hour change requests be formally submitted? Using the ______.",
+              "instruction": "Complete the answer using NO MORE THAN 3 WORDS from the passage.",
+              "acceptedAnswers": [
+                "electronic request form"
+              ],
+              "evidenceParagraph": "S2-D",
+              "evidenceQuote": "Every request must be submitted using the office's electronic request form.",
+              "rationaleEn": "The required formal channel is the electronic request form.",
+              "rationaleBn": "আনুষ্ঠানিক আবেদন অবশ্যই ইলেকট্রনিক রিকোয়েস্ট ফর্ম দিয়ে জমা দিতে হবে।",
+              "maxWords": 3
+            },
+            {
+              "type": "true_false_not_given",
+              "prompt": "An employee and a colleague can authorise a new regular working schedule just by agreeing orally.",
+              "instruction": "Choose TRUE if the statement agrees with the passage, FALSE if it contradicts the passage, or NOT GIVEN if the passage does not provide the information.",
+              "acceptedAnswers": [
+                "FALSE"
+              ],
+              "evidenceParagraph": "S2-D",
+              "evidenceQuote": "an agreement with a colleague is not the same as an approved change of hours",
+              "rationaleEn": "An informal agreement is not approval.",
+              "rationaleBn": "সহকর্মীর সঙ্গে মৌখিক সম্মতি অনুমোদিত সময় পরিবর্তনের সমান নয়।"
+            },
+            {
+              "type": "short_answer",
+              "prompt": "What should be fixed for a trial arrangement, besides its review meeting? An ______.",
+              "instruction": "Complete the answer using NO MORE THAN 2 WORDS from the passage.",
+              "acceptedAnswers": [
+                "end date"
+              ],
+              "evidenceParagraph": "S2-E",
+              "evidenceQuote": "they must record an end date and schedule a review meeting two weeks before the trial ends",
+              "rationaleEn": "A trial needs an end date.",
+              "rationaleBn": "পরীক্ষামূলক ব্যবস্থার শেষ তারিখ লিখিতভাবে নির্ধারণ করতে হয়।",
+              "maxWords": 2
+            },
+            {
+              "type": "true_false_not_given",
+              "prompt": "The number of hours in the trial must remain the agreed total unless another formal request is approved.",
+              "instruction": "Choose TRUE if the statement agrees with the passage, FALSE if it contradicts the passage, or NOT GIVEN if the passage does not provide the information.",
+              "acceptedAnswers": [
+                "TRUE"
+              ],
+              "evidenceParagraph": "S2-E",
+              "evidenceQuote": "the agreed total number of working hours is to remain unchanged unless a further formal request is approved",
+              "rationaleEn": "The policy explicitly retains the agreed total.",
+              "rationaleBn": "নতুন আনুষ্ঠানিক আবেদন অনুমোদিত না হলে সম্মত মোট কর্মঘণ্টা অপরিবর্তিত থাকবে।"
+            },
+            {
+              "type": "short_answer",
+              "prompt": "To whom should an employee send the two documents to request a further review? The ______.",
+              "instruction": "Complete the answer using NO MORE THAN 3 WORDS from the passage.",
+              "acceptedAnswers": [
+                "human resources coordinator"
+              ],
+              "evidenceParagraph": "S2-F",
+              "evidenceQuote": "to the human resources coordinator within five working days",
+              "rationaleEn": "The original request form and written decision go to the human resources coordinator.",
+              "rationaleBn": "মূল ফর্ম ও লিখিত সিদ্ধান্ত মানবসম্পদ সমন্বয়কের কাছে পাঠাতে হবে।",
+              "maxWords": 3
+            },
+            {
+              "type": "true_false_not_given",
+              "prompt": "Employees who make a second review request may immediately begin following their proposed new hours.",
+              "instruction": "Choose TRUE if the statement agrees with the passage, FALSE if it contradicts the passage, or NOT GIVEN if the passage does not provide the information.",
+              "acceptedAnswers": [
+                "FALSE"
+              ],
+              "evidenceParagraph": "S2-F",
+              "evidenceQuote": "Making a second review request does not authorise the employee to work the proposed hours while waiting for a decision.",
+              "rationaleEn": "They must wait for approval.",
+              "rationaleBn": "দ্বিতীয়বার পর্যালোচনার আবেদন করলেও সিদ্ধান্তের আগে প্রস্তাবিত নতুন সময়ে কাজ করা যায় না।"
+            }
+          ]
+        },
+        {
+          "title": "Section 3 — A workshop that gives old books a second life",
+          "paragraphs": [
+            {
+              "label": "S3-A",
+              "text": "The following fictional account is about a workshop established at Northfield Library. For years, the library had received donated books in various states of repair. Staff could offer many of them to readers, but others had loose pages, worn covers or damaged spines. It was often tempting to remove a book as soon as it looked untidy. A small group of volunteers suggested opening a repair workshop, arguing that some rejected books were structurally sound enough to be useful again after simple work. The library manager agreed to a trial on condition that the workshop would repair common lending books rather than valuable historical items. Specialist conservation of rare works was regarded as outside the project's scope."
+            },
+            {
+              "label": "S3-B",
+              "text": "The volunteers occupied a former storeroom behind the main building. It was not a particularly attractive space, and there was no window at one end, but this was less problematic than it first appeared. The manager provided adjustable lamps so that workers could inspect uneven surfaces without standing by a window. Tables were placed around the room, with a broad central aisle giving easy access to the shelves. A large board stood by the entrance, showing the workshop's opening times and the tasks allocated to each volunteer. At the back of the room, a separate shelf held completed repairs. The volunteers were asked to leave items in their assigned places rather than arrange everything according to their own preferences."
+            },
+            {
+              "label": "S3-C",
+              "text": "The workshop coordinator devised a preliminary assessment that was much simpler than the volunteers had imagined. A book was inspected for torn pages, a loose cover and whether it could be opened comfortably. If the copy was still usable but looked untidy, the volunteers might leave it alone. If it needed extensive work, they consulted library staff about whether repairing it made sense. The coordinator recorded decisions in a register, giving each item a number. What initially appeared to be unnecessary paperwork later proved helpful. It became possible to trace a book that had been separated from its label and to find cases where the same kind of damage had occurred repeatedly."
+            },
+            {
+              "label": "S3-D",
+              "text": "New volunteers did not begin with books that were needed immediately by readers. They received several discarded copies on which to practice positioning materials neatly and working carefully around printed text. They could make minor mistakes without affecting the lending collection. The coordinator emphasised that a repair should not make a book difficult to open. In particular, cosmetic improvements could sometimes interfere with the use of a book, so a neat-looking finished cover was not sufficient evidence of success. Experienced volunteers demonstrated how they inspected a finished repair. Beginners were encouraged to describe what they had attempted and identify difficulties, rather than merely imitate the steps of a more experienced worker."
+            },
+            {
+              "label": "S3-E",
+              "text": "One practical difficulty involved books that were returned to the library after earlier repairs. The volunteers had assumed that a book leaving the workshop was a finished task. However, library staff sometimes discovered that a repair had failed after a period of ordinary use. In response, the workshop began keeping its own performance record. A second problem occurring in the same place was recorded against the original repair number. The coordinator did not use these records to compare individual volunteers. Instead, the team examined the most frequently recurring defects and considered changing their approach. On several occasions they stopped using a method that had appeared satisfactory during the initial inspection."
+            },
+            {
+              "label": "S3-F",
+              "text": "The workshop also faced questions about how books should be returned to shelves. In earlier months, repaired items had been taken straight to the main desk, regardless of their condition. Staff found that some copies had not been left long enough for the materials used in repair to settle, and others lacked the necessary identifying information. The coordinator introduced a separate checking stage after a waiting period. Only an experienced volunteer could authorise transfer to the completed shelf. The library sent an employee to collect finished items at an arranged time. This reduced interruptions in the workshop and enabled staff to ensure that each repaired book still matched the information in the lending catalogue."
+            },
+            {
+              "label": "S3-G",
+              "text": "As the work became more consistent, readers began to offer books from their own collections for repair. The volunteers initially welcomed the offers, but soon discovered that accepting private requests would make it difficult to keep up with the library's requirements. They decided to hold occasional demonstration sessions for members of the public instead. Visitors could watch a volunteer inspect a book, and ask about deciding whether a damaged copy was worth keeping. The sessions were not presented as formal training courses, and visitors were not permitted to leave their own books in the workshop. The team deliberately kept the public programme separate from its regular repair schedule."
+            },
+            {
+              "label": "S3-H",
+              "text": "By the end of the first year the coordinator had no reliable figures for the money saved by the library, because the library had not recorded the value of books that it previously removed. It was, nevertheless, possible to describe other changes. The workshop saved staff time on certain routine decisions, and it provided volunteers with a shared task that produced a tangible result. Not every donation could be returned to suitable condition, and the manager retained the right to remove items from the collection when necessary. For these reasons the annual review did not evaluate the project by calculating a recovery rate. It focused on whether the repaired books remained useful to readers and whether the process imposed an acceptable workload on the library. The coordinator's suggestion for future workshops was to establish a realistic purpose before acquiring equipment or recruiting large numbers of volunteers."
+            }
+          ],
+          "questions": [
+            {
+              "type": "mcq_single",
+              "prompt": "What limitation did the manager place on the trial workshop?",
+              "instruction": "Choose ONE correct answer.",
+              "acceptedAnswers": [
+                "C"
+              ],
+              "evidenceParagraph": "S3-A",
+              "evidenceQuote": "the workshop would repair common lending books rather than valuable historical items",
+              "rationaleEn": "The work was confined to general lending copies, not valuable historical material.",
+              "rationaleBn": "কাজটি সাধারণ ধার দেওয়ার বইয়ে সীমাবদ্ধ রাখা হয়েছিল, মূল্যবান ঐতিহাসিক বইয়ে নয়।",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "Volunteers could only work on newly bought books"
+                },
+                {
+                  "id": "B",
+                  "label": "No damaged covers could be repaired"
+                },
+                {
+                  "id": "C",
+                  "label": "The work would focus on ordinary lending books"
+                },
+                {
+                  "id": "D",
+                  "label": "The group could not use donated copies"
+                }
+              ]
+            },
+            {
+              "type": "true_false_not_given",
+              "prompt": "A central aisle in the room provided convenient access to the shelves.",
+              "instruction": "Choose TRUE if the statement agrees with the passage, FALSE if it contradicts the passage, or NOT GIVEN if the passage does not provide the information.",
+              "acceptedAnswers": [
+                "TRUE"
+              ],
+              "evidenceParagraph": "S3-B",
+              "evidenceQuote": "a broad central aisle giving easy access to the shelves",
+              "rationaleEn": "The layout deliberately created a broad access route.",
+              "rationaleBn": "তাকগুলোতে সহজে পৌঁছাতে প্রশস্ত মাঝের পথ রাখা হয়েছিল।"
+            },
+            {
+              "type": "short_answer",
+              "prompt": "What type of lighting did the manager supply? ______.",
+              "instruction": "Complete the answer using NO MORE THAN 2 WORDS from the passage.",
+              "acceptedAnswers": [
+                "adjustable lamps"
+              ],
+              "evidenceParagraph": "S3-B",
+              "evidenceQuote": "The manager provided adjustable lamps",
+              "rationaleEn": "Adjustable lamps enabled inspection away from windows.",
+              "rationaleBn": "জানালার কাছে না দাঁড়িয়েও পরীক্ষা করার জন্য সমন্বয়যোগ্য বাতি দেওয়া হয়।",
+              "maxWords": 2
+            },
+            {
+              "type": "mcq_single",
+              "prompt": "Why did the coordinator’s decision register turn out to be useful?",
+              "instruction": "Choose ONE correct answer.",
+              "acceptedAnswers": [
+                "D"
+              ],
+              "evidenceParagraph": "S3-C",
+              "evidenceQuote": "It became possible to trace a book that had been separated from its label",
+              "rationaleEn": "The register enabled staff to trace items whose labels had become separated.",
+              "rationaleBn": "লেবেল থেকে আলাদা হয়ে যাওয়া বই শনাক্ত করতে নথিটি কার্যকর হয়।",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "It eliminated the need to assess books"
+                },
+                {
+                  "id": "B",
+                  "label": "It recorded the market value of every book"
+                },
+                {
+                  "id": "C",
+                  "label": "It established individual repair quotas"
+                },
+                {
+                  "id": "D",
+                  "label": "It helped locate a book that had lost its label"
+                }
+              ]
+            },
+            {
+              "type": "true_false_not_given",
+              "prompt": "The coordinator required a repair to be carried out whenever a book looked untidy.",
+              "instruction": "Choose TRUE if the statement agrees with the passage, FALSE if it contradicts the passage, or NOT GIVEN if the passage does not provide the information.",
+              "acceptedAnswers": [
+                "FALSE"
+              ],
+              "evidenceParagraph": "S3-C",
+              "evidenceQuote": "If the copy was still usable but looked untidy, the volunteers might leave it alone.",
+              "rationaleEn": "A usable book could be left alone despite looking untidy.",
+              "rationaleBn": "দেখতে অগোছালো হলেও ব্যবহারযোগ্য বইটি মেরামত না করেও রাখা যেত।"
+            },
+            {
+              "type": "short_answer",
+              "prompt": "What copies did inexperienced workers receive initially on which to practise? ______.",
+              "instruction": "Complete the answer using NO MORE THAN 2 WORDS from the passage.",
+              "acceptedAnswers": [
+                "discarded copies"
+              ],
+              "evidenceParagraph": "S3-D",
+              "evidenceQuote": "They received several discarded copies on which to practice",
+              "rationaleEn": "Beginners practiced on discarded copies, not books needed by readers.",
+              "rationaleBn": "নতুন স্বেচ্ছাসেবকেরা বাতিল করা কপিতে অনুশীলন করেছিল।",
+              "maxWords": 2
+            },
+            {
+              "type": "mcq_single",
+              "prompt": "According to the coordinator, why was an attractive-looking repaired cover insufficient to demonstrate success?",
+              "instruction": "Choose ONE correct answer.",
+              "acceptedAnswers": [
+                "B"
+              ],
+              "evidenceParagraph": "S3-D",
+              "evidenceQuote": "cosmetic improvements could sometimes interfere with the use of a book",
+              "rationaleEn": "A repair could look better yet make the book difficult to use.",
+              "rationaleBn": "বাইরের সৌন্দর্য বাড়লেও বই ব্যবহার করতে অসুবিধা হতে পারে।",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "It always required expensive materials"
+                },
+                {
+                  "id": "B",
+                  "label": "It might make the book harder to use"
+                },
+                {
+                  "id": "C",
+                  "label": "It did not prove that the book was old"
+                },
+                {
+                  "id": "D",
+                  "label": "Only professional bookbinders could make covers"
+                }
+              ]
+            },
+            {
+              "type": "true_false_not_given",
+              "prompt": "The workshop used feedback from returned items to rank volunteers by individual performance.",
+              "instruction": "Choose TRUE if the statement agrees with the passage, FALSE if it contradicts the passage, or NOT GIVEN if the passage does not provide the information.",
+              "acceptedAnswers": [
+                "FALSE"
+              ],
+              "evidenceParagraph": "S3-E",
+              "evidenceQuote": "The coordinator did not use these records to compare individual volunteers.",
+              "rationaleEn": "Records were used to evaluate methods, not rank individuals.",
+              "rationaleBn": "নথি দিয়ে স্বেচ্ছাসেবকদের তুলনা করা হয়নি; পদ্ধতি মূল্যায়ন করা হয়েছিল।"
+            },
+            {
+              "type": "mcq_single",
+              "prompt": "Which paragraph describes the introduction of a further inspection before repaired items leave?",
+              "instruction": "Choose the paragraph containing the information described.",
+              "acceptedAnswers": [
+                "F"
+              ],
+              "evidenceParagraph": "S3-F",
+              "evidenceQuote": "The coordinator introduced a separate checking stage after a waiting period.",
+              "rationaleEn": "Paragraph F explains the new checking stage.",
+              "rationaleBn": "F অনুচ্ছেদে অপেক্ষার পর অতিরিক্ত যাচাইয়ের ব্যবস্থা বর্ণিত হয়েছে।",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "S3-A"
+                },
+                {
+                  "id": "B",
+                  "label": "S3-B"
+                },
+                {
+                  "id": "C",
+                  "label": "S3-C"
+                },
+                {
+                  "id": "D",
+                  "label": "S3-D"
+                },
+                {
+                  "id": "E",
+                  "label": "S3-E"
+                },
+                {
+                  "id": "F",
+                  "label": "S3-F"
+                },
+                {
+                  "id": "G",
+                  "label": "S3-G"
+                },
+                {
+                  "id": "H",
+                  "label": "S3-H"
+                }
+              ],
+              "tag": "matching_information"
+            },
+            {
+              "type": "true_false_not_given",
+              "prompt": "Readers who attended demonstration sessions were allowed to leave private books for the volunteers to repair.",
+              "instruction": "Choose TRUE if the statement agrees with the passage, FALSE if it contradicts the passage, or NOT GIVEN if the passage does not provide the information.",
+              "acceptedAnswers": [
+                "FALSE"
+              ],
+              "evidenceParagraph": "S3-G",
+              "evidenceQuote": "visitors were not permitted to leave their own books in the workshop",
+              "rationaleEn": "The demonstration sessions did not include private repair services.",
+              "rationaleBn": "দর্শনার্থীদের ব্যক্তিগত বই রেখে যাওয়ার অনুমতি দেওয়া হয়নি।"
+            },
+            {
+              "type": "true_false_not_given",
+              "prompt": "A higher proportion of the visitors attended the demonstration sessions in summer than in winter.",
+              "instruction": "Choose TRUE if the statement agrees with the passage, FALSE if it contradicts the passage, or NOT GIVEN if the passage does not provide the information.",
+              "acceptedAnswers": [
+                "NOT GIVEN"
+              ],
+              "evidenceParagraph": "S3-G",
+              "evidenceQuote": "They decided to hold occasional demonstration sessions for members of the public instead.",
+              "rationaleEn": "Sessions are mentioned but no seasonal attendance information is supplied.",
+              "rationaleBn": "প্রদর্শনী সেশনের কথা আছে, কিন্তু ঋতুভেদে উপস্থিতির তথ্য নেই।"
+            },
+            {
+              "type": "short_answer",
+              "prompt": "Which previously unrecorded information prevented the team from reliably calculating financial savings? The ______ of removed books.",
+              "instruction": "Complete the answer using NO MORE THAN 1 WORD from the passage.",
+              "acceptedAnswers": [
+                "value"
+              ],
+              "evidenceParagraph": "S3-H",
+              "evidenceQuote": "the library had not recorded the value of books that it previously removed",
+              "rationaleEn": "The monetary value of previously removed books was unavailable.",
+              "rationaleBn": "আগে বাদ দেওয়া বইয়ের মূল্য নথিভুক্ত করা হয়নি বলে সঠিক সাশ্রয় হিসাব করা যায়নি।",
+              "maxWords": 1
+            },
+            {
+              "type": "mcq_single",
+              "prompt": "What did the annual review concentrate on?",
+              "instruction": "Choose ONE correct answer.",
+              "acceptedAnswers": [
+                "A"
+              ],
+              "evidenceParagraph": "S3-H",
+              "evidenceQuote": "whether the repaired books remained useful to readers and whether the process imposed an acceptable workload on the library",
+              "rationaleEn": "The review considered continued usefulness and manageable workload.",
+              "rationaleBn": "মেরামতকৃত বই পাঠকদের কাজে লাগছে কি না এবং কাজের চাপ গ্রহণযোগ্য কি না, তা পর্যালোচনা করা হয়েছিল।",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "Whether repairs remained useful without excessive demands on staff"
+                },
+                {
+                  "id": "B",
+                  "label": "How many volunteers had purchased their own tools"
+                },
+                {
+                  "id": "C",
+                  "label": "How many readers had taken a formal training course"
+                },
+                {
+                  "id": "D",
+                  "label": "The exact percentage of all donations that had been restored"
+                }
+              ]
+            },
+            {
+              "type": "mcq_single",
+              "prompt": "Which heading best fits the advice in paragraph S3-H?",
+              "instruction": "Choose the heading that best summarises the main idea.",
+              "acceptedAnswers": [
+                "D"
+              ],
+              "evidenceParagraph": "S3-H",
+              "evidenceQuote": "establish a realistic purpose before acquiring equipment or recruiting large numbers of volunteers",
+              "rationaleEn": "Plan the project’s purpose first, rather than beginning with equipment or recruitment.",
+              "rationaleBn": "সরঞ্জাম কেনা ও অনেক স্বেচ্ছাসেবক নিয়োগের আগে প্রকল্পের বাস্তবসম্মত উদ্দেশ্য নির্ধারণ করতে হবে।",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "Recruit as many people as possible before making plans"
+                },
+                {
+                  "id": "B",
+                  "label": "Measure the value of an item before considering whether it needs repair"
+                },
+                {
+                  "id": "C",
+                  "label": "Always accept repair requests from members of the public"
+                },
+                {
+                  "id": "D",
+                  "label": "Decide what the project should achieve before investing resources"
+                }
+              ],
+              "tag": "matching_heading"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "writing": {
+    "academic": {
+      "task1": {
+        "prompt": "The table below shows how residents of three fictional towns travelled to work in 2015 and 2025. Summarise the information by selecting and reporting the main features, and make comparisons where relevant. Write at least 150 words.",
+        "chart": {
+          "title": "Main mode of travel to work (illustrative survey data)",
+          "unit": "Percentage of respondents (%)",
+          "columns": [
+            "Riverton 2015",
+            "Riverton 2025",
+            "Hillford 2015",
+            "Hillford 2025",
+            "Seabrook 2015",
+            "Seabrook 2025"
+          ],
+          "rows": [
+            {
+              "label": "Private car",
+              "values": [
+                58,
+                45,
+                67,
+                61,
+                42,
+                32
+              ]
+            },
+            {
+              "label": "Public transport",
+              "values": [
+                22,
+                30,
+                18,
+                22,
+                34,
+                39
+              ]
+            },
+            {
+              "label": "Walking or cycling",
+              "values": [
+                17,
+                21,
+                12,
+                13,
+                21,
+                25
+              ]
+            },
+            {
+              "label": "Other",
+              "values": [
+                3,
+                4,
+                3,
+                4,
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        "checklist": [
+          "Provide an overview of the main changes across the towns.",
+          "Select and compare important figures rather than listing every number.",
+          "Report the percentage figures accurately; do not invent causes.",
+          "Use connected paragraphs and write at least 150 words."
+        ]
+      },
+      "task2": {
+        "prompt": "Some people believe that cities should spend more resources on improving public spaces, while others think that improving transport services should be the priority. Discuss both views and give your own opinion. Give reasons for your answer and include any relevant examples from your own knowledge or experience. Write at least 250 words.",
+        "checklist": [
+          "Address both views fairly and state your own position.",
+          "Develop reasons using relevant examples or explanations.",
+          "Organise ideas in connected paragraphs with a clear conclusion.",
+          "Write at least 250 words."
+        ]
+      }
+    },
+    "general_training": {
+      "task1": {
+        "prompt": "You recently joined a community centre and registered for an evening course. You now need to transfer to a different course because your circumstances have changed. Write a letter to the course coordinator. Write at least 150 words.",
+        "bullets": [
+          "Explain which course you are currently registered for.",
+          "Describe the change in your circumstances.",
+          "Ask about transferring to another course and any arrangements you need to make."
+        ],
+        "salutation": "Dear Sir or Madam,",
+        "checklist": [
+          "Explain the current registration clearly.",
+          "Describe the changed circumstances with sufficient detail.",
+          "Make a polite, specific request about the transfer.",
+          "Use an appropriate style for a coordinator and write at least 150 words."
+        ]
+      },
+      "task2": {
+        "prompt": "Some adults prefer to learn new skills in organised classes, while others prefer to learn independently. Discuss the advantages of both approaches and give your own opinion. Give reasons for your answer and include any relevant examples from your own knowledge or experience. Write at least 250 words.",
+        "checklist": [
+          "Discuss the advantages of organised classes.",
+          "Discuss the advantages of independent learning.",
+          "State an opinion and support it with relevant reasoning.",
+          "Use connected text and write at least 250 words."
+        ]
+      }
+    }
+  },
+  "speaking": {
+    "part1": {
+      "topics": [
+        {
+          "title": "Daily travel",
+          "questions": [
+            "How do you usually travel to places near your home?",
+            "What do you enjoy or dislike about your usual journey?",
+            "Do your travel habits change on weekends?",
+            "How has the way you travel changed in recent years?"
+          ]
+        },
+        {
+          "title": "Learning something new",
+          "questions": [
+            "What new skill would you like to learn?",
+            "Do you prefer learning alone or with other people?",
+            "What kinds of learning activities do you enjoy?",
+            "How do you find time for learning outside your usual responsibilities?"
+          ]
+        }
+      ]
+    },
+    "part2": {
+      "prompt": "Describe a public place in your area that you enjoy visiting.",
+      "bulletPoints": [
+        "where the place is",
+        "what you usually do there",
+        "how often you visit it",
+        "and explain why spending time there is enjoyable for you."
+      ],
+      "followUps": [
+        "Would you recommend this place to a visitor? Why?",
+        "Has the place changed since you first visited it?"
+      ]
+    },
+    "part3": {
+      "topic": "Public places and community life",
+      "questions": [
+        "Why are shared public spaces important in towns and cities?",
+        "How might the needs of younger and older people differ when public facilities are planned?",
+        "What responsibilities should local communities have in maintaining shared places?",
+        "Can improvements to public spaces benefit local businesses? How?",
+        "What factors should authorities consider when deciding where to invest in public facilities?",
+        "In what ways might public spaces change as technology becomes more important in daily life?"
+      ]
+    }
+  }
+}

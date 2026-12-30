@@ -1,0 +1,2408 @@
+{
+  "id": "mock-full-03",
+  "title": "Full Mock Test 03",
+  "theme": "Observation, ingenuity and everyday decisions",
+  "reading": {
+    "academic": {
+      "sections": [
+        {
+          "title": "Reading the darkness: a fictional observatory network",
+          "paragraphs": [
+            {
+              "label": "S1-A",
+              "text": "A small astronomy society in the imagined coastal region of Merrow wanted to protect its view of the night sky without treating every street lamp as an enemy. Observers had long noticed that a pale glow near the horizon could hide dim stars even when clouds were absent. Light that escapes from buildings and outdoor fittings can scatter in the atmosphere; the resulting brightness makes it difficult to distinguish a faint celestial object from its surroundings. Yet a photograph alone could not tell the society how much of the glow originated locally and how much arrived from settlements beyond the region. It therefore proposed a network of simple measuring stations rather than a campaign based on dramatic pictures."
+            },
+            {
+              "label": "S1-B",
+              "text": "The project was designed around four sites: an inland hill, a harbour wall, a farmland boundary and the roof of a town library. Identical instruments pointed upward and logged sky brightness at fixed intervals. Installation crews first compared all four instruments on the same roof for seven evenings, an exercise that exposed small differences between their readings even when they faced the same sky. Instead of discarding the instruments, engineers established a correction for each one. After deployment the crews repeated these comparisons whenever a device was replaced. This procedure was deliberately time consuming; a difference attributable to equipment would otherwise have been mistaken for a difference between locations."
+            },
+            {
+              "label": "S1-C",
+              "text": "A second challenge involved the condition of the sky itself. A bright Moon can make a dark site appear relatively poor, while clouds may alter the distribution of light above a settlement. The society therefore asked volunteers to keep a record of visible cloud cover and to note when rain or mist obscured the station. The resulting observations did not replace the instrument readings. They gave analysts a means of excluding nights that were unsuitable for comparisons. Initially the team retained only moonless, clear intervals for its central analysis. Data from other intervals were preserved separately because they might later help researchers understand how changing weather influences measurements."
+            },
+            {
+              "label": "S1-D",
+              "text": "The harbour station produced the greatest surprise. Its evening measurements were often bright, but the sky became noticeably darker shortly after a nearby freight terminal finished its loading operations. During an agreed trial, the terminal adjusted the direction of some fittings so that they illuminated the working surface instead of the sky. Workers retained the same operating hours and judged the redesigned lighting adequate for their tasks. The society observed a reduction in measured brightness at the harbour site during comparable clear intervals. It did not detect a similar change on the inland hill. Researchers consequently described the change as a local effect rather than proof that the entire region had become darker."
+            },
+            {
+              "label": "S1-E",
+              "text": "The project also invited secondary school students to collect independent observations. They used star charts showing a particular part of the sky and marked the dimmest star they could see without optical assistance. The task was easy to teach, but students varied in their experience of looking at stars, and some conducted their observations shortly after viewing bright screens. Rather than combining such reports automatically with the instrument data, the researchers used them to investigate what people might actually notice. The exercise revealed a useful distinction: a change recorded by a sensitive detector may remain imperceptible to somebody who has not yet adjusted to darkness. The converse was not tested."
+            },
+            {
+              "label": "S1-F",
+              "text": "When the society presented its findings, a district official wanted to publish a single ranking of the four sites. The researchers objected. The rankings would depend on the times selected: a place that performed poorly early in the evening could be quite different after businesses closed. Further, their upward-facing instruments did not measure the brightness of every direction across the sky. A person at an otherwise dark site might still be unable to see an object close to a bright horizon. The team proposed publishing weekly summary plots instead, with the location, period and filtering rules displayed beside every plot. Residents could then compare patterns without being invited to interpret a ranking as a permanent property of a site."
+            },
+            {
+              "label": "S1-G",
+              "text": "The Merrow example was not a finished demonstration of the best way to manage lighting, but it showed the value of making a question measurable before arguing about the answer. Its most convincing result came from a trial in which both the intervention and the criterion for comparison had been agreed in advance. Future work might examine light arriving from outside the region and the effects of the redesigned fittings on electricity consumption. Neither was assessed in the initial trial. For the moment, the society could offer evidence of how one organisation had changed the light reaching one monitoring site, and a repeatable procedure with which other organisations could test their own changes."
+            }
+          ],
+          "questions": [
+            {
+              "type": "true_false_not_given",
+              "prompt": "The astronomy society could identify the relative contributions of local and distant lighting from photographs alone.",
+              "instruction": "Do the statements agree with the information in the text?",
+              "acceptedAnswers": [
+                "FALSE"
+              ],
+              "evidenceParagraph": "S1-A",
+              "evidenceQuote": "a photograph alone could not tell the society how much of the glow originated locally",
+              "rationaleEn": "Photographs did not isolate the origin of skyglow.",
+              "rationaleBn": "ছবি থেকে স্থানীয় ও দূরবর্তী আলোর অবদান আলাদা করে জানা সম্ভব হয়নি।",
+              "options": [
+                {
+                  "id": "TRUE",
+                  "label": "TRUE"
+                },
+                {
+                  "id": "FALSE",
+                  "label": "FALSE"
+                },
+                {
+                  "id": "NOT GIVEN",
+                  "label": "NOT GIVEN"
+                }
+              ],
+              "tag": "true_false_not_given"
+            },
+            {
+              "type": "true_false_not_given",
+              "prompt": "The instruments were compared at a single location before deployment.",
+              "instruction": "Do the statements agree with the information in the text?",
+              "acceptedAnswers": [
+                "TRUE"
+              ],
+              "evidenceParagraph": "S1-B",
+              "evidenceQuote": "compared all four instruments on the same roof for seven evenings",
+              "rationaleEn": "All four operated together before being installed at separate sites.",
+              "rationaleBn": "ভিন্ন স্থানে বসানোর আগে চারটি যন্ত্র একই ছাদে তুলনা করা হয়েছিল।",
+              "options": [
+                {
+                  "id": "TRUE",
+                  "label": "TRUE"
+                },
+                {
+                  "id": "FALSE",
+                  "label": "FALSE"
+                },
+                {
+                  "id": "NOT GIVEN",
+                  "label": "NOT GIVEN"
+                }
+              ],
+              "tag": "true_false_not_given"
+            },
+            {
+              "type": "true_false_not_given",
+              "prompt": "Measurements taken while the Moon was bright were destroyed.",
+              "instruction": "Do the statements agree with the information in the text?",
+              "acceptedAnswers": [
+                "FALSE"
+              ],
+              "evidenceParagraph": "S1-C",
+              "evidenceQuote": "Data from other intervals were preserved separately",
+              "rationaleEn": "Unsuitable measurements were retained, not deleted.",
+              "rationaleBn": "তুলনার অনুপযোগী সময়ের তথ্য ফেলে না দিয়ে আলাদা রাখা হয়েছিল।",
+              "options": [
+                {
+                  "id": "TRUE",
+                  "label": "TRUE"
+                },
+                {
+                  "id": "FALSE",
+                  "label": "FALSE"
+                },
+                {
+                  "id": "NOT GIVEN",
+                  "label": "NOT GIVEN"
+                }
+              ],
+              "tag": "true_false_not_given"
+            },
+            {
+              "type": "true_false_not_given",
+              "prompt": "The freight terminal made fewer loading journeys after it redirected its lights.",
+              "instruction": "Do the statements agree with the information in the text?",
+              "acceptedAnswers": [
+                "NOT GIVEN"
+              ],
+              "evidenceParagraph": "S1-D",
+              "evidenceQuote": "Workers retained the same operating hours",
+              "rationaleEn": "The passage specifies hours, not numbers of journeys.",
+              "rationaleBn": "কর্মঘণ্টা অপরিবর্তিত ছিল বলা হয়েছে; যাত্রার সংখ্যা বলা হয়নি।",
+              "options": [
+                {
+                  "id": "TRUE",
+                  "label": "TRUE"
+                },
+                {
+                  "id": "FALSE",
+                  "label": "FALSE"
+                },
+                {
+                  "id": "NOT GIVEN",
+                  "label": "NOT GIVEN"
+                }
+              ],
+              "tag": "true_false_not_given"
+            },
+            {
+              "type": "true_false_not_given",
+              "prompt": "The inland site showed the same detected change as the harbour site.",
+              "instruction": "Do the statements agree with the information in the text?",
+              "acceptedAnswers": [
+                "FALSE"
+              ],
+              "evidenceParagraph": "S1-D",
+              "evidenceQuote": "It did not detect a similar change on the inland hill",
+              "rationaleEn": "The inland result was different.",
+              "rationaleBn": "অভ্যন্তরীণ পাহাড়ের স্থানে অনুরূপ পরিবর্তন ধরা পড়েনি।",
+              "options": [
+                {
+                  "id": "TRUE",
+                  "label": "TRUE"
+                },
+                {
+                  "id": "FALSE",
+                  "label": "FALSE"
+                },
+                {
+                  "id": "NOT GIVEN",
+                  "label": "NOT GIVEN"
+                }
+              ],
+              "tag": "true_false_not_given"
+            },
+            {
+              "type": "short_answer",
+              "prompt": "Volunteers recorded the amount of visible ______ to help analysts judge the observations.",
+              "instruction": "Choose NO MORE THAN 2 WORDS from the passage for each answer.",
+              "acceptedAnswers": [
+                "cloud cover"
+              ],
+              "evidenceParagraph": "S1-C",
+              "evidenceQuote": "keep a record of visible cloud cover",
+              "rationaleEn": "Volunteers noted cloud cover.",
+              "rationaleBn": "স্বেচ্ছাসেবকেরা দৃশ্যমান মেঘের আচ্ছাদন লিখে রাখতেন।",
+              "maxWords": 2,
+              "tag": "completion"
+            },
+            {
+              "type": "short_answer",
+              "prompt": "The terminal reoriented its fittings to direct light towards the ______.",
+              "instruction": "Choose NO MORE THAN 2 WORDS from the passage for each answer.",
+              "acceptedAnswers": [
+                "working surface"
+              ],
+              "evidenceParagraph": "S1-D",
+              "evidenceQuote": "illuminated the working surface instead of the sky",
+              "rationaleEn": "Light was aimed at the working surface.",
+              "rationaleBn": "আকাশের বদলে কাজের পৃষ্ঠে আলো ফেলা হয়েছিল।",
+              "maxWords": 2,
+              "tag": "completion"
+            },
+            {
+              "type": "short_answer",
+              "prompt": "The pupils identified stars with the assistance of ______.",
+              "instruction": "Choose NO MORE THAN 2 WORDS from the passage for each answer.",
+              "acceptedAnswers": [
+                "star charts"
+              ],
+              "evidenceParagraph": "S1-E",
+              "evidenceQuote": "They used star charts showing a particular part of the sky",
+              "rationaleEn": "Students used charts, not optical instruments.",
+              "rationaleBn": "শিক্ষার্থীরা তারা শনাক্ত করতে তারার চার্ট ব্যবহার করেছিল।",
+              "maxWords": 2,
+              "tag": "completion"
+            },
+            {
+              "type": "short_answer",
+              "prompt": "The team recommended ______ to communicate changes over time rather than a fixed ranking.",
+              "instruction": "Choose NO MORE THAN 3 WORDS from the passage for each answer.",
+              "acceptedAnswers": [
+                "weekly summary plots"
+              ],
+              "evidenceParagraph": "S1-F",
+              "evidenceQuote": "publishing weekly summary plots instead",
+              "rationaleEn": "The suggested displays were weekly summary plots.",
+              "rationaleBn": "স্থায়ী র‍্যাঙ্কিংয়ের পরিবর্তে সাপ্তাহিক সারসংক্ষেপ গ্রাফ প্রস্তাব করা হয়েছিল।",
+              "maxWords": 3,
+              "tag": "completion"
+            },
+            {
+              "type": "mcq_single",
+              "prompt": "What was the purpose of testing all the instruments together?",
+              "instruction": "Choose the correct answer.",
+              "acceptedAnswers": [
+                "C"
+              ],
+              "evidenceParagraph": "S1-B",
+              "evidenceQuote": "a difference attributable to equipment would otherwise have been mistaken for a difference between locations",
+              "rationaleEn": "The comparison distinguished instrument bias from location effects.",
+              "rationaleBn": "যন্ত্রের নিজস্ব পার্থক্য যাতে স্থানগত পার্থক্য হিসেবে গণ্য না হয়, সেটিই উদ্দেশ্য।",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "To choose the brightest monitoring location"
+                },
+                {
+                  "id": "B",
+                  "label": "To prove that weather could be ignored"
+                },
+                {
+                  "id": "C",
+                  "label": "To correct for variation between the instruments"
+                },
+                {
+                  "id": "D",
+                  "label": "To find an instrument able to measure every direction"
+                }
+              ],
+              "tag": "multiple_choice"
+            },
+            {
+              "type": "mcq_single",
+              "prompt": "How did the researchers use students’ reports?",
+              "instruction": "Choose the correct answer.",
+              "acceptedAnswers": [
+                "B"
+              ],
+              "evidenceParagraph": "S1-E",
+              "evidenceQuote": "used them to investigate what people might actually notice",
+              "rationaleEn": "Reports examined human perception separately from measurements.",
+              "rationaleBn": "যন্ত্রের ফলাফলের সঙ্গে না মিশিয়ে মানুষের উপলব্ধি বোঝার জন্য প্রতিবেদন ব্যবহৃত হয়েছে।",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "As direct replacements for sensor readings"
+                },
+                {
+                  "id": "B",
+                  "label": "To explore observers’ experience of the sky"
+                },
+                {
+                  "id": "C",
+                  "label": "To select replacement measuring instruments"
+                },
+                {
+                  "id": "D",
+                  "label": "To establish a permanent ranking of sites"
+                }
+              ],
+              "tag": "multiple_choice"
+            },
+            {
+              "type": "mcq_single",
+              "prompt": "Why did the researchers resist providing the district with one site ranking?",
+              "instruction": "Choose the correct answer.",
+              "acceptedAnswers": [
+                "D"
+              ],
+              "evidenceParagraph": "S1-F",
+              "evidenceQuote": "The rankings would depend on the times selected",
+              "rationaleEn": "Ranking changes with chosen intervals and viewing direction.",
+              "rationaleBn": "সময়ের ওপর র‍্যাঙ্কিং নির্ভরশীল ছিল; সব দিকও মাপা হয়নি।",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "All four sites had identical brightness"
+                },
+                {
+                  "id": "B",
+                  "label": "They had not installed the library instrument"
+                },
+                {
+                  "id": "C",
+                  "label": "The official wanted to destroy all measurement records"
+                },
+                {
+                  "id": "D",
+                  "label": "A ranking could conceal variation across conditions"
+                }
+              ],
+              "tag": "multiple_choice"
+            },
+            {
+              "type": "mcq_single",
+              "prompt": "Which conclusion is justified by the initial study?",
+              "instruction": "Choose the correct answer.",
+              "acceptedAnswers": [
+                "A"
+              ],
+              "evidenceParagraph": "S1-G",
+              "evidenceQuote": "one organisation had changed the light reaching one monitoring site",
+              "rationaleEn": "It established a local result, not a region-wide improvement.",
+              "rationaleBn": "একটি সংস্থার পরিবর্তনে একটি পর্যবেক্ষণস্থলে প্রভাবের প্রমাণ পাওয়া গেছে; গোটা অঞ্চলের নয়।",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "A local lighting intervention changed measured brightness"
+                },
+                {
+                  "id": "B",
+                  "label": "Electricity consumption fell throughout the district"
+                },
+                {
+                  "id": "C",
+                  "label": "All distant light sources had been eliminated"
+                },
+                {
+                  "id": "D",
+                  "label": "The team measured the effect on every astronomical object"
+                }
+              ],
+              "tag": "multiple_choice"
+            }
+          ]
+        },
+        {
+          "title": "Saving heat for another hour: an imagined community energy trial",
+          "paragraphs": [
+            {
+              "label": "S2-A",
+              "text": "In the fictional village of Alder Mere, a community committee installed a small array of solar panels on the roof of a public building. The building contained a daytime study area as well as rooms used for evening activities. Although the panels supplied electricity during many afternoons, the building required most of its heating when the sun was lower or had already disappeared. A proposal to add more panels did not resolve this mismatch. The committee instead commissioned a trial in which part of the electricity available during daylight would be used to heat water that could then warm the meeting rooms after sunset. The objective was to move useful thermal energy from one time of day to another, not to create an additional source of energy."
+            },
+            {
+              "label": "S2-B",
+              "text": "Selecting what would store the heat became the first major engineering decision. One supplier demonstrated a container of special material intended to retain a large quantity of energy over a narrow temperature range. A second supplier proposed ordinary water in an insulated tank. The first design occupied less space, which appealed to the building manager, but specialist maintenance would have required visits from a distant technician. The committee chose water because local engineers already serviced comparable equipment. It accepted the bulkier installation in return for predictable maintenance. The decision was practical rather than a verdict on the physical merits of the alternative material."
+            },
+            {
+              "label": "S2-C",
+              "text": "The installation team discovered a problem during its initial trial. The sensors recorded the water temperature, but they did not say whether heat was reaching the occupied rooms at useful times. A technician could therefore make the display look impressive merely by leaving the circulation pump switched off; the tank remained hot while the people remained cold. To prevent that misleading result, the committee required meters on the room-side circuit as well. These recorded the heat delivered to the building rather than the energy merely present in storage. The extra meters added expense, but they allowed the committee to ask about the service provided instead of admiring the temperature of an isolated container."
+            },
+            {
+              "label": "S2-D",
+              "text": "Before the trial, some members believed the solar panels would lead automatically to savings on every day that they generated electricity. The analysts compared two groups of suitably similar evenings, distinguishing nights on which the tank supplied heat from nights that relied on the original system. In the imagined data, electricity purchases during the most expensive hours were lower on the storage nights. However, the total purchased electricity over a full day did not always decline. On several mild days the tank was heated despite the fact that the rooms needed very little warmth later. The early expectation had been too simple: shifting consumption to a cheaper or more convenient time was not synonymous with reducing all consumption."
+            },
+            {
+              "label": "S2-E",
+              "text": "Once this difference was understood, different members of the committee began talking past one another. The treasurer wanted to reduce the amount paid to suppliers, while a group of volunteers argued that the system should be judged by the proportion of solar-generated electricity used on site. A third group was primarily concerned with the comfort of people attending winter meetings. It was possible for small changes in operating rules to improve one measure without improving another. The committee therefore agreed to report the three outcomes separately. It refused to choose a single target after seeing the data because that might favour whichever outcome happened to look best."
+            },
+            {
+              "label": "S2-F",
+              "text": "The engineers later introduced a schedule that connected the tank's operating decisions to the meeting-room booking calendar. Rather than heating the water every bright afternoon, the system took account of whether the building was actually expected to be used in the evening. It also held back some storage capacity when a further burst of sunlight was forecast for late afternoon. For the trial, the project team checked the forecast against a local weather log at the end of each day and recorded every decision made by the controller. The additional records were intended to distinguish inaccurate forecasting from an error in the rules used to decide when to store heat."
+            },
+            {
+              "label": "S2-G",
+              "text": "A useful lesson from this imagined case is that energy storage may solve a timing problem without being the ideal response to every building. The existing insulation was retained throughout the trial so that the analysts could compare like with like. Installing improved insulation in the future might reduce the need for stored heat, but it would also change the conditions under which the equipment had been selected. The village did not have enough information to recommend tanks to all other building managers. It did have a better way of asking which problem it wanted to solve and whether the equipment actually addressed it."
+            }
+          ],
+          "questions": [
+            {
+              "type": "mcq_single",
+              "prompt": "Choose the most suitable heading for paragraph S2-A.",
+              "instruction": "Choose the most suitable heading. Each heading may be used once.",
+              "acceptedAnswers": [
+                "D"
+              ],
+              "evidenceParagraph": "S2-A",
+              "evidenceQuote": "most of its heating when the sun was lower or had already disappeared",
+              "rationaleEn": "The paragraph identifies a timing mismatch and a storage design response.",
+              "rationaleBn": "এই অনুচ্ছেদে সূর্যের আলো ও তাপের প্রয়োজনের সময়ের অমিল এবং সমাধান বর্ণনা করা হয়েছে।",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "A limitation revealed by the installation trial"
+                },
+                {
+                  "id": "B",
+                  "label": "A new system for checking the timing of demand"
+                },
+                {
+                  "id": "C",
+                  "label": "A disagreement about what should count as success"
+                },
+                {
+                  "id": "D",
+                  "label": "A design response to a mismatch between generation and need"
+                },
+                {
+                  "id": "E",
+                  "label": "A comparison that overturns an early assumption"
+                },
+                {
+                  "id": "F",
+                  "label": "A plan to collect data on construction delays"
+                },
+                {
+                  "id": "G",
+                  "label": "The choice of a storage medium"
+                }
+              ],
+              "tag": "matching_headings"
+            },
+            {
+              "type": "mcq_single",
+              "prompt": "Choose the most suitable heading for paragraph S2-B.",
+              "instruction": "Choose the most suitable heading. Each heading may be used once.",
+              "acceptedAnswers": [
+                "G"
+              ],
+              "evidenceParagraph": "S2-B",
+              "evidenceQuote": "The committee chose water because local engineers already serviced comparable equipment",
+              "rationaleEn": "The focus is selection of water versus an alternative medium.",
+              "rationaleBn": "পানি ও অন্য উপাদানের মধ্যে সংরক্ষণ মাধ্যম নির্বাচনই মূল বিষয়।",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "A limitation revealed by the installation trial"
+                },
+                {
+                  "id": "B",
+                  "label": "A new system for checking the timing of demand"
+                },
+                {
+                  "id": "C",
+                  "label": "A disagreement about what should count as success"
+                },
+                {
+                  "id": "D",
+                  "label": "A design response to a mismatch between generation and need"
+                },
+                {
+                  "id": "E",
+                  "label": "A comparison that overturns an early assumption"
+                },
+                {
+                  "id": "F",
+                  "label": "A plan to collect data on construction delays"
+                },
+                {
+                  "id": "G",
+                  "label": "The choice of a storage medium"
+                }
+              ],
+              "tag": "matching_headings"
+            },
+            {
+              "type": "mcq_single",
+              "prompt": "Choose the most suitable heading for paragraph S2-C.",
+              "instruction": "Choose the most suitable heading. Each heading may be used once.",
+              "acceptedAnswers": [
+                "A"
+              ],
+              "evidenceParagraph": "S2-C",
+              "evidenceQuote": "The installation team discovered a problem during its initial trial",
+              "rationaleEn": "The initial test revealed that tank temperature did not prove useful heat delivery.",
+              "rationaleBn": "প্রাথমিক পরীক্ষায় বোঝা যায় ট্যাংক গরম থাকাই কক্ষ গরম হওয়ার প্রমাণ নয়।",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "A limitation revealed by the installation trial"
+                },
+                {
+                  "id": "B",
+                  "label": "A new system for checking the timing of demand"
+                },
+                {
+                  "id": "C",
+                  "label": "A disagreement about what should count as success"
+                },
+                {
+                  "id": "D",
+                  "label": "A design response to a mismatch between generation and need"
+                },
+                {
+                  "id": "E",
+                  "label": "A comparison that overturns an early assumption"
+                },
+                {
+                  "id": "F",
+                  "label": "A plan to collect data on construction delays"
+                },
+                {
+                  "id": "G",
+                  "label": "The choice of a storage medium"
+                }
+              ],
+              "tag": "matching_headings"
+            },
+            {
+              "type": "mcq_single",
+              "prompt": "Choose the most suitable heading for paragraph S2-D.",
+              "instruction": "Choose the most suitable heading. Each heading may be used once.",
+              "acceptedAnswers": [
+                "E"
+              ],
+              "evidenceParagraph": "S2-D",
+              "evidenceQuote": "The early expectation had been too simple",
+              "rationaleEn": "The comparison contradicted the expectation that total consumption would always fall.",
+              "rationaleBn": "পরীক্ষার তুলনায় সবসময় মোট বিদ্যুৎ ব্যবহার কমবে—এই ধারণা ভুল প্রমাণিত হয়েছে।",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "A limitation revealed by the installation trial"
+                },
+                {
+                  "id": "B",
+                  "label": "A new system for checking the timing of demand"
+                },
+                {
+                  "id": "C",
+                  "label": "A disagreement about what should count as success"
+                },
+                {
+                  "id": "D",
+                  "label": "A design response to a mismatch between generation and need"
+                },
+                {
+                  "id": "E",
+                  "label": "A comparison that overturns an early assumption"
+                },
+                {
+                  "id": "F",
+                  "label": "A plan to collect data on construction delays"
+                },
+                {
+                  "id": "G",
+                  "label": "The choice of a storage medium"
+                }
+              ],
+              "tag": "matching_headings"
+            },
+            {
+              "type": "mcq_single",
+              "prompt": "Choose the most suitable heading for paragraph S2-E.",
+              "instruction": "Choose the most suitable heading. Each heading may be used once.",
+              "acceptedAnswers": [
+                "C"
+              ],
+              "evidenceParagraph": "S2-E",
+              "evidenceQuote": "The committee therefore agreed to report the three outcomes separately",
+              "rationaleEn": "Members disagreed about which measure constituted success.",
+              "rationaleBn": "সাফল্য নির্ধারণে ভিন্ন মাপকাঠি নিয়ে মতভেদ ছিল।",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "A limitation revealed by the installation trial"
+                },
+                {
+                  "id": "B",
+                  "label": "A new system for checking the timing of demand"
+                },
+                {
+                  "id": "C",
+                  "label": "A disagreement about what should count as success"
+                },
+                {
+                  "id": "D",
+                  "label": "A design response to a mismatch between generation and need"
+                },
+                {
+                  "id": "E",
+                  "label": "A comparison that overturns an early assumption"
+                },
+                {
+                  "id": "F",
+                  "label": "A plan to collect data on construction delays"
+                },
+                {
+                  "id": "G",
+                  "label": "The choice of a storage medium"
+                }
+              ],
+              "tag": "matching_headings"
+            },
+            {
+              "type": "short_answer",
+              "prompt": "The tank installed in the trial was heated with electricity obtained from ______.",
+              "instruction": "Choose NO MORE THAN 2 WORDS from the passage for each answer.",
+              "acceptedAnswers": [
+                "solar panels"
+              ],
+              "evidenceParagraph": "S2-A",
+              "evidenceQuote": "solar panels on the roof of a public building",
+              "rationaleEn": "Daylight electricity came from the solar panels.",
+              "rationaleBn": "দিনের বেলায় সৌর প্যানেল থেকে বিদ্যুৎ পাওয়া যেত।",
+              "maxWords": 2,
+              "tag": "completion"
+            },
+            {
+              "type": "short_answer",
+              "prompt": "One way that a technician could falsely keep the tank temperature high was by turning off the ______.",
+              "instruction": "Choose NO MORE THAN 2 WORDS from the passage for each answer.",
+              "acceptedAnswers": [
+                "circulation pump"
+              ],
+              "evidenceParagraph": "S2-C",
+              "evidenceQuote": "leaving the circulation pump switched off",
+              "rationaleEn": "Stopping circulation left heat in the tank.",
+              "rationaleBn": "পাম্প বন্ধ রাখলে ট্যাংকে তাপ থেকে যেত।",
+              "maxWords": 2,
+              "tag": "completion"
+            },
+            {
+              "type": "short_answer",
+              "prompt": "Additional meters were installed on the ______.",
+              "instruction": "Choose NO MORE THAN 2 WORDS from the passage for each answer.",
+              "acceptedAnswers": [
+                "room-side circuit"
+              ],
+              "evidenceParagraph": "S2-C",
+              "evidenceQuote": "required meters on the room-side circuit",
+              "rationaleEn": "The circuit measured delivered heat.",
+              "rationaleBn": "কক্ষে পৌঁছানো তাপ মাপতে রুম-সাইড সার্কিটে মিটার বসানো হয়।",
+              "maxWords": 2,
+              "tag": "completion"
+            },
+            {
+              "type": "short_answer",
+              "prompt": "The engineers linked storage decisions to the ______ for the rooms.",
+              "instruction": "Choose NO MORE THAN 2 WORDS from the passage for each answer.",
+              "acceptedAnswers": [
+                "booking calendar"
+              ],
+              "evidenceParagraph": "S2-F",
+              "evidenceQuote": "meeting-room booking calendar",
+              "rationaleEn": "Bookings indicated expected use.",
+              "rationaleBn": "বুকিং ক্যালেন্ডার থেকে কক্ষ ব্যবহারের সময় জানা যেত।",
+              "maxWords": 2,
+              "tag": "completion"
+            },
+            {
+              "type": "short_answer",
+              "prompt": "Forecast accuracy was checked using a ______.",
+              "instruction": "Choose NO MORE THAN 3 WORDS from the passage for each answer.",
+              "acceptedAnswers": [
+                "local weather log"
+              ],
+              "evidenceParagraph": "S2-F",
+              "evidenceQuote": "checked the forecast against a local weather log",
+              "rationaleEn": "The weather log supplied the comparison.",
+              "rationaleBn": "স্থানীয় আবহাওয়ার নথির সঙ্গে পূর্বাভাস মিলিয়ে দেখা হতো।",
+              "maxWords": 3,
+              "tag": "completion"
+            },
+            {
+              "type": "true_false_not_given",
+              "prompt": "The storage nights always involved a reduction in total electricity purchased across the day.",
+              "instruction": "Do the statements agree with the information in the text?",
+              "acceptedAnswers": [
+                "FALSE"
+              ],
+              "evidenceParagraph": "S2-D",
+              "evidenceQuote": "the total purchased electricity over a full day did not always decline",
+              "rationaleEn": "Reduced purchases in expensive periods did not guarantee a daily reduction.",
+              "rationaleBn": "ব্যয়বহুল সময়ে কেনা বিদ্যুৎ কমলেও দৈনিক মোট কেনা বিদ্যুৎ সবসময় কমেনি।",
+              "options": [
+                {
+                  "id": "TRUE",
+                  "label": "TRUE"
+                },
+                {
+                  "id": "FALSE",
+                  "label": "FALSE"
+                },
+                {
+                  "id": "NOT GIVEN",
+                  "label": "NOT GIVEN"
+                }
+              ],
+              "tag": "true_false_not_given"
+            },
+            {
+              "type": "true_false_not_given",
+              "prompt": "The trial recorded every controller decision.",
+              "instruction": "Do the statements agree with the information in the text?",
+              "acceptedAnswers": [
+                "TRUE"
+              ],
+              "evidenceParagraph": "S2-F",
+              "evidenceQuote": "recorded every decision made by the controller",
+              "rationaleEn": "All decisions were recorded.",
+              "rationaleBn": "নিয়ন্ত্রকের প্রতিটি সিদ্ধান্ত নথিভুক্ত করা হয়েছিল।",
+              "options": [
+                {
+                  "id": "TRUE",
+                  "label": "TRUE"
+                },
+                {
+                  "id": "FALSE",
+                  "label": "FALSE"
+                },
+                {
+                  "id": "NOT GIVEN",
+                  "label": "NOT GIVEN"
+                }
+              ],
+              "tag": "true_false_not_given"
+            },
+            {
+              "type": "mcq_single",
+              "prompt": "Why was the existing insulation left unchanged?",
+              "instruction": "Choose the correct answer.",
+              "acceptedAnswers": [
+                "B"
+              ],
+              "evidenceParagraph": "S2-G",
+              "evidenceQuote": "so that the analysts could compare like with like",
+              "rationaleEn": "Keeping insulation constant supported a fair comparison.",
+              "rationaleBn": "একই পরিস্থিতিতে ফলাফল তুলনা করতে ইনসুলেশন অপরিবর্তিত রাখা হয়েছিল।",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "The village had already proved it needed no improvement"
+                },
+                {
+                  "id": "B",
+                  "label": "A consistent building condition was needed for comparison"
+                },
+                {
+                  "id": "C",
+                  "label": "Water could not be stored in an insulated building"
+                },
+                {
+                  "id": "D",
+                  "label": "The installation team was prohibited from measuring heat"
+                }
+              ],
+              "tag": "multiple_choice"
+            }
+          ]
+        },
+        {
+          "title": "Can a craft be explained without being demonstrated? A fictional study of weaving lessons",
+          "paragraphs": [
+            {
+              "label": "S3-A",
+              "text": "When experienced makers describe the skills that distinguish their work, they often mention a sensation they cannot readily put into words. This is not merely a puzzle for philosophers. Institutions that train new craft workers must decide what to preserve in written instructions, what to film and what must be taught through supervised practice. Imagine a weaving school whose teachers believe that senior workers ought to leave a useful record for future learners. The school once responded by creating a collection of detailed illustrations. These allowed beginners to recognise the shape of a finished pattern, but the illustrations did not record the small decisions involved in making it. The distinction matters: knowing what an object ought to look like is not the same as knowing how to produce it."
+            },
+            {
+              "label": "S3-B",
+              "text": "The school ran an imagined workshop involving three groups of equally inexperienced adults. One group received a booklet explaining how to work a simple decorative band. Another watched a recording showing a tutor making the band, and the third worked beside a tutor who could make short comments while the learner practised. All groups used the same materials and had the same amount of practice time. The organisers avoided using a famous artist as the tutor because they feared participants might rate the product according to the artist's reputation rather than the quality of the work. They asked independent assessors to examine anonymous samples at the end of the session."
+            },
+            {
+              "label": "S3-C",
+              "text": "When the samples were examined, the booklet group proved particularly good at identifying the places where the pattern changed. Most of its members could explain the sequence of colours in the band, even if the textile they had produced was uneven. The video group generally managed to adopt the expected movements more quickly. Learners who had practised beside the tutor were especially successful at correcting loose sections as they arose. The differences suggested that the three methods had not simply taught the same knowledge at different speeds. Each method appeared more effective at communicating a different aspect of the task, although the organisers did not attempt to rank all possible teaching methods."
+            },
+            {
+              "label": "S3-D",
+              "text": "Some of the most revealing observations emerged when learners were asked to repeat the activity with a different material. The new yarn felt less familiar and the learners could not rely on exactly the same movements. Several who had initially made neat bands struggled when a small irregularity appeared. Others produced less polished work at first but recovered quickly when the material changed. The assessors called this quality adaptability, and argued that a programme designed only to reproduce one sample might fail to develop it. To find out whether the training had produced long-term improvements in adaptability, it would be necessary to follow the learners over a considerably longer period. No such follow-up had yet been undertaken."
+            },
+            {
+              "label": "S3-E",
+              "text": "The director initially suggested that the school should replace the booklet with a larger collection of videos. I find that conclusion unpersuasive. The booklet was not primarily a defective version of the video: it offered a convenient means of locating a formal instruction, whereas returning to a particular movement in a recording could be awkward. Conversely, a learner wanting to see how a hand changed its position might benefit from moving images. We should not measure the usefulness of written explanations exclusively by how closely they imitate practical demonstrations. A record that can be consulted while carrying out the task may perform a valuable role even if the learner needs personal supervision elsewhere."
+            },
+            {
+              "label": "S3-F",
+              "text": "The question becomes more difficult when the aim is to make an archive rather than to help a beginner finish a small project. An experienced worker may change a technique in response to differences between batches of material. If an archive contains only the easiest successful example, it can give future learners the mistaken impression that every process is stable. The school therefore began collecting contrasting examples, including short descriptions of what went wrong and how the maker recognised the problem. Each recording was accompanied by the maker's explanation of why a choice was made. The archive was meant to document variation in decisions rather than prescribe one permanent correct procedure. At that stage it remained restricted to the school."
+            },
+            {
+              "label": "S3-G",
+              "text": "My preference is for a teaching programme that combines complementary resources and regards the learner's response as central to the next decision. A tutor who can notice when someone is struggling has an advantage that a fixed resource does not offer. Nevertheless, the expense of individual supervision cannot be ignored, and a combination of well-designed written and filmed records may release tutors to deal with the problems that demand their largest contribution. This is a proposal worth testing rather than an established universal prescription. We should compare how learners work when conditions alter, instead of assuming that success in copying a familiar example demonstrates mastery. Whether the same approach would work in craft schools with different resources is still an open question."
+            }
+          ],
+          "questions": [
+            {
+              "type": "yes_no_not_given",
+              "prompt": "The writer regards identifying the appearance of a completed object as equivalent to acquiring the skill required to make it.",
+              "instruction": "Do the statements agree with the views of the writer?",
+              "acceptedAnswers": [
+                "NO"
+              ],
+              "evidenceParagraph": "S3-A",
+              "evidenceQuote": "knowing what an object ought to look like is not the same as knowing how to produce it",
+              "rationaleEn": "The writer explicitly distinguishes the two kinds of understanding.",
+              "rationaleBn": "লেখক তৈরি জিনিসের আকৃতি জানা ও তৈরির দক্ষতার মধ্যে স্পষ্ট পার্থক্য করেছেন।",
+              "options": [
+                {
+                  "id": "YES",
+                  "label": "YES"
+                },
+                {
+                  "id": "NO",
+                  "label": "NO"
+                },
+                {
+                  "id": "NOT GIVEN",
+                  "label": "NOT GIVEN"
+                }
+              ],
+              "tag": "yes_no_not_given"
+            },
+            {
+              "type": "yes_no_not_given",
+              "prompt": "The writer supports the director’s proposal to replace the booklet with videos.",
+              "instruction": "Do the statements agree with the views of the writer?",
+              "acceptedAnswers": [
+                "NO"
+              ],
+              "evidenceParagraph": "S3-E",
+              "evidenceQuote": "I find that conclusion unpersuasive",
+              "rationaleEn": "The writer rejects replacement as an automatic solution.",
+              "rationaleBn": "বুকলেটের বদলে ভিডিও বসানোর সিদ্ধান্তকে লেখক গ্রহণযোগ্য মনে করেন না।",
+              "options": [
+                {
+                  "id": "YES",
+                  "label": "YES"
+                },
+                {
+                  "id": "NO",
+                  "label": "NO"
+                },
+                {
+                  "id": "NOT GIVEN",
+                  "label": "NOT GIVEN"
+                }
+              ],
+              "tag": "yes_no_not_given"
+            },
+            {
+              "type": "yes_no_not_given",
+              "prompt": "The writer believes written instructions should be judged only by how effectively they reproduce a practical demonstration.",
+              "instruction": "Do the statements agree with the views of the writer?",
+              "acceptedAnswers": [
+                "NO"
+              ],
+              "evidenceParagraph": "S3-E",
+              "evidenceQuote": "We should not measure the usefulness of written explanations exclusively by how closely they imitate practical demonstrations",
+              "rationaleEn": "Written material can have a distinct practical role.",
+              "rationaleBn": "লিখিত নির্দেশনার উপযোগিতা শুধু ব্যবহারিক প্রদর্শনী অনুকরণ দিয়ে বিচার করা উচিত নয়।",
+              "options": [
+                {
+                  "id": "YES",
+                  "label": "YES"
+                },
+                {
+                  "id": "NO",
+                  "label": "NO"
+                },
+                {
+                  "id": "NOT GIVEN",
+                  "label": "NOT GIVEN"
+                }
+              ],
+              "tag": "yes_no_not_given"
+            },
+            {
+              "type": "yes_no_not_given",
+              "prompt": "The writer thinks the school should charge other institutions to access its archive.",
+              "instruction": "Do the statements agree with the views of the writer?",
+              "acceptedAnswers": [
+                "NOT GIVEN"
+              ],
+              "evidenceParagraph": "S3-F",
+              "evidenceQuote": "At that stage it remained restricted to the school",
+              "rationaleEn": "The archive was restricted; the writer proposes no access fee.",
+              "rationaleBn": "আর্কাইভ তখন স্কুলে সীমাবদ্ধ ছিল; অন্য প্রতিষ্ঠানের কাছ থেকে ফি নেওয়ার বিষয়ে লেখকের মত নেই।",
+              "options": [
+                {
+                  "id": "YES",
+                  "label": "YES"
+                },
+                {
+                  "id": "NO",
+                  "label": "NO"
+                },
+                {
+                  "id": "NOT GIVEN",
+                  "label": "NOT GIVEN"
+                }
+              ],
+              "tag": "yes_no_not_given"
+            },
+            {
+              "type": "yes_no_not_given",
+              "prompt": "The writer favours combining resources to meet different learning needs.",
+              "instruction": "Do the statements agree with the views of the writer?",
+              "acceptedAnswers": [
+                "YES"
+              ],
+              "evidenceParagraph": "S3-G",
+              "evidenceQuote": "a teaching programme that combines complementary resources",
+              "rationaleEn": "The writer expressly favours complementary resources.",
+              "rationaleBn": "লেখক পরিপূরক শিক্ষা-উপকরণ একসঙ্গে ব্যবহারের পক্ষে।",
+              "options": [
+                {
+                  "id": "YES",
+                  "label": "YES"
+                },
+                {
+                  "id": "NO",
+                  "label": "NO"
+                },
+                {
+                  "id": "NOT GIVEN",
+                  "label": "NOT GIVEN"
+                }
+              ],
+              "tag": "yes_no_not_given"
+            },
+            {
+              "type": "mcq_single",
+              "prompt": "Why did the organisers avoid using a well-known artist?",
+              "instruction": "Choose the correct answer.",
+              "acceptedAnswers": [
+                "B"
+              ],
+              "evidenceParagraph": "S3-B",
+              "evidenceQuote": "participants might rate the product according to the artist's reputation rather than the quality of the work",
+              "rationaleEn": "Reputation could bias the assessment.",
+              "rationaleBn": "শিল্পীর খ্যাতির কারণে কাজের প্রকৃত মানের মূল্যায়নে পক্ষপাত আসতে পারত।",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "The artist did not know how to weave"
+                },
+                {
+                  "id": "B",
+                  "label": "A famous tutor could influence judgments independently of quality"
+                },
+                {
+                  "id": "C",
+                  "label": "Participants needed a famous artist to explain the booklet"
+                },
+                {
+                  "id": "D",
+                  "label": "The artist requested that every sample carry a name"
+                }
+              ],
+              "tag": "multiple_choice"
+            },
+            {
+              "type": "mcq_single",
+              "prompt": "The booklet group demonstrated particular strength in which activity?",
+              "instruction": "Choose the correct answer.",
+              "acceptedAnswers": [
+                "D"
+              ],
+              "evidenceParagraph": "S3-C",
+              "evidenceQuote": "particularly good at identifying the places where the pattern changed",
+              "rationaleEn": "The group understood structural changes in the pattern.",
+              "rationaleBn": "বুকলেট গ্রুপ প্যাটার্ন কোথায় পরিবর্তিত হয় তা শনাক্ত করতে দক্ষ ছিল।",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "Correcting unexpected loose sections"
+                },
+                {
+                  "id": "B",
+                  "label": "Assessing the work of anonymous performers"
+                },
+                {
+                  "id": "C",
+                  "label": "Using unfamiliar yarn successfully after the trial"
+                },
+                {
+                  "id": "D",
+                  "label": "Recognising changes in the pattern"
+                }
+              ],
+              "tag": "multiple_choice"
+            },
+            {
+              "type": "mcq_single",
+              "prompt": "What did the second activity with unfamiliar material reveal?",
+              "instruction": "Choose the correct answer.",
+              "acceptedAnswers": [
+                "A"
+              ],
+              "evidenceParagraph": "S3-D",
+              "evidenceQuote": "Others produced less polished work at first but recovered quickly when the material changed",
+              "rationaleEn": "Initial product neatness and adaptability were not equivalent.",
+              "rationaleBn": "প্রথম কাজ নিখুঁত না হলেও নতুন উপকরণে দ্রুত মানিয়ে নেওয়া সম্ভব ছিল।",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "Early neatness did not necessarily predict adaptation"
+                },
+                {
+                  "id": "B",
+                  "label": "All learners readily adapted to every material"
+                },
+                {
+                  "id": "C",
+                  "label": "The video was the only resource that could explain colour sequences"
+                },
+                {
+                  "id": "D",
+                  "label": "Adaptability had already been measured over several years"
+                }
+              ],
+              "tag": "multiple_choice"
+            },
+            {
+              "type": "mcq_single",
+              "prompt": "What benefit of the booklet does the writer highlight?",
+              "instruction": "Choose the correct answer.",
+              "acceptedAnswers": [
+                "C"
+              ],
+              "evidenceParagraph": "S3-E",
+              "evidenceQuote": "a convenient means of locating a formal instruction",
+              "rationaleEn": "A particular instruction could be easily found.",
+              "rationaleBn": "বুকলেট থেকে নির্দিষ্ট নির্দেশনা সহজে খুঁজে পাওয়া যেত।",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "It provided individual correction to people who struggled"
+                },
+                {
+                  "id": "B",
+                  "label": "It visibly demonstrated all changes in hand position"
+                },
+                {
+                  "id": "C",
+                  "label": "It could be searched easily for a specific instruction"
+                },
+                {
+                  "id": "D",
+                  "label": "It contained every possible variation in the craft"
+                }
+              ],
+              "tag": "multiple_choice"
+            },
+            {
+              "type": "mcq_single",
+              "prompt": "Why did the archive include unsuccessful examples?",
+              "instruction": "Choose the correct answer.",
+              "acceptedAnswers": [
+                "B"
+              ],
+              "evidenceParagraph": "S3-F",
+              "evidenceQuote": "document variation in decisions rather than prescribe one permanent correct procedure",
+              "rationaleEn": "Unsuccessful cases helped record identification and responses to problems.",
+              "rationaleBn": "সমস্যা শনাক্ত ও সমাধানে সিদ্ধান্তের ভিন্নতা নথিভুক্ত করার জন্য ব্যর্থ উদাহরণ রাখা হয়েছিল।",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "To show that the easiest example was universally suitable"
+                },
+                {
+                  "id": "B",
+                  "label": "To record how makers recognised and responded to different problems"
+                },
+                {
+                  "id": "C",
+                  "label": "To prevent learners from consulting the archive"
+                },
+                {
+                  "id": "D",
+                  "label": "To make the archive a fixed set of instructions"
+                }
+              ],
+              "tag": "multiple_choice"
+            },
+            {
+              "type": "mcq_single",
+              "prompt": "Which paragraph mentions that the work was assessed without revealing who made each item?",
+              "instruction": "Which paragraph contains the following information?",
+              "acceptedAnswers": [
+                "S3-B"
+              ],
+              "evidenceParagraph": "S3-B",
+              "evidenceQuote": "examine anonymous samples",
+              "rationaleEn": "Anonymous sample assessment appears in this paragraph.",
+              "rationaleBn": "নামবিহীন নমুনা পরীক্ষা করার কথা এই অনুচ্ছেদে আছে।",
+              "options": [
+                {
+                  "id": "S3-A",
+                  "label": "Paragraph S3-A"
+                },
+                {
+                  "id": "S3-B",
+                  "label": "Paragraph S3-B"
+                },
+                {
+                  "id": "S3-C",
+                  "label": "Paragraph S3-C"
+                },
+                {
+                  "id": "S3-D",
+                  "label": "Paragraph S3-D"
+                },
+                {
+                  "id": "S3-E",
+                  "label": "Paragraph S3-E"
+                },
+                {
+                  "id": "S3-F",
+                  "label": "Paragraph S3-F"
+                },
+                {
+                  "id": "S3-G",
+                  "label": "Paragraph S3-G"
+                }
+              ],
+              "tag": "matching_information"
+            },
+            {
+              "type": "mcq_single",
+              "prompt": "Which paragraph states that an extended study would be needed to investigate whether a benefit persisted?",
+              "instruction": "Which paragraph contains the following information?",
+              "acceptedAnswers": [
+                "S3-D"
+              ],
+              "evidenceParagraph": "S3-D",
+              "evidenceQuote": "follow the learners over a considerably longer period",
+              "rationaleEn": "The passage says long-term follow-up is needed.",
+              "rationaleBn": "দীর্ঘমেয়াদি ফল জানতে দীর্ঘ সময় শিক্ষার্থীদের অনুসরণ করতে হবে বলা হয়েছে।",
+              "options": [
+                {
+                  "id": "S3-A",
+                  "label": "Paragraph S3-A"
+                },
+                {
+                  "id": "S3-B",
+                  "label": "Paragraph S3-B"
+                },
+                {
+                  "id": "S3-C",
+                  "label": "Paragraph S3-C"
+                },
+                {
+                  "id": "S3-D",
+                  "label": "Paragraph S3-D"
+                },
+                {
+                  "id": "S3-E",
+                  "label": "Paragraph S3-E"
+                },
+                {
+                  "id": "S3-F",
+                  "label": "Paragraph S3-F"
+                },
+                {
+                  "id": "S3-G",
+                  "label": "Paragraph S3-G"
+                }
+              ],
+              "tag": "matching_information"
+            },
+            {
+              "type": "mcq_single",
+              "prompt": "Which paragraph discusses the role of a maker’s explanation in an archived recording?",
+              "instruction": "Which paragraph contains the following information?",
+              "acceptedAnswers": [
+                "S3-F"
+              ],
+              "evidenceParagraph": "S3-F",
+              "evidenceQuote": "Each recording was accompanied by the maker's explanation of why a choice was made",
+              "rationaleEn": "Recordings were accompanied by reasons for choices.",
+              "rationaleBn": "প্রতিটি রেকর্ডিংয়ের সঙ্গে কারিগরের সিদ্ধান্তের কারণ রাখা হয়েছে।",
+              "options": [
+                {
+                  "id": "S3-A",
+                  "label": "Paragraph S3-A"
+                },
+                {
+                  "id": "S3-B",
+                  "label": "Paragraph S3-B"
+                },
+                {
+                  "id": "S3-C",
+                  "label": "Paragraph S3-C"
+                },
+                {
+                  "id": "S3-D",
+                  "label": "Paragraph S3-D"
+                },
+                {
+                  "id": "S3-E",
+                  "label": "Paragraph S3-E"
+                },
+                {
+                  "id": "S3-F",
+                  "label": "Paragraph S3-F"
+                },
+                {
+                  "id": "S3-G",
+                  "label": "Paragraph S3-G"
+                }
+              ],
+              "tag": "matching_information"
+            },
+            {
+              "type": "mcq_single",
+              "prompt": "Which paragraph discusses the financial implications of personal teaching?",
+              "instruction": "Which paragraph contains the following information?",
+              "acceptedAnswers": [
+                "S3-G"
+              ],
+              "evidenceParagraph": "S3-G",
+              "evidenceQuote": "the expense of individual supervision cannot be ignored",
+              "rationaleEn": "The writer notes the cost of personal supervision.",
+              "rationaleBn": "ব্যক্তিগত তত্ত্বাবধানের খরচ অবহেলা করা যায় না বলা হয়েছে।",
+              "options": [
+                {
+                  "id": "S3-A",
+                  "label": "Paragraph S3-A"
+                },
+                {
+                  "id": "S3-B",
+                  "label": "Paragraph S3-B"
+                },
+                {
+                  "id": "S3-C",
+                  "label": "Paragraph S3-C"
+                },
+                {
+                  "id": "S3-D",
+                  "label": "Paragraph S3-D"
+                },
+                {
+                  "id": "S3-E",
+                  "label": "Paragraph S3-E"
+                },
+                {
+                  "id": "S3-F",
+                  "label": "Paragraph S3-F"
+                },
+                {
+                  "id": "S3-G",
+                  "label": "Paragraph S3-G"
+                }
+              ],
+              "tag": "matching_information"
+            }
+          ]
+        }
+      ]
+    },
+    "general_training": {
+      "sections": [
+        {
+          "title": "Everyday services: three notices (fictional examples)",
+          "paragraphs": [
+            {
+              "label": "S1-A",
+              "text": "Text A. Townline Community Cinema — visitor information. The cinema occupies the former assembly hall and shows films on Friday and Saturday evenings. Doors normally open thirty minutes before the advertised start. If you arrive after the picture has begun, an usher will admit you during a suitable interval; there is no guarantee that you can take your original seat immediately. Seats are numbered and can be booked online or at the box office during its advertised hours. Phone reservations are accepted only for groups of eight or more. The box office cannot hold bookings that have not been paid for beyond the end of the next working day. If a film is cancelled by the cinema, the ticket holder may choose a refund or transfer to another show at the same price. Missed shows are not refundable. A hearing-loop receiver is available free of charge; ask the usher before entering. There are two spaces for wheelchair users in the main hall, and a companion seat can be reserved next to each space. Visitors may bring a sealed bottle of water, but drinks sold in cups must be consumed in the foyer. The small car park is reserved for staff and permit holders; public parking is available at the station, a short walk away."
+            },
+            {
+              "label": "S1-B",
+              "text": "Text B. Linden Document Counter — copying and scanning. This service is available to residents who need to make copies of personal documents. It operates from Tuesday to Saturday in the rear room of the civic centre. No appointment is required for up to ten pages. Customers who bring a larger batch must reserve a twenty-minute slot in advance; a second slot may be booked if more time is needed. Staff can help position documents safely on the scanner, but they do not assess whether a copy is suitable for a particular official application. Ordinary paper copies may be collected immediately. Files can be saved to a customer’s own memory stick; please bring an empty one if possible. Alternatively the counter provides a temporary download link that will remain active for one day. Files are not emailed directly because staff cannot check that an address has been typed correctly. The counter accepts cards and exact cash; it carries no change. Payment is due when the work is finished. If a customer leaves an original by mistake, it will be placed in a sealed envelope and stored in the reception safe for seven days. After that period it is transferred to the centre's lost-property office. Identification is required when claiming a forgotten document."
+            },
+            {
+              "label": "S1-C",
+              "text": "Text C. Ridgewood Hall — room hire. Our two meeting rooms can be hired for talks, club sessions and small celebrations. The larger room seats up to forty people when used for a talk; if tables are required, the maximum is twenty-four. Neither room may be used for activities involving open flames. The stated hourly charge includes ordinary lighting, heating and the use of the chairs already in the room. Booking time includes preparation and clearing away, so please do not plan to arrive earlier than the period you have reserved. A key is collected from the caretaker at the entrance. If your event ends after the caretaker has gone home, place the key in the return box beside the front gate. A deposit is collected in addition to the booking charge and is returned when the room has been checked. Groups may cancel at least fourteen days before their booking and receive a refund of the room charge, less a small administration fee. A kitchen may also be reserved for serving prepared food. Its hire charge is separate from that of the meeting room, even if only a few guests need refreshments. Please tell us when booking if you require a microphone or a portable screen; these items are not kept in every room."
+            }
+          ],
+          "questions": [
+            {
+              "type": "true_false_not_given",
+              "prompt": "Late cinema visitors are always allowed to sit in their reserved seats as soon as they enter.",
+              "instruction": "Do the statements agree with the information in the text?",
+              "acceptedAnswers": [
+                "FALSE"
+              ],
+              "evidenceParagraph": "S1-A",
+              "evidenceQuote": "there is no guarantee that you can take your original seat immediately",
+              "rationaleEn": "Late entry may involve waiting before taking the reserved seat.",
+              "rationaleBn": "দেরিতে প্রবেশ করলে সঙ্গে সঙ্গে মূল আসনে বসার নিশ্চয়তা নেই।",
+              "options": [
+                {
+                  "id": "TRUE",
+                  "label": "TRUE"
+                },
+                {
+                  "id": "FALSE",
+                  "label": "FALSE"
+                },
+                {
+                  "id": "NOT GIVEN",
+                  "label": "NOT GIVEN"
+                }
+              ],
+              "tag": "true_false_not_given"
+            },
+            {
+              "type": "true_false_not_given",
+              "prompt": "At least eight people must be in a group to reserve cinema seats by telephone.",
+              "instruction": "Do the statements agree with the information in the text?",
+              "acceptedAnswers": [
+                "TRUE"
+              ],
+              "evidenceParagraph": "S1-A",
+              "evidenceQuote": "Phone reservations are accepted only for groups of eight or more",
+              "rationaleEn": "Telephone bookings require a group of eight or more.",
+              "rationaleBn": "ফোনে বুকিংয়ের জন্য অন্তত আটজনের দল হতে হবে।",
+              "options": [
+                {
+                  "id": "TRUE",
+                  "label": "TRUE"
+                },
+                {
+                  "id": "FALSE",
+                  "label": "FALSE"
+                },
+                {
+                  "id": "NOT GIVEN",
+                  "label": "NOT GIVEN"
+                }
+              ],
+              "tag": "true_false_not_given"
+            },
+            {
+              "type": "true_false_not_given",
+              "prompt": "The cinema charges less for Saturday evening tickets than for Friday evening tickets.",
+              "instruction": "Do the statements agree with the information in the text?",
+              "acceptedAnswers": [
+                "NOT GIVEN"
+              ],
+              "evidenceParagraph": "S1-A",
+              "evidenceQuote": "shows films on Friday and Saturday evenings",
+              "rationaleEn": "Days are stated but no price comparison is given.",
+              "rationaleBn": "দুই দিনের প্রদর্শনীর তথ্য আছে, দামের তুলনা নেই।",
+              "options": [
+                {
+                  "id": "TRUE",
+                  "label": "TRUE"
+                },
+                {
+                  "id": "FALSE",
+                  "label": "FALSE"
+                },
+                {
+                  "id": "NOT GIVEN",
+                  "label": "NOT GIVEN"
+                }
+              ],
+              "tag": "true_false_not_given"
+            },
+            {
+              "type": "true_false_not_given",
+              "prompt": "When the cinema cancels a film, customers may choose to get their money back.",
+              "instruction": "Do the statements agree with the information in the text?",
+              "acceptedAnswers": [
+                "TRUE"
+              ],
+              "evidenceParagraph": "S1-A",
+              "evidenceQuote": "the ticket holder may choose a refund",
+              "rationaleEn": "A refund is one of the cancellation options.",
+              "rationaleBn": "সিনেমা কর্তৃপক্ষ বাতিল করলে টাকার ফেরত একটি বিকল্প।",
+              "options": [
+                {
+                  "id": "TRUE",
+                  "label": "TRUE"
+                },
+                {
+                  "id": "FALSE",
+                  "label": "FALSE"
+                },
+                {
+                  "id": "NOT GIVEN",
+                  "label": "NOT GIVEN"
+                }
+              ],
+              "tag": "true_false_not_given"
+            },
+            {
+              "type": "short_answer",
+              "prompt": "People with more than ten pages should reserve a twenty-minute ______.",
+              "instruction": "Choose NO MORE THAN 1 WORD from the passage for each answer.",
+              "acceptedAnswers": [
+                "slot"
+              ],
+              "evidenceParagraph": "S1-B",
+              "evidenceQuote": "must reserve a twenty-minute slot",
+              "rationaleEn": "Large copying jobs require a reserved slot.",
+              "rationaleBn": "দশ পৃষ্ঠার বেশি হলে নির্ধারিত স্লট বুক করতে হবে।",
+              "maxWords": 1,
+              "tag": "completion"
+            },
+            {
+              "type": "short_answer",
+              "prompt": "Customers can transfer the scanned files onto their own ______.",
+              "instruction": "Choose NO MORE THAN 2 WORDS from the passage for each answer.",
+              "acceptedAnswers": [
+                "memory stick"
+              ],
+              "evidenceParagraph": "S1-B",
+              "evidenceQuote": "saved to a customer’s own memory stick",
+              "rationaleEn": "A personal memory stick is one available method.",
+              "rationaleBn": "নিজস্ব মেমোরি স্টিকে স্ক্যান করা ফাইল নেওয়া যায়।",
+              "maxWords": 2,
+              "tag": "completion"
+            },
+            {
+              "type": "short_answer",
+              "prompt": "When paying in cash, customers must bring ______.",
+              "instruction": "Choose NO MORE THAN 2 WORDS from the passage for each answer.",
+              "acceptedAnswers": [
+                "exact cash"
+              ],
+              "evidenceParagraph": "S1-B",
+              "evidenceQuote": "accepts cards and exact cash",
+              "rationaleEn": "The counter supplies no change.",
+              "rationaleBn": "কাউন্টার খুচরা ফেরত দেয় না, ঠিক পরিমাণ নগদ আনতে হয়।",
+              "maxWords": 2,
+              "tag": "completion"
+            },
+            {
+              "type": "short_answer",
+              "prompt": "Forgotten original documents are first stored in the ______.",
+              "instruction": "Choose NO MORE THAN 2 WORDS from the passage for each answer.",
+              "acceptedAnswers": [
+                "reception safe"
+              ],
+              "evidenceParagraph": "S1-B",
+              "evidenceQuote": "stored in the reception safe for seven days",
+              "rationaleEn": "The reception safe is the initial storage location.",
+              "rationaleBn": "প্রথম সাত দিন রিসেপশনের সেফে রাখা হয়।",
+              "maxWords": 2,
+              "tag": "completion"
+            },
+            {
+              "type": "true_false_not_given",
+              "prompt": "Ridgewood Hall's largest room can accommodate forty people when tables are needed.",
+              "instruction": "Do the statements agree with the information in the text?",
+              "acceptedAnswers": [
+                "FALSE"
+              ],
+              "evidenceParagraph": "S1-C",
+              "evidenceQuote": "if tables are required, the maximum is twenty-four",
+              "rationaleEn": "Tables reduce capacity to twenty-four.",
+              "rationaleBn": "টেবিল দরকার হলে ধারণক্ষমতা ২৪ জন, ৪০ নয়।",
+              "options": [
+                {
+                  "id": "TRUE",
+                  "label": "TRUE"
+                },
+                {
+                  "id": "FALSE",
+                  "label": "FALSE"
+                },
+                {
+                  "id": "NOT GIVEN",
+                  "label": "NOT GIVEN"
+                }
+              ],
+              "tag": "true_false_not_given"
+            },
+            {
+              "type": "true_false_not_given",
+              "prompt": "Time spent preparing for a room hire event must fit within the booked period.",
+              "instruction": "Do the statements agree with the information in the text?",
+              "acceptedAnswers": [
+                "TRUE"
+              ],
+              "evidenceParagraph": "S1-C",
+              "evidenceQuote": "Booking time includes preparation and clearing away",
+              "rationaleEn": "Preparation must be part of the reservation.",
+              "rationaleBn": "প্রস্তুতি ও পরিষ্কার করার সময় বুকিংয়ের ভেতরে রাখতে হয়।",
+              "options": [
+                {
+                  "id": "TRUE",
+                  "label": "TRUE"
+                },
+                {
+                  "id": "FALSE",
+                  "label": "FALSE"
+                },
+                {
+                  "id": "NOT GIVEN",
+                  "label": "NOT GIVEN"
+                }
+              ],
+              "tag": "true_false_not_given"
+            },
+            {
+              "type": "short_answer",
+              "prompt": "If the caretaker has left, the room key should go into the ______.",
+              "instruction": "Choose NO MORE THAN 2 WORDS from the passage for each answer.",
+              "acceptedAnswers": [
+                "return box"
+              ],
+              "evidenceParagraph": "S1-C",
+              "evidenceQuote": "place the key in the return box beside the front gate",
+              "rationaleEn": "The return box is provided for late departures.",
+              "rationaleBn": "কেয়ারটেকার চলে গেলে চাবি রিটার্ন বক্সে রাখতে হবে।",
+              "maxWords": 2,
+              "tag": "completion"
+            },
+            {
+              "type": "mcq_single",
+              "prompt": "Which cost is not included in the standard hourly room charge?",
+              "instruction": "Choose the correct answer.",
+              "acceptedAnswers": [
+                "D"
+              ],
+              "evidenceParagraph": "S1-C",
+              "evidenceQuote": "Its hire charge is separate from that of the meeting room",
+              "rationaleEn": "The kitchen is a separate hire.",
+              "rationaleBn": "রান্নাঘর ভাড়ার জন্য আলাদা চার্জ দিতে হয়।",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "Ordinary overhead lighting"
+                },
+                {
+                  "id": "B",
+                  "label": "Heating"
+                },
+                {
+                  "id": "C",
+                  "label": "Chairs already in the room"
+                },
+                {
+                  "id": "D",
+                  "label": "Booking the kitchen"
+                }
+              ],
+              "tag": "multiple_choice"
+            },
+            {
+              "type": "mcq_single",
+              "prompt": "Which notice tells customers that a member of staff cannot advise on the official acceptability of the product obtained?",
+              "instruction": "Choose the relevant notice.",
+              "acceptedAnswers": [
+                "B"
+              ],
+              "evidenceParagraph": "S1-B",
+              "evidenceQuote": "they do not assess whether a copy is suitable for a particular official application",
+              "rationaleEn": "Only the document service has this restriction.",
+              "rationaleBn": "কেবল ডকুমেন্ট কাউন্টারের কর্মীরা কোনো কপি সরকারি আবেদনের উপযোগী কি না বিচার করেন না।",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "Townline Community Cinema"
+                },
+                {
+                  "id": "B",
+                  "label": "Linden Document Counter"
+                },
+                {
+                  "id": "C",
+                  "label": "Ridgewood Hall"
+                }
+              ],
+              "tag": "matching_information"
+            }
+          ]
+        },
+        {
+          "title": "Workplace documents: two staff policies (fictional examples)",
+          "paragraphs": [
+            {
+              "label": "S2-A",
+              "text": "Text A. Brenton Print Studio — induction and shift arrangements, part one. All newly appointed staff begin with a short general induction before receiving practical instruction in their own department. During the general session, employees are shown the locations of the first-aid points, lockers, staff room and emergency exits. Your department supervisor will then assign a trainer who works the same shift as you. During the first two weeks the trainer will demonstrate the routine tasks and watch you perform them. Staff must not operate a machine independently until the trainer has confirmed their competence on the induction record, regardless of previous experience elsewhere. You may observe colleagues in other sections during a quieter period, provided your department supervisor agrees first. Do not arrange observation sessions directly with another section, since both sections must be able to maintain normal service. At the end of the second week the training coordinator checks the induction record with you. Tasks not yet signed off are transferred to a further training plan rather than marked as completed. Bring your record to the review meeting; the coordinator does not keep a duplicate of your personal copy."
+            },
+            {
+              "label": "S2-B",
+              "text": "Text A, continued. Ordinary shifts are displayed on the staff portal at least two weeks ahead. If you wish to exchange a shift, first find a colleague who has already been trained for the relevant tasks. Both employees must complete the exchange form and send it to the duty manager. A verbal agreement with a colleague does not change the published schedule. Until the manager approves the change on the portal, the original employee remains responsible for attending the shift. Staff who expect to arrive late should telephone the supervisor before the start rather than send a message to another worker. Requests to change a shift permanently must be sent to the staffing office and are considered separately from individual exchanges. Workers may choose to receive a notification when an uncovered shift becomes available. Accepting such an extra shift is voluntary; refusing one does not affect the employee's position on their normal schedule. The studio does not offer transport home after evening shifts, but employees may display requests for shared journeys on a staff noticeboard. Personal contact numbers need not be included; the notice can refer to the internal messaging system."
+            },
+            {
+              "label": "S2-C",
+              "text": "Text B. Fernbrook Books — handling deliveries, part one. Deliveries are accepted at the loading entrance during the morning and early afternoon. If a delivery driver arrives outside these hours, contact the floor manager rather than opening the entrance yourself. Before removing boxes from a trolley, compare the delivery reference with the receipt displayed on the stock system. If the reference does not match, leave the goods on the trolley and ask the stock supervisor to investigate. For a matching delivery, count the sealed boxes before signing the driver's receipt. The receipt confirms the number of boxes only; it is not an acknowledgement that their contents are correct. Open the boxes in the designated sorting area, working through one delivery at a time so that stock from different suppliers cannot be confused. Place any titles supplied in excess of the recorded quantity on the review shelf. Do not enter these into available stock even if the titles are popular, because another order may be affected. Keep the packing note with the affected books until the supervisor has resolved the difference."
+            },
+            {
+              "label": "S2-D",
+              "text": "Text B, continued. Books with torn covers or damaged bindings follow a different process. Put a coloured label on the item and move it to the inspection cupboard; do not include it among the surplus titles. The supervisor may decide that a damaged book can be sold at a reduced price, or that it must be returned to the supplier. Employees must not decide the reduction themselves. If a customer notices a damaged book on the sales floor, thank the customer and bring the book to the same inspection point. Once the contents of a delivery have been checked, update stock quantities and print the shelf tickets for newly listed books. If the ticket printer fails, a temporary handwritten ticket may be used, but only after the title has been assigned a permanent stock number. The handwritten ticket must display that number, as similar editions sometimes have very different prices. At the end of the shift, place any unresolved delivery paperwork in the supervisor's tray. Keep the paperwork even if a note has already been entered into the computer system. This enables the next team to examine the actual supplier record if a query continues."
+            }
+          ],
+          "questions": [
+            {
+              "type": "true_false_not_given",
+              "prompt": "New employees must attend a general induction before they begin instruction particular to their department.",
+              "instruction": "Do the statements agree with the information in the text?",
+              "acceptedAnswers": [
+                "TRUE"
+              ],
+              "evidenceParagraph": "S2-A",
+              "evidenceQuote": "begin with a short general induction before receiving practical instruction in their own department",
+              "rationaleEn": "The general session precedes specific training.",
+              "rationaleBn": "বিভাগভিত্তিক প্রশিক্ষণের আগে সাধারণ ইন্ডাকশন বাধ্যতামূলক।",
+              "options": [
+                {
+                  "id": "TRUE",
+                  "label": "TRUE"
+                },
+                {
+                  "id": "FALSE",
+                  "label": "FALSE"
+                },
+                {
+                  "id": "NOT GIVEN",
+                  "label": "NOT GIVEN"
+                }
+              ],
+              "tag": "true_false_not_given"
+            },
+            {
+              "type": "true_false_not_given",
+              "prompt": "An employee with relevant experience elsewhere can operate a machine independently before the trainer signs off the task.",
+              "instruction": "Do the statements agree with the information in the text?",
+              "acceptedAnswers": [
+                "FALSE"
+              ],
+              "evidenceParagraph": "S2-A",
+              "evidenceQuote": "must not operate a machine independently until the trainer has confirmed their competence",
+              "rationaleEn": "Previous experience is not an exemption.",
+              "rationaleBn": "আগের অভিজ্ঞতা থাকলেও প্রশিক্ষক দক্ষতা নিশ্চিত না করা পর্যন্ত একা মেশিন চালানো যাবে না।",
+              "options": [
+                {
+                  "id": "TRUE",
+                  "label": "TRUE"
+                },
+                {
+                  "id": "FALSE",
+                  "label": "FALSE"
+                },
+                {
+                  "id": "NOT GIVEN",
+                  "label": "NOT GIVEN"
+                }
+              ],
+              "tag": "true_false_not_given"
+            },
+            {
+              "type": "short_answer",
+              "prompt": "Who assigns each employee the trainer for the first practical sessions?",
+              "instruction": "Choose NO MORE THAN 2 WORDS from the passage for each answer.",
+              "acceptedAnswers": [
+                "department supervisor"
+              ],
+              "evidenceParagraph": "S2-A",
+              "evidenceQuote": "Your department supervisor will then assign a trainer",
+              "rationaleEn": "The department supervisor chooses the trainer.",
+              "rationaleBn": "বিভাগের সুপারভাইজার প্রশিক্ষক নির্ধারণ করেন।",
+              "maxWords": 2,
+              "tag": "completion"
+            },
+            {
+              "type": "short_answer",
+              "prompt": "An incomplete induction task goes into a further ______.",
+              "instruction": "Choose NO MORE THAN 2 WORDS from the passage for each answer.",
+              "acceptedAnswers": [
+                "training plan"
+              ],
+              "evidenceParagraph": "S2-A",
+              "evidenceQuote": "transferred to a further training plan",
+              "rationaleEn": "Unfinished tasks are carried forward for training.",
+              "rationaleBn": "অসম্পন্ন কাজ পরবর্তী প্রশিক্ষণ পরিকল্পনায় স্থানান্তর করা হয়।",
+              "maxWords": 2,
+              "tag": "completion"
+            },
+            {
+              "type": "true_false_not_given",
+              "prompt": "An agreement to swap a shift becomes official as soon as two employees verbally agree.",
+              "instruction": "Do the statements agree with the information in the text?",
+              "acceptedAnswers": [
+                "FALSE"
+              ],
+              "evidenceParagraph": "S2-B",
+              "evidenceQuote": "A verbal agreement with a colleague does not change the published schedule",
+              "rationaleEn": "Formal approval is needed before the shift changes.",
+              "rationaleBn": "শুধু মৌখিক সমঝোতা শিফট বদলায় না; অনুমোদন দরকার।",
+              "options": [
+                {
+                  "id": "TRUE",
+                  "label": "TRUE"
+                },
+                {
+                  "id": "FALSE",
+                  "label": "FALSE"
+                },
+                {
+                  "id": "NOT GIVEN",
+                  "label": "NOT GIVEN"
+                }
+              ],
+              "tag": "true_false_not_given"
+            },
+            {
+              "type": "short_answer",
+              "prompt": "Employees apply to make a lasting alteration to their shift by contacting the ______.",
+              "instruction": "Choose NO MORE THAN 2 WORDS from the passage for each answer.",
+              "acceptedAnswers": [
+                "staffing office"
+              ],
+              "evidenceParagraph": "S2-B",
+              "evidenceQuote": "Requests to change a shift permanently must be sent to the staffing office",
+              "rationaleEn": "Permanent changes are handled by the staffing office.",
+              "rationaleBn": "স্থায়ী শিফট পরিবর্তনের আবেদন স্টাফিং অফিসে পাঠাতে হয়।",
+              "maxWords": 2,
+              "tag": "completion"
+            },
+            {
+              "type": "true_false_not_given",
+              "prompt": "Workers who turn down an extra shift lose priority in their normal rota.",
+              "instruction": "Do the statements agree with the information in the text?",
+              "acceptedAnswers": [
+                "FALSE"
+              ],
+              "evidenceParagraph": "S2-B",
+              "evidenceQuote": "refusing one does not affect the employee's position on their normal schedule",
+              "rationaleEn": "Refusal has no such effect.",
+              "rationaleBn": "অতিরিক্ত শিফট না নিলে নিয়মিত শিডিউলে অবস্থান বদলায় না।",
+              "options": [
+                {
+                  "id": "TRUE",
+                  "label": "TRUE"
+                },
+                {
+                  "id": "FALSE",
+                  "label": "FALSE"
+                },
+                {
+                  "id": "NOT GIVEN",
+                  "label": "NOT GIVEN"
+                }
+              ],
+              "tag": "true_false_not_given"
+            },
+            {
+              "type": "true_false_not_given",
+              "prompt": "A worker must sign an acknowledgement of the contents of boxes before opening them.",
+              "instruction": "Do the statements agree with the information in the text?",
+              "acceptedAnswers": [
+                "FALSE"
+              ],
+              "evidenceParagraph": "S2-C",
+              "evidenceQuote": "The receipt confirms the number of boxes only; it is not an acknowledgement that their contents are correct",
+              "rationaleEn": "Signing records box count, not contents.",
+              "rationaleBn": "রসিদে স্বাক্ষর শুধু বাক্সের সংখ্যা নিশ্চিত করে, ভেতরের মাল নয়।",
+              "options": [
+                {
+                  "id": "TRUE",
+                  "label": "TRUE"
+                },
+                {
+                  "id": "FALSE",
+                  "label": "FALSE"
+                },
+                {
+                  "id": "NOT GIVEN",
+                  "label": "NOT GIVEN"
+                }
+              ],
+              "tag": "true_false_not_given"
+            },
+            {
+              "type": "short_answer",
+              "prompt": "A delivery with more copies than recorded should have the extra items put on the ______.",
+              "instruction": "Choose NO MORE THAN 2 WORDS from the passage for each answer.",
+              "acceptedAnswers": [
+                "review shelf"
+              ],
+              "evidenceParagraph": "S2-C",
+              "evidenceQuote": "Place any titles supplied in excess of the recorded quantity on the review shelf",
+              "rationaleEn": "Surplus books go to the review shelf.",
+              "rationaleBn": "অতিরিক্ত বই রিভিউ শেলফে রাখতে হয়।",
+              "maxWords": 2,
+              "tag": "completion"
+            },
+            {
+              "type": "mcq_single",
+              "prompt": "Why should workers sort a single delivery at a time?",
+              "instruction": "Choose the correct answer.",
+              "acceptedAnswers": [
+                "C"
+              ],
+              "evidenceParagraph": "S2-C",
+              "evidenceQuote": "so that stock from different suppliers cannot be confused",
+              "rationaleEn": "Separating deliveries prevents stock mix-ups.",
+              "rationaleBn": "আলাদা সরবরাহকারীর মাল যেন গুলিয়ে না যায়।",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "To give every supplier an identical time slot"
+                },
+                {
+                  "id": "B",
+                  "label": "To reduce the number of titles supplied in an order"
+                },
+                {
+                  "id": "C",
+                  "label": "To avoid mixing goods from different suppliers"
+                },
+                {
+                  "id": "D",
+                  "label": "To replace incoming printed receipts with shelf tickets"
+                }
+              ],
+              "tag": "multiple_choice"
+            },
+            {
+              "type": "short_answer",
+              "prompt": "After labelling a book with a damaged cover, staff transfer it to the ______.",
+              "instruction": "Choose NO MORE THAN 2 WORDS from the passage for each answer.",
+              "acceptedAnswers": [
+                "inspection cupboard"
+              ],
+              "evidenceParagraph": "S2-D",
+              "evidenceQuote": "move it to the inspection cupboard",
+              "rationaleEn": "Damaged stock is kept separately for inspection.",
+              "rationaleBn": "ক্ষতিগ্রস্ত বই পরিদর্শনের জন্য ইন্সপেকশন কাপবোর্ডে রাখা হয়।",
+              "maxWords": 2,
+              "tag": "completion"
+            },
+            {
+              "type": "true_false_not_given",
+              "prompt": "Staff may use handwritten shelf tickets without first obtaining a permanent stock number.",
+              "instruction": "Do the statements agree with the information in the text?",
+              "acceptedAnswers": [
+                "FALSE"
+              ],
+              "evidenceParagraph": "S2-D",
+              "evidenceQuote": "only after the title has been assigned a permanent stock number",
+              "rationaleEn": "The number must already exist before temporary tickets are used.",
+              "rationaleBn": "স্থায়ী স্টক নম্বর দেওয়ার আগে হাতে লেখা টিকিট ব্যবহার করা যাবে না।",
+              "options": [
+                {
+                  "id": "TRUE",
+                  "label": "TRUE"
+                },
+                {
+                  "id": "FALSE",
+                  "label": "FALSE"
+                },
+                {
+                  "id": "NOT GIVEN",
+                  "label": "NOT GIVEN"
+                }
+              ],
+              "tag": "true_false_not_given"
+            },
+            {
+              "type": "short_answer",
+              "prompt": "Outstanding delivery documents should be left in the ______ when a shift finishes.",
+              "instruction": "Choose NO MORE THAN 2 WORDS from the passage for each answer.",
+              "acceptedAnswers": [
+                "supervisor's tray"
+              ],
+              "evidenceParagraph": "S2-D",
+              "evidenceQuote": "place any unresolved delivery paperwork in the supervisor's tray",
+              "rationaleEn": "Unresolved documents remain available to the next team.",
+              "rationaleBn": "অসম্পন্ন সরবরাহের কাগজপত্র সুপারভাইজারের ট্রেতে রেখে যেতে হয়।",
+              "maxWords": 2,
+              "tag": "completion"
+            }
+          ]
+        },
+        {
+          "title": "Making room for a different audience: a fictional account of a theatre group",
+          "paragraphs": [
+            {
+              "label": "S3-A",
+              "text": "When the Westmere Players lost their usual rehearsal room in an imagined market town, the first building they were offered looked unsuitable in almost every respect. It had once been a covered market, with a high roof, an uneven floor and a series of wide doors facing the street. The group had always performed in a small room with a raised stage at one end and rows of chairs arranged in front of it. Members who visited the market building could not imagine fitting the old arrangement inside it without spending much of the group's modest budget. For several weeks they inspected other buildings, but the market hall was the only space made available for the whole rehearsal season."
+            },
+            {
+              "label": "S3-B",
+              "text": "The property manager allowed them to use only the northern half of the hall, as the other half was still being prepared for weekday trading. A condition of the agreement was that no theatre equipment could be left in the public routes overnight. Everything had to be moved into a lockable storeroom by the end of each evening. This seemed a serious disadvantage, especially to the people responsible for moving scenery. However, it made the group reconsider how much scenery a performance really needed. They gradually replaced their heavy wooden walls with a collection of smaller objects that could stand for different places in a story. The smaller objects made it possible to clear the hall without dismantling an entire stage."
+            },
+            {
+              "label": "S3-C",
+              "text": "At first the players wanted to construct a platform to separate the audience from the performance. A trial with a small borrowed platform demonstrated that it left too little unobstructed room around the doors. A suggestion came from a lighting volunteer who was accustomed to watching rehearsals from the side rather than from the middle of the audience. She proposed using chairs in three blocks around a central acting area. The performers would then have to turn and move in ways that allowed people in different positions to follow the story. The plan also provided wider routes around the edges of the acting area than the trial platform had allowed. The property manager approved it for the first production."
+            },
+            {
+              "label": "S3-D",
+              "text": "Learning to act towards three different blocks of seats was harder than members expected. Actors who had rarely needed to consider the view from behind them now found that some actions were hidden from a substantial part of the audience. At rehearsals, the director asked a different volunteer to sit in each block and record when a significant movement was difficult to see. These records were not assessments of the actors' artistic ability; they identified particular moments in the production when a viewpoint mattered. The director sometimes moved a chair or shifted an activity by a few feet. Other problems were solved by changing the direction in which a performer turned. Rehearsals concentrated on those limited alterations rather than demanding entirely new performances."
+            },
+            {
+              "label": "S3-E",
+              "text": "A more complicated obstacle involved sound. The hard walls and the high roof made spoken words less distinct than the players were used to. The group considered buying an amplification system, but borrowing one for a trial revealed that making voices louder did not necessarily make every word easier to distinguish. A technician suggested hanging fabric at selected points around the acting area. Members tested several positions while volunteers stood in different seating blocks and listened. The fabric did not cure every difficulty, but it improved the parts of the room that had caused the most complaints in the trial. The group finally used the borrowed equipment only for announcements, rather than for dialogue in the production."
+            },
+            {
+              "label": "S3-F",
+              "text": "When tickets went on sale, members anticipated that people would try to choose the seats nearest the position traditionally occupied by the stage. They discovered that explaining the arrangement on the booking page helped customers understand why no single block could be described as the front row. A picture showed the shape of the seating plan, the paths to each block and the position of the entrance. The group invited ticket holders to speak to a volunteer if they needed an accessible place or wanted to know more about the seating arrangement. It did not give customers an option to change seats after the performance began. The aim was to prevent unnecessary movement while people were watching."
+            },
+            {
+              "label": "S3-G",
+              "text": "After the performance, comments from visitors revealed two different attitudes. A few people missed the familiar division between the stage and the audience. They said that the closeness of the actors made it difficult to forget they were sitting in a market building. Others enjoyed noticing details that had previously been hidden by the distance between the stage and the chairs. The group recorded both reactions because neither could simply be dismissed as evidence of a poorly presented performance. When reviewing the comments, the director noted that some people in the same seating block had expressed quite different preferences. A better view of one particular moment did not explain all differences in the audience's experience."
+            },
+            {
+              "label": "S3-H",
+              "text": "By the end of the rehearsal season, the players had found another building where they could perform. They chose not to reproduce the market setting exactly in their new home. Instead, the director asked which lessons could be carried over: the habit of testing a view from several positions, the ease of moving smaller objects and the value of telling audiences about unusual arrangements in advance. The new venue had a conventional stage, and there was no reason to abandon it merely to prove that the recent experiment had worked. The group had learned that a change imposed by necessity could produce lasting improvements even when the particular solution that prompted them was no longer required."
+            }
+          ],
+          "questions": [
+            {
+              "type": "true_false_not_given",
+              "prompt": "Several other buildings were offered to the group for the full duration of rehearsals.",
+              "instruction": "Do the statements agree with the information in the text?",
+              "acceptedAnswers": [
+                "FALSE"
+              ],
+              "evidenceParagraph": "S3-A",
+              "evidenceQuote": "the market hall was the only space made available for the whole rehearsal season",
+              "rationaleEn": "Only the market hall was available for that entire period.",
+              "rationaleBn": "পুরো মহড়ার মৌসুমের জন্য শুধু মার্কেট হল পাওয়া গিয়েছিল।",
+              "options": [
+                {
+                  "id": "TRUE",
+                  "label": "TRUE"
+                },
+                {
+                  "id": "FALSE",
+                  "label": "FALSE"
+                },
+                {
+                  "id": "NOT GIVEN",
+                  "label": "NOT GIVEN"
+                }
+              ],
+              "tag": "true_false_not_given"
+            },
+            {
+              "type": "true_false_not_given",
+              "prompt": "The group had permission to keep its stage materials in the public routes overnight.",
+              "instruction": "Do the statements agree with the information in the text?",
+              "acceptedAnswers": [
+                "FALSE"
+              ],
+              "evidenceParagraph": "S3-B",
+              "evidenceQuote": "no theatre equipment could be left in the public routes overnight",
+              "rationaleEn": "Leaving equipment in public routes was prohibited.",
+              "rationaleBn": "পাবলিক চলাচলের পথে রাতভর থিয়েটারের সরঞ্জাম রাখা নিষিদ্ধ ছিল।",
+              "options": [
+                {
+                  "id": "TRUE",
+                  "label": "TRUE"
+                },
+                {
+                  "id": "FALSE",
+                  "label": "FALSE"
+                },
+                {
+                  "id": "NOT GIVEN",
+                  "label": "NOT GIVEN"
+                }
+              ],
+              "tag": "true_false_not_given"
+            },
+            {
+              "type": "true_false_not_given",
+              "prompt": "A member of the lighting team suggested the seating arrangement that was approved.",
+              "instruction": "Do the statements agree with the information in the text?",
+              "acceptedAnswers": [
+                "TRUE"
+              ],
+              "evidenceParagraph": "S3-C",
+              "evidenceQuote": "A suggestion came from a lighting volunteer",
+              "rationaleEn": "The lighting volunteer proposed the approved three-block arrangement.",
+              "rationaleBn": "লাইটিং দলের স্বেচ্ছাসেবক অনুমোদিত তিন ব্লকের আসনব্যবস্থা প্রস্তাব করেন।",
+              "options": [
+                {
+                  "id": "TRUE",
+                  "label": "TRUE"
+                },
+                {
+                  "id": "FALSE",
+                  "label": "FALSE"
+                },
+                {
+                  "id": "NOT GIVEN",
+                  "label": "NOT GIVEN"
+                }
+              ],
+              "tag": "true_false_not_given"
+            },
+            {
+              "type": "true_false_not_given",
+              "prompt": "The lighting volunteer had worked on more productions than the director.",
+              "instruction": "Do the statements agree with the information in the text?",
+              "acceptedAnswers": [
+                "NOT GIVEN"
+              ],
+              "evidenceParagraph": "S3-C",
+              "evidenceQuote": "accustomed to watching rehearsals from the side",
+              "rationaleEn": "The text describes where she watched, not the number of productions.",
+              "rationaleBn": "তিনি কোন দিক থেকে মহড়া দেখতেন বলা হয়েছে, বেশি প্রযোজনায় কাজ করেছেন কি না বলা হয়নি।",
+              "options": [
+                {
+                  "id": "TRUE",
+                  "label": "TRUE"
+                },
+                {
+                  "id": "FALSE",
+                  "label": "FALSE"
+                },
+                {
+                  "id": "NOT GIVEN",
+                  "label": "NOT GIVEN"
+                }
+              ],
+              "tag": "true_false_not_given"
+            },
+            {
+              "type": "true_false_not_given",
+              "prompt": "The borrowed audio equipment was eventually used for announcements alone.",
+              "instruction": "Do the statements agree with the information in the text?",
+              "acceptedAnswers": [
+                "TRUE"
+              ],
+              "evidenceParagraph": "S3-E",
+              "evidenceQuote": "used the borrowed equipment only for announcements",
+              "rationaleEn": "It was not used for the production dialogue.",
+              "rationaleBn": "ধার নেওয়া অডিও সরঞ্জাম শুধু ঘোষণা দিতে ব্যবহৃত হয়েছিল, সংলাপে নয়।",
+              "options": [
+                {
+                  "id": "TRUE",
+                  "label": "TRUE"
+                },
+                {
+                  "id": "FALSE",
+                  "label": "FALSE"
+                },
+                {
+                  "id": "NOT GIVEN",
+                  "label": "NOT GIVEN"
+                }
+              ],
+              "tag": "true_false_not_given"
+            },
+            {
+              "type": "short_answer",
+              "prompt": "At the end of every evening, the group stored its items inside a ______.",
+              "instruction": "Choose NO MORE THAN 2 WORDS from the passage for each answer.",
+              "acceptedAnswers": [
+                "lockable storeroom"
+              ],
+              "evidenceParagraph": "S3-B",
+              "evidenceQuote": "moved into a lockable storeroom",
+              "rationaleEn": "The lockable storeroom was the approved place for storage.",
+              "rationaleBn": "দিন শেষে সব জিনিস তালা দেওয়া যায় এমন স্টোররুমে রাখতে হতো।",
+              "maxWords": 2,
+              "tag": "completion"
+            },
+            {
+              "type": "short_answer",
+              "prompt": "The lighting volunteer proposed arranging seats around a ______.",
+              "instruction": "Choose NO MORE THAN 3 WORDS from the passage for each answer.",
+              "acceptedAnswers": [
+                "central acting area"
+              ],
+              "evidenceParagraph": "S3-C",
+              "evidenceQuote": "three blocks around a central acting area",
+              "rationaleEn": "The new seating layout surrounded a central acting area.",
+              "rationaleBn": "নতুন আসনগুলো কেন্দ্রীয় অভিনয়ের জায়গার চারদিকে ছিল।",
+              "maxWords": 3,
+              "tag": "completion"
+            },
+            {
+              "type": "short_answer",
+              "prompt": "To deal with difficulties caused by the room's acoustics, the technician suggested suspending ______.",
+              "instruction": "Choose NO MORE THAN 1 WORD from the passage for each answer.",
+              "acceptedAnswers": [
+                "fabric"
+              ],
+              "evidenceParagraph": "S3-E",
+              "evidenceQuote": "suggested hanging fabric at selected points",
+              "rationaleEn": "Fabric was hung to address listening difficulties.",
+              "rationaleBn": "শব্দ বোঝার সমস্যায় নির্বাচিত জায়গায় কাপড় ঝোলানোর প্রস্তাব দেওয়া হয়েছিল।",
+              "maxWords": 1,
+              "tag": "completion"
+            },
+            {
+              "type": "short_answer",
+              "prompt": "Customers could see how the seats and entrance were arranged by looking at a ______ on the booking page.",
+              "instruction": "Choose NO MORE THAN 1 WORD from the passage for each answer.",
+              "acceptedAnswers": [
+                "picture"
+              ],
+              "evidenceParagraph": "S3-F",
+              "evidenceQuote": "A picture showed the shape of the seating plan",
+              "rationaleEn": "An online picture showed this arrangement.",
+              "rationaleBn": "বুকিং পেজে একটি ছবি দিয়ে আসনব্যবস্থা দেখানো হয়েছিল।",
+              "maxWords": 1,
+              "tag": "completion"
+            },
+            {
+              "type": "mcq_single",
+              "prompt": "What did the condition concerning storage encourage the group to do?",
+              "instruction": "Choose the correct answer.",
+              "acceptedAnswers": [
+                "B"
+              ],
+              "evidenceParagraph": "S3-B",
+              "evidenceQuote": "replaced their heavy wooden walls with a collection of smaller objects",
+              "rationaleEn": "They adopted less bulky, easier-to-move scenery.",
+              "rationaleBn": "তারা ভারী দেয়ালের বদলে সরানো সহজ ছোট জিনিস ব্যবহার করেছিল।",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "Increase the number of walls used on stage"
+                },
+                {
+                  "id": "B",
+                  "label": "Adopt scenery that could be moved more easily"
+                },
+                {
+                  "id": "C",
+                  "label": "Reduce the number of rehearsal evenings"
+                },
+                {
+                  "id": "D",
+                  "label": "Begin hiring equipment from the weekday traders"
+                }
+              ],
+              "tag": "multiple_choice"
+            },
+            {
+              "type": "mcq_single",
+              "prompt": "What did the volunteers' rehearsal notes help the director to identify?",
+              "instruction": "Choose the correct answer.",
+              "acceptedAnswers": [
+                "C"
+              ],
+              "evidenceParagraph": "S3-D",
+              "evidenceQuote": "identified particular moments in the production when a viewpoint mattered",
+              "rationaleEn": "The notes indicated specific visibility problems.",
+              "rationaleBn": "কোন নির্দিষ্ট মুহূর্তে দর্শকের দৃষ্টিকোণ সমস্যা তৈরি করছিল তা নোটে ধরা পড়েছিল।",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "Which actors deserved the most important roles"
+                },
+                {
+                  "id": "B",
+                  "label": "Which customers wanted access to the storeroom"
+                },
+                {
+                  "id": "C",
+                  "label": "Which moments were difficult to see from certain seats"
+                },
+                {
+                  "id": "D",
+                  "label": "Which actors had previously performed in the market"
+                }
+              ],
+              "tag": "multiple_choice"
+            },
+            {
+              "type": "mcq_single",
+              "prompt": "Why was the initial attempt at amplification not considered a complete solution?",
+              "instruction": "Choose the correct answer.",
+              "acceptedAnswers": [
+                "A"
+              ],
+              "evidenceParagraph": "S3-E",
+              "evidenceQuote": "making voices louder did not necessarily make every word easier to distinguish",
+              "rationaleEn": "Increased loudness did not guarantee clearer speech.",
+              "rationaleBn": "শব্দ জোরে হলেই প্রতিটি কথা স্পষ্ট হয় না।",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "Increased volume did not always improve clarity"
+                },
+                {
+                  "id": "B",
+                  "label": "The equipment could make announcements only"
+                },
+                {
+                  "id": "C",
+                  "label": "The group had to record sound before rehearsing"
+                },
+                {
+                  "id": "D",
+                  "label": "The amplified voices could not be heard in any block"
+                }
+              ],
+              "tag": "multiple_choice"
+            },
+            {
+              "type": "mcq_single",
+              "prompt": "What did the director recognise when examining the audience's comments?",
+              "instruction": "Choose the correct answer.",
+              "acceptedAnswers": [
+                "D"
+              ],
+              "evidenceParagraph": "S3-G",
+              "evidenceQuote": "some people in the same seating block had expressed quite different preferences",
+              "rationaleEn": "Seating position alone did not determine enjoyment.",
+              "rationaleBn": "একই ব্লকের দর্শকদের পছন্দও ভিন্ন ছিল; শুধু আসনের অবস্থান দিয়ে অভিজ্ঞতা বোঝা যায় না।",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "Everyone in a particular block had the same experience"
+                },
+                {
+                  "id": "B",
+                  "label": "Dislike of the setting was proof of a poor performance"
+                },
+                {
+                  "id": "C",
+                  "label": "Only people who had never seen theatre enjoyed the arrangement"
+                },
+                {
+                  "id": "D",
+                  "label": "Reactions were not entirely explained by seating position"
+                }
+              ],
+              "tag": "multiple_choice"
+            },
+            {
+              "type": "mcq_single",
+              "prompt": "Which attitude did the group adopt when it moved to its next building?",
+              "instruction": "Choose the correct answer.",
+              "acceptedAnswers": [
+                "C"
+              ],
+              "evidenceParagraph": "S3-H",
+              "evidenceQuote": "there was no reason to abandon it merely to prove that the recent experiment had worked",
+              "rationaleEn": "Useful lessons were carried over without insisting on the same layout.",
+              "rationaleBn": "আগের পরীক্ষার শিক্ষাগুলো গ্রহণ করেছে, তবে একই বিন্যাস বাধ্যতামূলক করেনি।",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "Never change seating plans in another building"
+                },
+                {
+                  "id": "B",
+                  "label": "Reproduce the market layout even where it is unsuitable"
+                },
+                {
+                  "id": "C",
+                  "label": "Retain useful lessons without automatically copying the old solution"
+                },
+                {
+                  "id": "D",
+                  "label": "Discard everything learned during the temporary arrangement"
+                }
+              ],
+              "tag": "multiple_choice"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "writing": {
+    "academic": {
+      "task1": {
+        "prompt": "The table gives the percentage of households in the fictional town of Brindle that took part in four kinds of leisure activity at least once in a typical month in 2012, 2018 and 2024. Households could report more than one activity. Describe the main features of the data and compare relevant figures. Write at least 150 words.",
+        "chart": {
+          "title": "Households taking part in selected leisure activities, Brindle (illustrative data)",
+          "unit": "Percent of households",
+          "columns": [
+            "2012",
+            "2018",
+            "2024"
+          ],
+          "rows": [
+            {
+              "label": "Using a public library",
+              "values": [
+                46,
+                42,
+                35
+              ]
+            },
+            {
+              "label": "Attending a live performance",
+              "values": [
+                21,
+                24,
+                29
+              ]
+            },
+            {
+              "label": "Taking part in organised sport",
+              "values": [
+                28,
+                34,
+                37
+              ]
+            },
+            {
+              "label": "Online creative activities",
+              "values": [
+                12,
+                26,
+                49
+              ]
+            }
+          ]
+        },
+        "checklist": [
+          "Give a concise introduction that describes what the table measures.",
+          "Include an overview: library participation fell; the other three activities rose; online creative activities experienced the largest increase.",
+          "Support comparisons with selected figures. In 2012 libraries were highest (46%) and online activities were lowest (12%); by 2024 online activities were highest (49%) and live performances lowest (29%).",
+          "Compare percentage-point changes rather than confusing them with relative percentage growth. The online figure rose by 37 percentage points.",
+          "Do not add an explanation for the trends or add the four categories together; multiple responses were permitted.",
+          "Write continuous paragraphs of at least 150 words."
+        ]
+      },
+      "task2": {
+        "prompt": "Some people believe that traditional craft techniques should be preserved even when modern production methods are faster or less expensive. To what extent do you agree or disagree? Support your answer with reasons and relevant examples. Write at least 250 words.",
+        "checklist": [
+          "State the extent of your agreement or disagreement clearly.",
+          "Consider why traditional techniques may have cultural, educational or practical value, as well as the costs or benefits of modern production.",
+          "Develop a coherent argument with relevant examples.",
+          "Check vocabulary, grammatical accuracy and at least 250 words."
+        ]
+      }
+    },
+    "general_training": {
+      "task1": {
+        "prompt": "A friend has invited you to stay at their home during an upcoming visit to their town. Your travel dates have changed, so you can no longer arrive on the day you originally agreed. Write a letter to your friend. In your letter:",
+        "bullets": [
+          "Thank your friend for offering you a place to stay.",
+          "Explain why your travel arrangements have changed.",
+          "Suggest a new date or another way to meet during your visit."
+        ],
+        "salutation": "Dear Alex,",
+        "checklist": [
+          "Express thanks in a warm and natural tone.",
+          "Explain the changed dates and circumstances clearly.",
+          "Suggest an alternative and make it easy for your friend to respond.",
+          "Use an informal style and suitable closing; write at least 150 words."
+        ]
+      },
+      "task2": {
+        "prompt": "Some people choose to repair broken household items instead of replacing them with new ones. Do the advantages of repairing items outweigh the disadvantages? Give reasons for your answer and include relevant examples from your own knowledge or experience. Write at least 250 words.",
+        "checklist": [
+          "Discuss both benefits and disadvantages of repair rather than only one side.",
+          "Consider costs, convenience, durability, skills or environmental effects with relevant examples.",
+          "Give a clear, supported judgment about which side outweighs the other.",
+          "Use connected paragraphs, accurate language and at least 250 words."
+        ]
+      }
+    }
+  },
+  "speaking": {
+    "part1": {
+      "topics": [
+        {
+          "title": "Making plans",
+          "questions": [
+            "Do you usually plan your activities for the week in advance?",
+            "What kinds of plans are easiest for you to keep?",
+            "How do you feel when a plan changes unexpectedly?"
+          ]
+        },
+        {
+          "title": "Everyday objects",
+          "questions": [
+            "Is there an item you use every day?",
+            "Do you prefer to keep things for a long time or replace them often?",
+            "What do you consider before buying something for your home?"
+          ]
+        },
+        {
+          "title": "Time outdoors",
+          "questions": [
+            "Where do you like to spend time outdoors?",
+            "Has the amount of time you spend outdoors changed in recent years?",
+            "Do you prefer going outdoors alone or with other people? Why?"
+          ]
+        }
+      ]
+    },
+    "part2": {
+      "prompt": "Describe an object you have kept for a long time.",
+      "bulletPoints": [
+        "what the object is",
+        "how you originally obtained it",
+        "how you have used or looked after it",
+        "and explain why you have decided to keep it."
+      ],
+      "followUps": [
+        "Would you consider giving this object to someone else in the future?",
+        "Do you usually keep objects that have personal memories?"
+      ]
+    },
+    "part3": {
+      "topic": "Objects, consumption and personal value",
+      "questions": [
+        "Why do some people attach emotional value to ordinary objects?",
+        "How might advertising influence people’s decisions to replace things they already own?",
+        "What are the social and environmental benefits of repairing items instead of discarding them?",
+        "Why might some people prefer to buy newly made products rather than second-hand ones?",
+        "How can families pass on objects or traditions without keeping everything?",
+        "What changes could encourage future generations to use products for longer?"
+      ]
+    }
+  }
+}

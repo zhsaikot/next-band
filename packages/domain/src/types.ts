@@ -144,6 +144,8 @@ export interface AttemptResult {
   passageSnapshot?: Passage;
   isRetake?: boolean;
   assessmentStatus?: 'completed' | 'interrupted';
+  /** Links an objective result to its local four-skill simulation, when applicable. */
+  fullMockSessionId?: string;
   skill: Skill;
   track: ExamTrack;
   mode: 'practice' | 'strict_mock';
