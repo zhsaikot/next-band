@@ -1,23 +1,25 @@
 import React, { useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
-import { CheckCircle2, RotateCcw } from 'lucide-react';
+import { Link, Navigate, useSearchParams } from 'react-router-dom';
+import { ArrowRight, BookOpen, CheckCircle2, RotateCcw } from 'lucide-react';
 import { ERROR_TAG_LABELS, isDueToday } from '@nextband/domain';
-import { Badge, Button, Card, EmptyState, SegmentedControl } from '@nextband/ui';
+import { Badge, Button, Card, EmptyState } from '@nextband/ui';
 import { useAppStore } from '../../app/store.tsx';
-import { VocabularyStudio } from './VocabularyStudio.tsx';
 
 export const ReviewHubPage: React.FC = () => {
   const { reviewItems, completeReviewItem, vocabCards, dailyVocabulary, showBn } = useAppStore();
-  const [params, setParams] = useSearchParams();
-  const tab = params.get('tab') === 'vocab' ? 'vocab' : 'mistakes';
-  const setTab = (value: 'mistakes' | 'vocab') => {
-    setParams(value === 'vocab' ? { tab: 'vocab' } : {}, { replace: true });
-  };
+  const [params] = useSearchParams();
   const [revealedIds, setRevealedIds] = useState<string[]>([]);
 
   const dueMistakes = reviewItems.filter((item) => isDueToday(item));
   const dueVocab = vocabCards.filter((card) => isDueToday(card));
   const newCount=dailyVocabulary.ids.length-dailyVocabulary.completedIds.length;
+
+  // Preserve bookmarks and previously generated study-plan links.
+  if (params.get('tab') === 'vocab') {
+    const next = new URLSearchParams(params);
+    next.delete('tab');
+    return <Navigate to={'/vocabulary'+(next.size ? '?'+next.toString() : '')} replace/>;
+  }
 
   const reveal = (id: string) => {
     setRevealedIds((prev) => (prev.includes(id) ? prev : [...prev, id]));
@@ -26,23 +28,15 @@ export const ReviewHubPage: React.FC = () => {
   return (
     <div className="nb-stack-lg">
       <div className="nb-stack" style={{ gap: 6 }}>
-        <h1>{tab==='vocab' ? 'IELTS Vocabulary Studio' : 'Review Hub'}</h1>
-        {tab==='mistakes'&&<p style={{ color: 'var(--nb-muted)' }}>
+        <div className="nb-row-between"><h1>Mistake Notebook</h1><Badge tone={dueMistakes.length?'warning':'success'}>{dueMistakes.length} due</Badge></div>
+        <p style={{ color: 'var(--nb-muted)' }}>
           Spaced repetition keeps weak patterns sharp: wrong answers reset to tomorrow; successful retries move along <strong>1 → 3 → 7 → 14 days</strong>.
-        </p>}
+        </p>
       </div>
 
-      <SegmentedControl
-        ariaLabel="Switch review mode"
-        value={tab}
-        onChange={setTab}
-        options={[
-          { value: 'mistakes', label: `Mistake Notebook (${dueMistakes.length} due)` },
-          { value: 'vocab', label: newCount?`Vocabulary (${newCount} new)`:`Vocabulary (${dueVocab.length} due)` },
-        ]}
-      />
-
-      {tab === 'mistakes' && (
+      <Link to="/vocabulary" className="nb-btn nb-btn-secondary nb-review-vocab-link">
+        <BookOpen size={18}/> Vocabulary Studio <span>{newCount} new · {dueVocab.length} due</span><ArrowRight size={16}/>
+      </Link>
         <div className="nb-stack">
           {reviewItems.length === 0 ? (
             <EmptyState
@@ -124,9 +118,6 @@ export const ReviewHubPage: React.FC = () => {
             })
           )}
         </div>
-      )}
-
-      {tab === 'vocab' && <VocabularyStudio />}
     </div>
   );
 };

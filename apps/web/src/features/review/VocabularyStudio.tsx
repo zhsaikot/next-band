@@ -8,9 +8,12 @@ import { buildVocabularyQuiz, VOCAB_CATALOG, VOCAB_DETAILS, vocabularyGoal, type
 import { useVocabularyAudio } from './useVocabularyAudio.ts';
 import { DictionaryPanel, SaveButton, SavedWordsPanel } from './DictionaryPanel.tsx';
 import { curatedEntry } from '../../app/dictionary.ts';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 
 type Mode='daily'|'study'|'quiz'|'bank'|'dictionary'|'saved';
+const modeFromUrl=(mode:string|null):Mode=>mode==='revision'?'study':mode==='dictionary'?'dictionary':mode==='saved'?'saved':'daily';
+export function VocabularyPage(){return <div className="nb-stack-lg"><header className="nb-ielts-heading"><div><span className="nb-ielts-kicker">IELTS LANGUAGE BUILDER</span><h1>Vocabulary Studio</h1><p>Your daily words, English dictionary and personal word collection.</p></div><Link to="/review" className="nb-text-link"><RotateCcw size={15}/> Mistake Notebook</Link></header><VocabularyStudio/></div>;}
+
 type AudioControls=ReturnType<typeof useVocabularyAudio>;
 const formatDate=(value:string)=>new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',timeZone:'Asia/Dhaka'}).format(new Date(value));
 const isReviewedToday=(card:VocabCard,todayKey:string)=>Boolean(card.lastReviewedAt&&getDhakaDateKey(new Date(card.lastReviewedAt))===todayKey);
@@ -37,8 +40,8 @@ export function VocabularyStudio(){
  const audio=useVocabularyAudio();
  const [params]=useSearchParams();
  const requestedMode=params.get('mode');
- const [mode,setMode]=useState<Mode>(requestedMode==='revision'?'study':'daily');
- useEffect(()=>{audio.stop();setMode(requestedMode==='revision'?'study':'daily');setSelected(null);setBrowse(false);},[requestedMode,audio.stop]);
+ const [mode,setMode]=useState<Mode>(modeFromUrl(requestedMode));
+ useEffect(()=>{audio.stop();setMode(modeFromUrl(requestedMode));setSelected(null);setBrowse(false);},[requestedMode,audio.stop]);
  const [selected,setSelected]=useState<string|null>(null);
  const [browse,setBrowse]=useState(false);
  const [hideMeaning,setHideMeaning]=useState(false);

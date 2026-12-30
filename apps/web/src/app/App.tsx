@@ -22,6 +22,7 @@ import { SpeakingStudioPage } from '../features/speaking/SpeakingStudioPage.tsx'
 import { AICoachPage } from '../features/ai-coach/AICoachPage.tsx';
 import { ResultsPage } from '../features/results/ResultsPage.tsx';
 import { ReviewHubPage } from '../features/review/ReviewHubPage.tsx';
+import { VocabularyPage } from '../features/review/VocabularyStudio.tsx';
 import { ProgressPage } from '../features/progress/ProgressPage.tsx';
 import { StudentHubPage } from '../features/profile/StudentHubPage.tsx';
 import { ProfileSettingsPage } from '../features/settings/ProfileSettingsPage.tsx';
@@ -87,6 +88,7 @@ export const App: React.FC = () => (
               <Route path="/ai-coach" element={<AICoachPage/>}/>
               <Route path="/results/:attemptId" element={<ResultsPage/>}/>
               <Route path="/review" element={<ReviewHubPage/>}/>
+              <Route path="/vocabulary" element={<VocabularyPage/>}/>
               <Route path="/progress" element={<ProgressPage/>}/>
               <Route path="/profile" element={<StudentHubPage/>}/>
               <Route path="/settings" element={<ProfileSettingsPage/>}/>

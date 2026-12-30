@@ -49,8 +49,8 @@ export function buildTrainingPlan(input:TrainingInputs):StudyTask[]{
  const other=focus==='reading'?'listening':'reading';
  const urgent=daysUntilDhakaDate(profile.examDate,new Date(todayKey+'T00:00:00+06:00'));
  const unit=profile.dailyMinutes===15?4:profile.dailyMinutes===30?6:profile.dailyMinutes===45?8:10;
- if((input.newVocabCount??0)>0||done.has('task-vocabulary'))add('task-vocabulary','Learn Daily 5','আজকের নতুন শব্দ',5,'review','foundation','/review?tab=vocab','আজকের পাঁচটি নতুন শব্দ শিখুন ও উদাহরণ শুনুন।');
- if(dueReviewCount>0||input.dueVocabCount!==0||done.has('task-review'))add('task-review',dueReviewCount?'Review due mistakes':'Revise due vocabulary','রিভিশন ও শব্দচর্চা',Math.max(3,Math.min(10,unit)), 'review','foundation',dueReviewCount?'/review':'/review?tab=vocab&mode=revision',dueReviewCount?'আগের ভুলগুলো পুনরায় যাচাই করুন; নতুন স্কোরের সাথে মেশাবেন না।':'নির্ধারিত পুরোনো শব্দ পুনরায় অনুশীলন করুন।');
+ if((input.newVocabCount??0)>0||done.has('task-vocabulary'))add('task-vocabulary','Learn Daily 5','আজকের নতুন শব্দ',5,'review','foundation','/vocabulary','আজকের পাঁচটি নতুন শব্দ শিখুন ও উদাহরণ শুনুন।');
+ if(dueReviewCount>0||input.dueVocabCount!==0||done.has('task-review'))add('task-review',dueReviewCount?'Review due mistakes':'Revise due vocabulary','রিভিশন ও শব্দচর্চা',Math.max(3,Math.min(10,unit)), 'review','foundation',dueReviewCount?'/review':'/vocabulary?mode=revision',dueReviewCount?'আগের ভুলগুলো পুনরায় যাচাই করুন; নতুন স্কোরের সাথে মেশাবেন না।':'নির্ধারিত পুরোনো শব্দ পুনরায় অনুশীলন করুন।');
  const lessons=trackLessons(profile.track);
  const lesson=lessons.find(l=>done.has('learn:'+l.id))??lessons.find(l=>l.skill===focus&&!completedLessonIds.includes(l.id))??lessons.find(l=>!completedLessonIds.includes(l.id));
  if(lesson)add('learn:'+lesson.id,lesson.titleEn,lesson.titleBn,lesson.durationMinutes,'lesson',lesson.skill,'/learn/'+lesson.id,'দুর্বল স্কিলের কৌশল আগে শিখুন।',completedLessonIds.includes(lesson.id));

@@ -9,7 +9,9 @@ import {
   RotateCcw,
   Target,
   BarChart3,
-  BookOpen,
+  Bookmark,
+  Search,
+  Sparkles,
 } from 'lucide-react';
 import { isDueToday, daysUntilDhakaDate } from '@nextband/domain';
 import { buildTrainingPlan, firstAttempts, availableFor } from '../../app/training.ts';
@@ -25,7 +27,7 @@ export const TodayPage: React.FC = () => {
   const {
     profile,
     attempts,
-    reviewItems, vocabCards, dailyVocabulary,
+    reviewItems, vocabCards, dailyVocabulary, savedVocabulary,
     dailyLogs,
     studyMinutesToday,
     completedTaskIdsToday,
@@ -36,6 +38,8 @@ export const TodayPage: React.FC = () => {
   const dueMistakes = reviewItems.filter((item) => isDueToday(item)).length;
   const dueVocabCount = vocabCards.filter(card => isDueToday(card)).length;
   const newVocabCount=dailyVocabulary.ids.length-dailyVocabulary.completedIds.length;
+  const [dictionaryCount,setDictionaryCount]=React.useState<number|null>(null);
+  React.useEffect(()=>{let active=true;fetch(import.meta.env.BASE_URL+'dictionary/manifest.json').then(r=>r.ok?r.json():null).then(m=>{if(active&&Number.isInteger(m?.count)&&m.count>0)setDictionaryCount(m.count)}).catch(()=>{});return()=>{active=false}},[]);
   const tasks=buildTrainingPlan({profile,attempts,seenSetIds,completedLessonIds,dueReviewCount:dueMistakes,dueVocabCount,newVocabCount,completedTaskIdsToday,todayKey,writingDrafts,speakingCompletedIds,draftIds:Object.keys(readingDrafts)});
   const days=daysUntilDhakaDate(profile.examDate);
   const baseline=firstAttempts(attempts);
@@ -100,6 +104,23 @@ export const TodayPage: React.FC = () => {
         <Link to="/settings"><span className="nb-exam-label"><Target size={15}/> Target band</span><strong>{profile.targetBand ? profile.targetBand.toFixed(1) : 'Set goal'}</strong></Link>
         <Link to="/settings"><span className="nb-exam-label"><CalendarDays size={15}/> Exam countdown</span><strong>{days === null ? 'Set date' : days < 0 ? 'Update date' : days === 0 ? 'Today' : days + ' days'}</strong></Link>
       </section>
+      <section className="nb-today-vocab" aria-label="Vocabulary Studio">
+        <div className="nb-today-vocab-intro">
+          <div className="nb-today-vocab-art"><img src={ASSETS_3D.reading} alt="" width={72} height={72}/><span>Aa</span></div>
+          <div className="nb-today-vocab-copy">
+            <span className="nb-today-vocab-kicker">BUILD YOUR WORD POWER</span>
+            <h2><Link to="/vocabulary">Vocabulary Studio <ArrowRight size={17}/></Link></h2>
+            <p>{dictionaryCount!==null?dictionaryCount.toLocaleString('en-US')+' searchable dictionary entries':'Explore the English dictionary'} · IELTS daily practice</p>
+            <div className="nb-today-vocab-progress"><progress max={dailyVocabulary.ids.length||1} value={dailyVocabulary.completedIds.length} aria-label="Daily vocabulary progress"/><span>{dailyVocabulary.completedIds.length}/{dailyVocabulary.ids.length} today</span></div>
+          </div>
+        </div>
+        <div className="nb-today-vocab-actions">
+          <Link to="/vocabulary"><Sparkles size={19}/><strong>Daily 5</strong><small>{newVocabCount?newVocabCount+' new':dailyVocabulary.ids.length?'Complete':'Pool complete'}</small></Link>
+          <Link to="/vocabulary?mode=dictionary"><Search size={19}/><strong>Dictionary</strong><small>Look up words</small></Link>
+          <Link to="/vocabulary?mode=saved"><Bookmark size={19}/><strong>My words</strong><small>{savedVocabulary.length} saved</small></Link>
+        </div>
+        {dueVocabCount>0&&<Link className="nb-today-vocab-due" to="/vocabulary?mode=revision"><RotateCcw size={14}/>{dueVocabCount} {dueVocabCount===1?'word':'words'} due for revision <ArrowRight size={14}/></Link>}
+      </section>
       <section className="nb-stack-sm nb-ielts-skills" aria-label="Four IELTS skills">
         <div className="nb-row-between">
           <h2>Four IELTS skills</h2>
@@ -115,7 +136,6 @@ export const TodayPage: React.FC = () => {
       </section>
       <section className="nb-ielts-quick-actions" aria-label="IELTS assessment and review">
         <Link to="/mock"><span className="nb-ielts-action-icon"><ClipboardCheck size={21}/></span><span><strong>IELTS Mock Center</strong><small>{freshFull} full · {freshMocks} mini fresh sets</small></span><ArrowRight size={16}/></Link>
-        <Link to="/review?tab=vocab"><span className="nb-ielts-action-icon"><BookOpen size={21}/></span><span><strong>Vocabulary Studio</strong><small>{newVocabCount} new · {dueVocabCount} due</small></span><ArrowRight size={16}/></Link>
         <Link to="/review"><span className="nb-ielts-action-icon"><RotateCcw size={21}/></span><span><strong>Review mistakes</strong><small>{dueMistakes} due for review</small></span><ArrowRight size={16}/></Link>
       </section>
 
@@ -139,7 +159,7 @@ export const TodayPage: React.FC = () => {
 
               <div>
                 <Link to={nextTask?.route ?? "/practice"} className="nb-btn nb-btn-primary">
-                  {!nextTask ? 'Explore practice' : nextTask.kind === 'practice' ? 'Open recommended drill' : nextTask.route.includes('tab=vocab') ? 'Review vocabulary' : 'Start next step'}
+                  {!nextTask ? 'Explore practice' : nextTask.kind === 'practice' ? 'Open recommended drill' : nextTask.route.startsWith('/vocabulary') ? 'Review vocabulary' : 'Start next step'}
                   <ArrowRight size={16} aria-hidden="true" />
                 </Link>
               </div>

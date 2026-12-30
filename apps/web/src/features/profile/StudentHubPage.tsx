@@ -764,7 +764,7 @@ export const StudentHubPage: React.FC = () => {
                 : 'No overdue mistakes right now.'}
             </p>
             <Link to="/review" className="nb-btn nb-btn-full nb-btn-primary nb-btn-sm">
-              <RotateCcw size={14} /> Open Review Hub
+              <RotateCcw size={14} /> Open Mistake Notebook
             </Link>
           </Card>
 
@@ -773,6 +773,9 @@ export const StudentHubPage: React.FC = () => {
             <div className="nb-stack-sm" style={{ gap: 6 }}>
               <Link to="/practice" className="nb-btn nb-btn-secondary nb-btn-sm nb-btn-full" style={{ justifyContent: 'space-between' }}>
                 Practice Center <ArrowRight size={14} />
+              </Link>
+              <Link to="/vocabulary" className="nb-btn nb-btn-secondary nb-btn-sm nb-btn-full" style={{ justifyContent: 'space-between' }}>
+                Vocabulary Studio <ArrowRight size={14} />
               </Link>
               <Link to="/ai-coach" className="nb-btn nb-btn-secondary nb-btn-sm nb-btn-full" style={{ justifyContent: 'space-between' }}>
                 <span className="nb-row" style={{ gap: 6 }}>

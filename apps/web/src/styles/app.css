@@ -1441,3 +1441,44 @@
 .nb-mock-track-picker{display:grid;gap:4px;font-size:.74rem;color:var(--nb-muted);min-width:158px}.nb-mock-track-picker .nb-text-input{min-height:36px;max-width:220px;font-size:.85rem;padding:7px 10px}@media(max-width:680px){.nb-mock-catalog-heading{display:grid;grid-template-columns:1fr;gap:7px}.nb-mock-track-picker{display:flex;align-items:center;gap:8px}.nb-mock-track-picker .nb-text-input{width:160px}.nb-mock-center-hero p{font-size:.86rem}}
 
 .nb-mock-speaking-mobile-footer{display:none}@media(max-width:680px){.nb-mock-speaking-mobile-footer{position:fixed;bottom:0;left:0;right:0;z-index:7;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 12px calc(9px + env(safe-area-inset-bottom));background:var(--nb-surface);border-top:1px solid var(--nb-border-subtle);box-shadow:0 -3px 12px #0000000c}.nb-mock-speaking-mobile-footer>div{display:grid;gap:2px}.nb-mock-speaking-mobile-footer small{font-size:.69rem;color:var(--nb-muted)}.nb-mock-speaking-mobile-footer strong{font-size:1.15rem;color:var(--nb-primary);font-variant-numeric:tabular-nums}.nb-mock-speaking-mobile-footer>.nb-btn{min-width:60%}.nb-mock-speaking-timer>.nb-btn{display:none!important}.nb-mock-speaking-main:has(+.nb-mock-speaking-mobile-footer){padding-bottom:105px}}
+
+/* First-class vocabulary entry: one-tap learning, lookup and saved collection. */
+.nb-bottom-nav{grid-template-columns:repeat(6,minmax(0,1fr))}
+.nb-bottom-link{min-width:0}
+.nb-bottom-link>span{white-space:nowrap}
+@media(max-width:359px){.nb-bottom-link{font-size:.65rem;gap:3px}.nb-bottom-link>svg{width:18px;height:18px}}
+@media(min-width:960px){.nb-sidebar{overflow-y:auto}.nb-nav-list{gap:2px}.nb-nav-link{min-height:40px;padding-block:9px}.nb-sidebar-footer{margin-top:14px}}
+.nb-today-vocab{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);align-items:center;gap:18px;padding:18px 20px;border:1px solid #1b8071;border-radius:20px;background:linear-gradient(118deg,#075d55,#0c7465);color:#fafffd;box-shadow:0 8px 24px #075d5515}
+.nb-today-vocab-intro{display:flex;align-items:center;gap:14px;min-width:0}
+.nb-today-vocab-art{width:76px;height:76px;flex:none;position:relative;display:grid;place-items:center;border-radius:18px;background:#ffffff18}
+.nb-today-vocab-art img{width:75px;height:75px;object-fit:contain}
+.nb-today-vocab-art>span{position:absolute;right:-5px;bottom:-3px;background:#e7cfff;color:#3c2c64;padding:3px 8px;border-radius:8px;font-size:.8rem;font-weight:850;box-shadow:0 3px 7px #102c2540}
+.nb-today-vocab-copy{min-width:0;flex:1}
+.nb-today-vocab-kicker{font-size:.64rem;font-weight:800;letter-spacing:.075em;color:#b9f4dc}
+.nb-today-vocab h2{font-size:clamp(1rem,1.8vw,1.35rem);line-height:1.2;margin:5px 0}
+.nb-today-vocab h2 a{display:inline-flex;align-items:center;gap:5px;color:white;text-decoration:none}
+.nb-today-vocab h2 a svg{flex-shrink:0}
+.nb-today-vocab-copy>p{font-size:.77rem;line-height:1.45;color:#e0f6eb}
+.nb-today-vocab-progress{display:flex;align-items:center;gap:9px;margin-top:9px}
+.nb-today-vocab-progress progress{width:min(112px,44%);height:6px;border:0;border-radius:8px;overflow:hidden;accent-color:#a9f1cc;background:#ffffff38}
+.nb-today-vocab-progress progress::-webkit-progress-bar{background:#ffffff38;border-radius:8px}
+.nb-today-vocab-progress progress::-webkit-progress-value{background:#a9f1cc;border-radius:8px}
+.nb-today-vocab-progress span{font-size:.75rem;font-weight:700;color:#e0f6eb}
+.nb-today-vocab-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.nb-today-vocab-actions a{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;min-width:0;min-height:92px;border:1px solid #ffffff47;color:#fff;background:#ffffff14;border-radius:13px;padding:11px 10px;text-decoration:none}
+.nb-today-vocab-actions a:first-child{background:#e6fbf0;color:#075d55;border-color:#e6fbf0}
+.nb-today-vocab-actions a:hover{box-shadow:0 0 0 2px #b9f4dc inset}
+.nb-today-vocab-actions strong{font-size:.83rem;line-height:1.15}
+.nb-today-vocab-actions small{font-size:.69rem;line-height:1.2;opacity:.9;overflow-wrap:anywhere}
+.nb-today-vocab a:focus-visible{outline:2px solid #d0ffe7;outline-offset:3px}
+.nb-today-vocab-due{grid-column:1/-1;display:flex;align-items:center;gap:7px;color:#e6fbf0;font-size:.79rem;font-weight:700;text-decoration:none;min-height:30px;border-top:1px solid #ffffff38;padding-top:7px;margin-top:-8px}
+.nb-ielts-quick-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+.nb-review-vocab-link{justify-content:flex-start;flex-wrap:wrap;gap:8px}
+.nb-review-vocab-link span{margin-left:auto;font-size:.77rem;font-weight:500}
+@media(max-width:719px){
+ .nb-today-vocab{grid-template-columns:minmax(0,1fr);gap:12px;padding:13px 12px;border-radius:16px}
+ .nb-today-vocab-intro{gap:12px}.nb-today-vocab-art{width:58px;height:58px;border-radius:13px}.nb-today-vocab-art img{width:56px;height:56px}
+ .nb-today-vocab h2{font-size:1.15rem}.nb-today-vocab-copy>p{font-size:.73rem}.nb-today-vocab-progress{margin-top:6px}
+ .nb-today-vocab-actions{gap:6px}.nb-today-vocab-actions a{padding:8px 7px;min-height:71px;gap:3px}.nb-today-vocab-actions a>svg{width:16px;height:16px}.nb-today-vocab-actions strong{font-size:.77rem}.nb-today-vocab-actions small{font-size:.65rem}
+}
+@media(max-width:359px){.nb-today-vocab-intro{gap:9px}.nb-today-vocab-copy>p{font-size:.69rem}.nb-today-vocab-actions a{padding-inline:6px}.nb-today-vocab-actions strong{font-size:.7rem}}

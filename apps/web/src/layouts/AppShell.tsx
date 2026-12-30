@@ -3,6 +3,7 @@ import { NavLink, Outlet } from 'react-router-dom';
 import {
   BarChart3,
   BookOpen,
+  BookA,
   ClipboardCheck,
   Home,
   Moon,
@@ -25,10 +26,11 @@ export const AppShell: React.FC = () => {
     { to: '/today', label: 'Today', icon: Home },
     { to: '/learn', label: 'Learn', icon: BookOpen },
     { to: '/practice', label: 'Practice', icon: Target },
+    { to: '/vocabulary', label: 'Vocabulary Studio', icon: BookA },
     { to: '/mock', label: 'IELTS mock tests', icon: ClipboardCheck },
     {
       to: '/review',
-      label: 'Review & Vocabulary',
+      label: 'Mistake Notebook',
       icon: RotateCcw,
       badge: dueCount > 0 ? dueCount : undefined,
     },
@@ -37,11 +39,12 @@ export const AppShell: React.FC = () => {
     { to: '/profile', label: 'Profile', icon: User },
   ];
 
-  // Keep five mobile tabs; Review remains a direct Today and Profile action.
+  // Vocabulary is a first-class destination; keep every existing primary tab.
   const mobileNavItems = [
     { to: '/today', label: 'Today', icon: Home },
     { to: '/learn', label: 'Learn', icon: BookOpen },
     { to: '/practice', label: 'Practice', icon: Target },
+    { to: '/vocabulary', label: 'Vocab', icon: BookA },
     { to: '/mock', label: 'Mocks', icon: ClipboardCheck },
     { to: '/profile', label: 'Profile', icon: User },
   ];
@@ -141,6 +144,7 @@ export const AppShell: React.FC = () => {
           <NavLink
             key={to}
             to={to}
+            aria-label={to==='/vocabulary'?'Vocabulary Studio':undefined}
             className={({ isActive }) =>
               ['nb-bottom-link', isActive ? 'nb-bottom-link-active' : '']
                 .filter(Boolean)
