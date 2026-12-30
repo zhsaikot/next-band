@@ -50,7 +50,7 @@ export const LandingPage: React.FC = () => {
   return (
     <div className="nb-landing">
       <header className="nb-landing-nav">
-        <BrandMark size={32} showWordmark />
+        <BrandMark size={32} showWordmark showTagline />
         <div className="nb-landing-actions">
           <Button variant="ghost" size="sm" className="nb-landing-how" onClick={()=>document.getElementById("landing-skills")?.scrollIntoView({behavior:"smooth"})}>How it works</Button>
           <Button
@@ -78,8 +78,9 @@ export const LandingPage: React.FC = () => {
             <h1 className="nb-landing-title">
               Your next IELTS <span className="nb-landing-title-break">band starts here.</span>
             </h1>
+            <div className="nb-landing-track-pills"><span>Academic</span><span>General Training</span></div>
             <p className="nb-landing-description">
-              Learn, practice and improve with a bilingual English &amp; Bangla IELTS study plan, timed practice and helpful review.
+              Prepare for IELTS with a daily plan, four skill studios, timed mini mocks and bilingual English &amp; Bangla explanations.
             </p>
             <div className="nb-row nb-landing-ctas">
               <Link
@@ -110,9 +111,8 @@ export const LandingPage: React.FC = () => {
           />
         </section>
 
-        <PwaInstallPanel compact />
         <div id="landing-skills" className="nb-row-between nb-landing-skills-heading">
-          <h2>Practice all four skills</h2>
+          <h2>Practice all four IELTS skills</h2>
           <Link to={account?"/learn":"/register"} className="nb-btn nb-btn-ghost nb-btn-sm">{account?"Open lessons":"Get started"} <ArrowRight size={14} /></Link>
         </div>
         {/* 4 Pastel Skill Cards */}
@@ -133,6 +133,7 @@ export const LandingPage: React.FC = () => {
           ))}
         </section>
 
+        <PwaInstallPanel compact />
         {/* Independent practice bottom strip */}
         <Card className="nb-row-between" style={{ padding: '18px 24px' }}>
           <div className="nb-row" style={{ gap: 16 }}>

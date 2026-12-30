@@ -5,12 +5,18 @@ import {
   CalendarDays,
   CheckCircle2,
   Clock,
+  ClipboardCheck,
+  RotateCcw,
+  Target,
+  BarChart3,
 } from 'lucide-react';
 import { isDueToday, daysUntilDhakaDate } from '@nextband/domain';
-import { buildTrainingPlan, firstAttempts } from '../../app/training.ts';
+import { buildTrainingPlan, firstAttempts, availableFor } from '../../app/training.ts';
 import { Badge, Card } from '@nextband/ui';
 import { ASSETS_3D } from '../../assets/3d/index.ts';
-import { StudyCalendar, TargetRing } from '../../components/StudyWidgets.tsx';
+import { StudyCalendar } from '../../components/StudyWidgets.tsx';
+import { TRAINING_WRITING_TASKS } from '../../fixtures/trainingContent.ts';
+import { MOCK_BANK } from '../../fixtures/contentBank.ts';
 import { useAppStore } from '../../app/store.tsx';
 
 export const TodayPage: React.FC = () => {
@@ -31,33 +37,43 @@ export const TodayPage: React.FC = () => {
   const baseline=firstAttempts(attempts);
 
   const nextTask = tasks.find((t) => !t.completed);
-  const latestReading = baseline.find((a) => a.skill === 'reading'&&a.track===profile.track);
+  const latestReading = baseline.find(a => a.skill === 'reading' && a.track === profile.track);
+  const latestListening = baseline.find(a => a.skill === 'listening');
+  const writingCount = TRAINING_WRITING_TASKS.filter(t => (t.track === 'both' || t.track === profile.track) && writingDrafts[t.id]?.submitted).length;
+  const speakingCount = speakingCompletedIds.length;
+  const freshMocks = MOCK_BANK.filter(set => availableFor(set, profile.track) && !seenSetIds.includes(set.id) && !attempts.some(a => a.setId === set.id)).length;
+  const completedToday = tasks.filter(t => t.completed).length;
+  const trackName = profile.track === 'academic' ? 'Academic' : 'General Training';
 
   const skillCards = [
     {
       title: 'Listening',
-      desc: 'Build listening accuracy with fresh recordings.',
+      desc: 'Audio & listening drills',
+      status: latestListening ? `${latestListening.accuracyPercent}% latest accuracy` : 'No attempt yet',
       img: ASSETS_3D.listening,
       cls: 'nb-skill-listening-card',
       to: '/listening',
     },
     {
       title: 'Reading',
-      desc: 'Improve reading speed and evidence skills.',
+      desc: 'Passages & question types',
+      status: latestReading ? `${latestReading.accuracyPercent}% latest accuracy` : 'No attempt yet',
       img: ASSETS_3D.reading,
       cls: 'nb-skill-reading-card',
       to: '/practice?skill=reading',
     },
     {
       title: 'Writing',
-      desc: 'Plan, write and self-review responses.',
+      desc: 'Task 1 & Task 2',
+      status: writingCount ? `${writingCount} self-reviewed` : 'No task reviewed',
       img: ASSETS_3D.writing,
       cls: 'nb-skill-writing-card',
       to: '/writing',
     },
     {
       title: 'Speaking',
-      desc: 'Practice fluency with prep & record timers.',
+      desc: 'Parts 1, 2 & 3',
+      status: speakingCount ? `${speakingCount} topics completed` : 'No topic completed',
       img: ASSETS_3D.speaking,
       cls: 'nb-skill-speaking-card',
       to: '/speaking',
@@ -66,19 +82,36 @@ export const TodayPage: React.FC = () => {
 
   return (
     <div className="nb-stack-lg">
-      {/* Header */}
-      <div className="nb-row-between">
-        <div className="nb-stack-sm" style={{ gap: 4 }}>
-          <h1>Ready for your next band?</h1>
-          <div className="nb-row" style={{ gap: 8 }}>
-            <span style={{ fontSize: '0.9rem', color: 'var(--nb-muted)' }}>Adaptive study plan{days!==null&&days>=0?' · '+days+' days to exam':''}</span>
-            <Badge tone="primary">
-              {profile.track === 'academic' ? 'Academic' : 'General Training'}
-              {profile.targetBand ? ` · Target ${profile.targetBand.toFixed(1)}` : ''}
-            </Badge>
-          </div>
+      <header className="nb-ielts-heading">
+        <div>
+          <span className="nb-ielts-kicker">YOUR PREPARATION JOURNEY</span>
+          <h1>IELTS Study Dashboard</h1>
+          <Link className="nb-ielts-start-link" to={nextTask?.route ?? '/practice'}>{nextTask ? "Start today's plan" : "Explore more practice"} <ArrowRight size={15}/></Link>
         </div>
-      </div>
+        <Link to="/settings" className="nb-btn nb-btn-secondary nb-btn-sm"><Target size={15}/> Edit study plan</Link>
+      </header>
+      <section className="nb-exam-summary" aria-label="Your IELTS exam goals">
+        <div><span className="nb-exam-label"><ClipboardCheck size={15}/> IELTS track</span><strong>{trackName}</strong></div>
+        <Link to="/settings"><span className="nb-exam-label"><Target size={15}/> Target band</span><strong>{profile.targetBand ? profile.targetBand.toFixed(1) : 'Set goal'}</strong></Link>
+        <Link to="/settings"><span className="nb-exam-label"><CalendarDays size={15}/> Exam countdown</span><strong>{days === null ? 'Set date' : days < 0 ? 'Update date' : days === 0 ? 'Today' : days + ' days'}</strong></Link>
+      </section>
+      <section className="nb-stack-sm nb-ielts-skills" aria-label="Four IELTS skills">
+        <div className="nb-row-between">
+          <h2>Four IELTS skills</h2>
+          <Link className="nb-text-link" to="/progress">View progress <ArrowRight size={14}/></Link>
+        </div>
+        <div className="nb-skill-grid nb-ielts-skill-grid">
+          {skillCards.map(skill => <Link key={skill.title} to={skill.to} className={`nb-skill-card ${skill.cls}`}>
+            <div className="nb-ielts-skill-top"><img src={skill.img} alt="" width={64} height={64} className="nb-skill-art"/><ArrowRight size={16} aria-hidden="true"/></div>
+            <div className="nb-ielts-skill-copy"><h3>{skill.title}</h3><p>{skill.desc}</p><span className="nb-ielts-skill-status">{skill.status}</span></div>
+          </Link>)}
+        </div>
+        <p className="nb-ielts-skill-note">Reading &amp; Listening show first-attempt accuracy; Writing &amp; Speaking show practice activity, not band scores.</p>
+      </section>
+      <section className="nb-ielts-quick-actions" aria-label="IELTS assessment and review">
+        <Link to="/mock"><span className="nb-ielts-action-icon"><ClipboardCheck size={21}/></span><span><strong>IELTS mini mocks</strong><small>{freshMocks} fresh timed sets</small></span><ArrowRight size={16}/></Link>
+        <Link to="/review"><span className="nb-ielts-action-icon"><RotateCcw size={21}/></span><span><strong>Review mistakes</strong><small>{dueMistakes} due for review</small></span><ArrowRight size={16}/></Link>
+      </section>
 
       <div className="nb-today-grid">
         {/* Main Column */}
@@ -87,7 +120,7 @@ export const TodayPage: React.FC = () => {
           <section className="nb-hero-banner nb-today-hero">
             <div className="nb-stack" style={{ gap: 12 }}>
               <span style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--nb-primary)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-                Your plan for today
+                Your IELTS plan for today
               </span>
               <h2 style={{ fontSize: '1.55rem', letterSpacing: '-0.02em' }}>
                 {nextTask?.labelEn ?? "Today’s plan is complete!"}
@@ -131,7 +164,7 @@ export const TodayPage: React.FC = () => {
             <div className="nb-row-between">
               <h2>Next steps</h2>
               <Badge tone="neutral" className="nb-tabular">
-                {tasks.filter((t) => t.completed).length}/{tasks.length} done today
+                {completedToday}/{tasks.length} done today
               </Badge>
             </div>
             <div className="nb-stack-sm nb-next-steps" style={{ gap: 8 }}>
@@ -141,65 +174,22 @@ export const TodayPage: React.FC = () => {
                   <div><strong style={{fontSize:'.94rem'}}>{task.labelEn}</strong><p style={{fontSize:'.8rem',color:'var(--nb-muted)'}}>{task.minutes} min · {task.skill}{showBn?' · '+task.reasonBn:''}</p></div>
                 </div><Badge tone={task.completed?'success':'primary'}>{task.completed?'Done':'Start'}</Badge>
               </Link>)}
-              <Link to="/mock" className="nb-task-item"><div><strong>Mini Mock Center</strong><p style={{fontSize:'.8rem',color:'var(--nb-muted)'}}>Independent timed assessments, with unseen and retake labels.</p></div><ArrowRight size={16}/></Link>
             </div>
           </section>
           <Card className="nb-stack-sm">
-            <div className="nb-row-between"><h2>Starting assessment</h2><Badge tone="neutral">Learning baseline</Badge></div>
-            <p style={{fontSize:'.85rem',color:'var(--nb-muted)'}}>Fresh Reading and Listening drills establish accuracy. Writing and Speaking use guided self-review, not a band score.</p>
-            <div className="nb-baseline-grid">
-              {[
-                {title:'Reading',completed:baseline.some(a=>a.skill==='reading'&&a.track===profile.track),to:'/practice?skill=reading'},
-                {title:'Listening',completed:baseline.some(a=>a.skill==='listening'),to:'/listening'},
-                {title:'Writing',completed:Object.values(writingDrafts).some(d=>d.submitted),to:'/writing'},
-                {title:'Speaking',completed:speakingCompletedIds.length>0,to:'/speaking'}
-              ].map(x=><Link key={x.title} className="nb-task-item" to={x.to}><strong>{x.title}</strong><Badge tone={x.completed?'success':'neutral'}>{x.completed?'Started':'Not started'}</Badge></Link>)}
-            </div>
-            <p style={{fontSize:'.78rem',color:'var(--nb-muted)'}}>Study horizon: {days===null?'30-day starter goal':days<0?'Set a new exam date':days+' days until your exam'} · Daily selection reacts to your real attempts, not memorised retake scores.</p>
+            <div className="nb-row-between"><h2>How your study plan works</h2><Badge tone="neutral">Adaptive</Badge></div>
+            <p style={{fontSize:'.85rem',color:'var(--nb-muted)'}}>Start with fresh practice in each skill. The daily plan adapts to your attempts and mistakes, then helps you review without counting memorised retakes as new progress.</p>
           </Card>
-
-          {/* Learn & Practice 4 Pastel Skill Cards */}
-          <section className="nb-stack-sm" style={{ gap: 12 }}>
-            <div className="nb-row" style={{ gap: 10 }}>
-              <h2>Learn &amp; Practice</h2>
-              <span style={{ fontSize: '0.86rem', color: 'var(--nb-muted)' }}>
-                Build all four IELTS skills with focused practice.
-              </span>
-            </div>
-
-            <div className="nb-skill-grid">
-              {skillCards.map((skill) => (
-                <Link key={skill.title} to={skill.to} className={`nb-skill-card ${skill.cls}`}>
-                  <img src={skill.img} alt="" width={62} height={62} className="nb-skill-art" />
-                  <div className="nb-stack-sm" style={{ gap: 3 }}>
-                    <h3 style={{ fontSize: '1rem' }}>{skill.title}</h3>
-                    <p style={{ fontSize: '0.8rem', color: 'var(--nb-muted)', lineHeight: 1.38 }}>
-                      {skill.desc}
-                    </p>
-                  </div>
-                  <span style={{ alignSelf: 'flex-end', color: 'var(--nb-ink-secondary)' }}>
-                    <ArrowRight size={15} aria-hidden="true" />
-                  </span>
-                </Link>
-              ))}
-            </div>
-          </section>
-
         </div>
 
         {/* Right Summary Rail */}
         <aside className="nb-stack">
-          <Card className="nb-stack" style={{ alignItems: 'center', textAlign: 'center' }}>
-            <h3 style={{ alignSelf: 'flex-start' }}>Your target</h3>
-            <TargetRing
-              targetBand={profile.targetBand}
-              assessedLabel={
-                latestReading
-                  ? `Reading drill: ${latestReading.accuracyPercent}%`
-                  : 'Not assessed yet'
-              }
-            />
-            {!profile.targetBand && <Link to="/settings" className="nb-btn nb-btn-secondary nb-btn-sm">Set target band</Link>}
+          <Card className="nb-stack-sm">
+            <div className="nb-row-between"><h3>Today's study progress</h3><BarChart3 size={19} color="var(--nb-primary)"/></div>
+            <div className="nb-ielts-progress-value"><strong>{studyMinutesToday}</strong><span>/ {profile.dailyMinutes} min</span></div>
+            <progress className="nb-ielts-progress" max={profile.dailyMinutes} value={Math.min(studyMinutesToday, profile.dailyMinutes)} aria-label="Today's study minutes"/>
+            <p style={{fontSize:'.85rem',color:'var(--nb-muted)'}}>{completedToday} of {tasks.length} study activities completed.</p>
+            <Link className="nb-btn nb-btn-secondary nb-btn-sm" to="/progress">See IELTS progress <ArrowRight size={15}/></Link>
           </Card>
 
           <Card>

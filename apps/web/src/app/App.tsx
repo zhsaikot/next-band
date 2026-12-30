@@ -32,6 +32,14 @@ const useHashRouter =
 
 const Router = useHashRouter ? HashRouter : BrowserRouter;
 
+// Hash routes share the same document. Reset the viewport on page changes so
+// navigating from a lower settings/lessons section never hides a new page header.
+// Filter/search-param changes intentionally keep the current scroll position.
+function RouteScrollReset(){
+  const {pathname}=useLocation();
+  React.useLayoutEffect(()=>{window.scrollTo(0,0);},[pathname]);
+  return null;
+}
 function RequireAccount(){
   const {account}=useAuth();const location=useLocation();
   if(!account)return <Navigate to="/login" replace state={{from:location.pathname+location.search}}/>;
@@ -48,6 +56,7 @@ function OnboardingRoute(){
 export const App: React.FC = () => (
   <AuthProvider>
     <Router>
+      <RouteScrollReset/>
       <Routes>
         <Route path="/" element={<LandingPage />} />
         <Route path="/login" element={<AuthPage key="login" mode="login"/>}/>

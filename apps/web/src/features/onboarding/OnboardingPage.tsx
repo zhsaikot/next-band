@@ -43,7 +43,7 @@ export const OnboardingPage: React.FC = () => {
     <div className="nb-onboard-wrap">
       <div className="nb-onboard-card nb-stack-lg">
         <div className="nb-row-between">
-          <BrandMark size={30} showWordmark />
+          <BrandMark size={30} showWordmark showTagline />
           <div className="nb-row"><Badge tone="neutral" className="nb-tabular">Step {step} of 3</Badge><Button variant="ghost" size="sm" onClick={signOut}>Sign out</Button></div>
         </div>
 

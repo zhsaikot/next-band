@@ -25,7 +25,7 @@ export const AppShell: React.FC = () => {
     { to: '/today', label: 'Today', icon: Home },
     { to: '/learn', label: 'Learn', icon: BookOpen },
     { to: '/practice', label: 'Practice', icon: Target },
-    { to: '/mock', label: 'Mock exams', icon: ClipboardCheck },
+    { to: '/mock', label: 'IELTS mock tests', icon: ClipboardCheck },
     {
       to: '/review',
       label: 'Mistakes',
@@ -37,12 +37,12 @@ export const AppShell: React.FC = () => {
     { to: '/profile', label: 'Profile', icon: User },
   ];
 
-  // Consistent 5-tab mobile bottom nav per README-FIRST.md
+  // Keep five mobile tabs; Review remains a direct Today and Profile action.
   const mobileNavItems = [
     { to: '/today', label: 'Today', icon: Home },
     { to: '/learn', label: 'Learn', icon: BookOpen },
     { to: '/practice', label: 'Practice', icon: Target },
-    { to: '/review', label: 'Review', icon: RotateCcw },
+    { to: '/mock', label: 'Mocks', icon: ClipboardCheck },
     { to: '/profile', label: 'Profile', icon: User },
   ];
 
@@ -58,7 +58,7 @@ export const AppShell: React.FC = () => {
       <aside className="nb-sidebar" aria-label="Primary navigation">
         <div>
           <NavLink to="/today" style={{ textDecoration: 'none' }}>
-            <BrandMark size={30} showWordmark />
+            <BrandMark size={30} showWordmark showTagline />
           </NavLink>
 
           <nav className="nb-nav-list">
@@ -112,7 +112,7 @@ export const AppShell: React.FC = () => {
       {/* Mobile Compact Header */}
       <header className="nb-mobile-header">
         <NavLink to="/today" style={{ textDecoration: 'none' }}>
-          <BrandMark size={26} showWordmark />
+          <BrandMark size={26} showWordmark showTagline />
         </NavLink>
         <div className="nb-row" style={{ gap: 6 }}>
           <Button variant="secondary" size="sm" onClick={cycleLanguage}>

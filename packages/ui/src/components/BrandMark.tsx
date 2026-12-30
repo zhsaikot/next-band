@@ -46,7 +46,7 @@ export const BrandMark: React.FC<BrandMarkProps> = ({
               marginTop: 2,
             }}
           >
-            Your Next IELTS Band Starts Here.
+            IELTS Study Companion
           </span>
         )}
       </div>

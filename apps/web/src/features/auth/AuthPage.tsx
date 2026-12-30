@@ -46,16 +46,16 @@ export function AuthPage({mode}:{mode:'login'|'register'}){
  );
  return <main className="nb-auth-layout">
   <section className="nb-auth-story" aria-label="About NextBand">
-   <Link to="/" className="nb-auth-brand"><BrandMark size={38} showWordmark/></Link>
+   <Link to="/" className="nb-auth-brand"><BrandMark size={38} showWordmark showTagline/></Link>
    <div className="nb-auth-story-copy">
     <span className="nb-auth-kicker"><span/>YOUR NEXT IELTS BAND</span>
-    <h1>Small steps.<br/><span>Real progress.</span></h1>
+    <h1>IELTS prep.<br/><span>Real progress.</span></h1>
     <p>Build a personal IELTS study routine, master all four skills and practise at your own pace.</p>
     <div className="nb-auth-art" aria-hidden="true">
       <div className="nb-auth-orbit nb-auth-orbit-one"/><div className="nb-auth-orbit nb-auth-orbit-two"/>
       <img src={ASSETS_3D.targetJourney} alt="" />
-      <div className="nb-auth-float nb-auth-float-one"><BookOpen size={19}/><div><strong>Learn</strong><small>Daily study plan</small></div></div>
-      <div className="nb-auth-float nb-auth-float-two"><Headphones size={19}/><div><strong>Practice</strong><small>Fresh audio &amp; drills</small></div></div>
+      <div className="nb-auth-float nb-auth-float-one"><BookOpen size={19}/><div><strong>IELTS study plan</strong><small>Four skills · one goal</small></div></div>
+      <div className="nb-auth-float nb-auth-float-two"><Headphones size={19}/><div><strong>IELTS practice</strong><small>Audio, drills &amp; mini mocks</small></div></div>
     </div>
     <div className="nb-auth-story-features"><span><CheckCircle2 size={16}/> English + বাংলা</span><span><CheckCircle2 size={16}/> Personal study records</span><span><CheckCircle2 size={16}/> Offline-ready PWA</span></div>
    </div>
@@ -64,11 +64,11 @@ export function AuthPage({mode}:{mode:'login'|'register'}){
   <section className="nb-auth-panel">
     <div className="nb-auth-panel-top"><Link to="/"><ArrowLeft size={15}/> Home</Link><span className="nb-auth-local"><span/> LOCAL DEMO</span></div>
     <div className="nb-auth-form-wrap">
-     <div className="nb-auth-mobile-brand"><BrandMark size={35} showWordmark/></div>
+     <div className="nb-auth-mobile-brand"><BrandMark size={35} showWordmark showTagline/></div>
      <div className="nb-auth-title">
-       <span className="nb-auth-eyebrow">{registration?'BEGIN YOUR JOURNEY':'WELCOME BACK'}</span>
-       <h2>{registration?'Create your account':'Sign in to NextBand'}</h2>
-       <p>{registration?'Create a separate local learning space. Use only a test email and password.':'Continue your personal study plan and pick up where you left off.'}</p>
+       <span className="nb-auth-eyebrow">{registration?'START YOUR IELTS JOURNEY':'YOUR IELTS STUDY SPACE'}</span>
+       <h2>{registration?'Start your IELTS preparation':'Continue your IELTS journey'}</h2>
+       <p>{registration?'Create your personal IELTS study space. Use a test email and password.':'Continue your IELTS study plan, track your progress and practise all four skills.'}</p>
      </div>
      <div className="nb-auth-switch" aria-label="Account access">
        <Link to="/login" state={location.state} className={!registration?'active':''} aria-current={!registration?'page':undefined}>Sign in</Link>
@@ -89,7 +89,7 @@ export function AuthPage({mode}:{mode:'login'|'register'}){
      <div className="nb-auth-demo-note"><Info size={17}/><div><strong>Demo only • Supabase not connected</strong><p>Use test credentials, not a real password. Accounts and study data stay in this browser. This is not secure server authentication.</p><details><summary>Demo sign-in details</summary><p>Email: <code>{DEMO_EMAIL}</code><br/>Password: <code>{DEMO_PASSWORD}</code></p></details></div></div>
      <p className="nb-auth-alternate">{registration?'Already have an account?':'New to NextBand?'} <Link to={registration?'/login':'/register'} state={location.state}>{registration?'Sign in':'Create an account'}</Link></p>
     </div>
-    <p className="nb-auth-panel-footer">NextBand · Your next band starts here.</p>
+    <p className="nb-auth-panel-footer">NextBand · Your next IELTS band starts here.</p>
   </section>
  </main>;
 }

@@ -66,7 +66,7 @@ export const ProgressPage: React.FC = () => {
     <div className="nb-stack-lg">
       <div className="nb-row-between">
         <div className="nb-stack-sm" style={{ gap: 4 }}>
-          <h1>Your learning progress</h1>
+          <h1>Your IELTS progress</h1>
           <p style={{ color: 'var(--nb-muted)' }}>
             Real history keyed by Asia/Dhaka date ({todayKey}). Lifetime logs stay intact after
             daily resets.
