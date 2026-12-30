@@ -158,7 +158,7 @@ interface AppStoreContextValue extends PersistedState {
   logMinutesToday: (minutes: number, taskId?: string) => void;
   saveDraft: (draft: ActiveDraft | null) => void;
   markSetSeen: (id:string)=>void;
-  recordAttempt: (result: AttemptResult) => void;
+  recordAttempt: (result: AttemptResult) => boolean;
   updateReviewTag: (reviewId: string, errorTag: ErrorTag) => void;
   completeReviewItem: (reviewId: string, outcome: 'again' | 'good' | 'easy') => void;
   reviewVocabCard: (cardId: string, outcome: 'again' | 'good' | 'easy') => void;
@@ -221,8 +221,8 @@ export const AppStoreProvider: React.FC<{ children: React.ReactNode;account:Acco
       let prev=stateRef.current;
       try { if(localStorage.getItem(storageKey)!==null)prev=loadState(storageKey,account); } catch {/* storage failure is handled below */}
       const next=updater(prev);
-      if(!persistStateImmediate(storageKey,next)){setStorageError(true);return;}
-      setStorageError(false);stateRef.current=next;setState(next);
+      if(!persistStateImmediate(storageKey,next)){setStorageError(true);return false;}
+      setStorageError(false);stateRef.current=next;setState(next);return true;
     },
     [storageKey],
   );
@@ -324,7 +324,7 @@ export const AppStoreProvider: React.FC<{ children: React.ReactNode;account:Acco
 
   const recordAttempt = useCallback(
     (result: AttemptResult) => {
-      mutateWithPersist((prev) => {
+      return mutateWithPersist((prev) => {
         if(prev.attempts.some(a=>a.attemptId===result.attemptId))return prev;
         const previous=prev.attempts.some(a=>family(a)===family(result));
         const savedResult={...result,isRetake:previous||result.isRetake===true};
@@ -332,7 +332,7 @@ export const AppStoreProvider: React.FC<{ children: React.ReactNode;account:Acco
         const nextReviewItems = [...prev.reviewItems];
 
         for (const item of result.items) {
-          if (item.isCorrect) continue;
+          if (item.isCorrect || (result.assessmentStatus==='interrupted'&&item.isSkipped)) continue;
           const existingIdx = nextReviewItems.findIndex(
             (r) => r.questionId === item.questionId && r.setId === result.setId,
           );
@@ -480,7 +480,7 @@ export const AppStoreProvider: React.FC<{ children: React.ReactNode;account:Acco
 
   const resetDemoData = () => {
     const next=defaultFor(account);
-    if(!persistStateImmediate(storageKey,next)){setStorageError(true);return;}
+    if(!persistStateImmediate(storageKey,next)){setStorageError(true);return false;}
     stateRef.current=next;setState(next);setStorageError(false);
   };
 

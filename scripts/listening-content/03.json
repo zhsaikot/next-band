@@ -1,0 +1,812 @@
+{
+  "id": "listening-full-03",
+  "title": "Listening Test 03",
+  "theme": "Volunteering, fieldwork and coastal mapping",
+  "parts": [
+    {
+      "title": "Volunteer registration for a community event",
+      "kind": "Everyday conversation",
+      "groups": [
+        {
+          "prompt": "Event location: ______ Park",
+          "answers": [
+            "hawthorn"
+          ],
+          "bn": "অনুষ্ঠান হথর্ন পার্কে হবে।",
+          "speakerLines": [
+            [
+              "A",
+              "Good afternoon. Community events office. How can I help?"
+            ],
+            [
+              "B",
+              "Hello, I saw the appeal for volunteers for the annual outdoor event. I'd like to join, but the page I found online might have been last year's version. Is it still happening beside the sports centre?"
+            ],
+            [
+              "A",
+              "Not this year. We've moved it to Hawthorn Park, where there is more space for the stalls and volunteers."
+            ]
+          ],
+          "evidence": "moved it to Hawthorn Park"
+        },
+        {
+          "prompt": "Event date: ______ September",
+          "answers": [
+            "21",
+            "21st",
+            "twenty-first",
+            "twenty first"
+          ],
+          "bn": "অনুষ্ঠানের তারিখ ২১ সেপ্টেম্বর।",
+          "speakerLines": [
+            [
+              "B",
+              "I was going to put the date in my calendar. Was it the fourteenth of September that I saw on the poster?"
+            ],
+            [
+              "A",
+              "That's the date of our separate training day. The actual event takes place on the twenty-first of September. We planned it for the following week because the grounds are being used for another event on the fourteenth."
+            ]
+          ],
+          "evidence": "takes place on the twenty-first of September"
+        },
+        {
+          "prompt": "Volunteer activity selected: ______ desk",
+          "answers": [
+            "information"
+          ],
+          "bn": "অংশগ্রহণকারী ইনফরমেশন ডেস্কে কাজ করবে।",
+          "speakerLines": [
+            [
+              "A",
+              "There are various activities. Some volunteers help set up the stalls, others direct visitors to the toilets or assist with children's activities. Where would you be most comfortable?"
+            ],
+            [
+              "B",
+              "I used to work in a visitor centre and I enjoy giving directions. I'll choose the information desk if that still needs people. I'm less confident dealing with young children."
+            ]
+          ],
+          "evidence": "choose the information desk"
+        },
+        {
+          "prompt": "Volunteers on the morning shift arrive by ______ a.m.",
+          "answers": [
+            "8:45",
+            "8.45",
+            "eight forty-five",
+            "eight forty five"
+          ],
+          "bn": "সকালের শিফটে সকাল ৮টা ৪৫-এর মধ্যে আসতে হবে।",
+          "speakerLines": [
+            [
+              "B",
+              "Could I do the morning shift? I have to pick someone up in the late afternoon."
+            ],
+            [
+              "A",
+              "Of course. Public access begins at nine thirty, but volunteers on the morning shift must arrive by eight forty-five. That gives the supervisor time to show everyone their position and explain what to do if a visitor needs assistance."
+            ]
+          ],
+          "evidence": "must arrive by eight forty-five"
+        },
+        {
+          "prompt": "Volunteers should wear a ______ shirt.",
+          "answers": [
+            "white"
+          ],
+          "bn": "স্বেচ্ছাসেবকদের সাদা শার্ট পরতে বলা হয়েছে।",
+          "speakerLines": [
+            [
+              "B",
+              "Do I need to wear the special event T-shirt? I don't think it would arrive in time if I ordered one now."
+            ],
+            [
+              "A",
+              "You don't need that. Please wear a white shirt, with comfortable trousers and shoes. We'll give you a coloured badge and a brightly coloured vest when you arrive, so people can recognize you."
+            ]
+          ],
+          "evidence": "wear a white shirt"
+        },
+        {
+          "prompt": "Provided free of charge at midday: ______",
+          "answers": [
+            "lunch"
+          ],
+          "bn": "মধ্যাহ্নভোজ বিনামূল্যে দেওয়া হবে।",
+          "speakerLines": [
+            [
+              "B",
+              "I suppose we bring any food and drinks we need for the shift. It might be difficult to leave the desk if I want to buy something."
+            ],
+            [
+              "A",
+              "Don't worry about lunch. Lunch is provided free of charge at midday for everyone doing a shift. As for drinks, please bring your own refillable bottle. We have drinking water available."
+            ]
+          ],
+          "evidence": "Lunch is provided free of charge"
+        },
+        {
+          "prompt": "Training is held in the ______ Room.",
+          "answers": [
+            "oak"
+          ],
+          "bn": "প্রশিক্ষণ ওক রুমে হবে।",
+          "speakerLines": [
+            [
+              "B",
+              "You mentioned the training day. Is that taking place outside too?"
+            ],
+            [
+              "A",
+              "No, it will be indoors because we need to show a presentation and distribute printed guidance. The old meeting hall is not available, so the training is being held in the Oak Room on the ground floor of the community office."
+            ]
+          ],
+          "evidence": "being held in the Oak Room"
+        },
+        {
+          "prompt": "On the day, report to the supervisor named ______",
+          "answers": [
+            "fenton"
+          ],
+          "bn": "সুপারভাইজারের নাম ফেন্টন, F-E-N-T-O-N।",
+          "speakerLines": [
+            [
+              "B",
+              "In case I'm not sure whom to look for, could you tell me the supervisor's name?"
+            ],
+            [
+              "A",
+              "Certainly. The supervisor is Mrs Fenton. The surname is spelled F, E, N, T, O, N. She's worked at our outdoor events for years. She will stand by the volunteer sign-in point until the morning teams have all arrived."
+            ]
+          ],
+          "evidence": "spelled F, E, N, T, O, N"
+        },
+        {
+          "prompt": "Number of volunteers needed at the desk per shift: ______",
+          "answers": [
+            "6",
+            "six"
+          ],
+          "bn": "প্রতি শিফটে ডেস্কে ছয় জন থাকবে।",
+          "speakerLines": [
+            [
+              "B",
+              "Will I be working on my own, or is there someone who can answer questions I don't know?"
+            ],
+            [
+              "A",
+              "Last year there were only four people on the desk, and it was difficult to cover breaks. This year we need six volunteers at the desk per shift. The supervisor will also be nearby if you need specialist information."
+            ]
+          ],
+          "evidence": "six volunteers at the desk per shift"
+        },
+        {
+          "prompt": "After the event, volunteers can request a ______.",
+          "answers": [
+            "certificate"
+          ],
+          "bn": "কাজ শেষে অংশগ্রহণের সনদ চাইতে পারবে।",
+          "speakerLines": [
+            [
+              "B",
+              "I'm also completing a record of volunteering for a course I'm taking. Would it be possible to get something to confirm that I helped?"
+            ],
+            [
+              "A",
+              "Yes, after the event you can request a certificate of participation. We don't issue it before the shift because we have to check who actually attended. I'll send a link to the request form afterwards."
+            ],
+            [
+              "B",
+              "Great, thank you."
+            ]
+          ],
+          "evidence": "request a certificate of participation"
+        }
+      ]
+    },
+    {
+      "title": "A visitor guide to a botanical park",
+      "kind": "Everyday monologue",
+      "groups": [
+        {
+          "prompt": "Why was the botanical park originally established?",
+          "answers": [
+            "B"
+          ],
+          "bn": "স্থানীয় উদ্ভিদ গবেষণা ও সংগ্রহ সংরক্ষণের জন্য।",
+          "speakerLines": [
+            [
+              "A",
+              "Welcome to our botanical park. Some visitors assume it was created purely as a recreation space, because it has attractive paths and several places to sit outdoors. Its original purpose was rather different. The first director wanted a place where local plant species could be studied and preserved. Over the years collections from further afield have been added, and the park has become accessible to a wider range of visitors."
+            ]
+          ],
+          "evidence": "local plant species could be studied and preserved",
+          "options": [
+            "To host outdoor concerts",
+            "To study and preserve local plants",
+            "To develop a commercial nursery"
+          ]
+        },
+        {
+          "prompt": "What is the main purpose of the park's plant labels?",
+          "answers": [
+            "C"
+          ],
+          "bn": "দর্শকদের উদ্ভিদ চিহ্নিত করতে সাহায্য করা।",
+          "speakerLines": [
+            [
+              "A",
+              "You will see small labels near many of the plants. These are not advertisements for plants that you can buy, and they do not give detailed advice on growing each species at home. Their primary purpose is to help visitors identify the plants in our collection. Each includes a common name, where one is generally used, and a scientific name. Several educational leaflets offer more information for people who want it."
+            ]
+          ],
+          "evidence": "help visitors identify the plants in our collection",
+          "options": [
+            "To advertise plants for sale",
+            "To provide gardening instructions",
+            "To identify plants"
+          ]
+        },
+        {
+          "prompt": "Which requirement applies to school group visits?",
+          "answers": [
+            "A"
+          ],
+          "bn": "আগে থেকে ভিজিটের বুকিং করতে হবে।",
+          "speakerLines": [
+            [
+              "A",
+              "We are especially pleased to welcome school groups, and we provide some activities that can be adapted for different age groups. Teachers do not need to purchase a separate guidebook, although we advise them to look at our online notes. The important requirement is that school group visits are booked in advance. This allows us to avoid several large groups arriving together at the busiest parts of the park."
+            ]
+          ],
+          "evidence": "school group visits are booked in advance",
+          "options": [
+            "Book before arriving",
+            "Buy a guidebook",
+            "Bring a separate group guide"
+          ]
+        },
+        {
+          "prompt": "Why is the pond temporarily closed to visitors?",
+          "answers": [
+            "C"
+          ],
+          "bn": "পুকুরের কাছের রাস্তা মেরামত চলছে।",
+          "speakerLines": [
+            [
+              "A",
+              "You may notice that the small path approaching the pond is currently closed. We are sometimes asked whether there is a problem with the water quality. There is not. Several sections of the paved path have deteriorated, and the repair work is being carried out at the moment. We have put up a temporary barrier until the path can be used safely again. The other visitor routes remain open."
+            ]
+          ],
+          "evidence": "the repair work is being carried out",
+          "options": [
+            "A water quality problem",
+            "A shortage of staff",
+            "Path repairs"
+          ]
+        },
+        {
+          "prompt": "When can visitors buy plants from the park?",
+          "answers": [
+            "B"
+          ],
+          "bn": "বছরে নির্দিষ্ট বিশেষ বিক্রির দিনগুলোতে।",
+          "speakerLines": [
+            [
+              "A",
+              "Before we look at your map, a word about the plants we occasionally sell. The displays are part of our collection and are not available for purchase. Rather than running a shop which sells plants every day, we hold several special sales during the year. The dates are announced on the park's noticeboard and website, and staff are available on those days to discuss the plants supplied."
+            ]
+          ],
+          "evidence": "we hold several special sales during the year",
+          "options": [
+            "Every day during opening hours",
+            "On certain special sale days",
+            "Only by mail order"
+          ]
+        },
+        {
+          "prompt": "Information kiosk",
+          "answers": [
+            "B"
+          ],
+          "bn": "প্রবেশদ্বার থেকে প্রধান পথ ধরে ক্রসিংয়ের আগে ডান দিকে B স্থানে কিয়স্ক।",
+          "speakerLines": [
+            [
+              "A",
+              "Now look at the simple visitor map provided. The entrance is at the bottom. If you walk through the gate and continue along the main path towards the crossing, the information kiosk lies on your right before you reach the crossing. It is staffed throughout most of the day, so you can pick up a copy of the detailed guide there."
+            ]
+          ],
+          "evidence": "on your right before you reach the crossing",
+          "options": [
+            "Location A",
+            "Location B",
+            "Location C",
+            "Location D",
+            "Location E"
+          ],
+          "tag": "map_label"
+        },
+        {
+          "prompt": "Picnic area",
+          "answers": [
+            "A"
+          ],
+          "bn": "প্রধান পথের পশ্চিমে, ক্রসিংয়ের আগে বামে A।",
+          "speakerLines": [
+            [
+              "A",
+              "If you are planning to stop for lunch, the picnic area is on the opposite side of the path from the kiosk. That is the western side of the lower stretch between the entrance and the crossing. There are several wooden tables and a covered shelter; you are welcome to use them without making a reservation."
+            ]
+          ],
+          "evidence": "western side of the lower stretch",
+          "options": [
+            "Location A",
+            "Location B",
+            "Location C",
+            "Location D",
+            "Location E"
+          ],
+          "tag": "map_label"
+        },
+        {
+          "prompt": "Glasshouse",
+          "answers": [
+            "C"
+          ],
+          "bn": "ক্রসিং অতিক্রম করে মূল পথের বাঁয়ে C।",
+          "speakerLines": [
+            [
+              "A",
+              "For those who are interested in plants from warmer regions, continue northwards across the crossing. The glasshouse is the first marked site on the left beyond the crossing. It is warm inside even on a cold day, because the conditions are controlled. During particularly busy periods we may ask visitors to wait near its entrance until space becomes available."
+            ]
+          ],
+          "evidence": "on the left beyond the crossing",
+          "options": [
+            "Location A",
+            "Location B",
+            "Location C",
+            "Location D",
+            "Location E"
+          ],
+          "tag": "map_label"
+        },
+        {
+          "prompt": "Viewing platform",
+          "answers": [
+            "E"
+          ],
+          "bn": "প্রধান পথের একেবারে উত্তর প্রান্তে E।",
+          "speakerLines": [
+            [
+              "A",
+              "If you carry on straight along the main path, rather than turning towards the side paths, you will come to the viewing platform. It is located at the very northern end of the main path. From there you can see much of the surrounding landscape. Please keep to the designated walking surface rather than stepping onto the planting beds."
+            ]
+          ],
+          "evidence": "at the very northern end of the main path",
+          "options": [
+            "Location A",
+            "Location B",
+            "Location C",
+            "Location D",
+            "Location E"
+          ],
+          "tag": "map_label"
+        },
+        {
+          "prompt": "Workshop area",
+          "answers": [
+            "D"
+          ],
+          "bn": "ক্রসিংয়ের উত্তরে মূল পথের ডান দিকে D।",
+          "speakerLines": [
+            [
+              "A",
+              "The final site marked on your map is the workshop area. It is on the eastern side of the upper section, across the main path from the glasshouse. We use this area for demonstrations on topics such as propagation and plant care. It is not necessary to book for a short demonstration. The full list of activities can be found at the kiosk. Have a pleasant visit."
+            ]
+          ],
+          "evidence": "on the eastern side of the upper section",
+          "options": [
+            "Location A",
+            "Location B",
+            "Location C",
+            "Location D",
+            "Location E"
+          ],
+          "tag": "map_label"
+        }
+      ],
+      "diagram": "botanical-park-v1"
+    },
+    {
+      "title": "Evaluating methods for a fieldwork project",
+      "kind": "Academic conversation",
+      "groups": [
+        {
+          "prompt": "Why did the students decide against their original fieldwork location?",
+          "answers": [
+            "A"
+          ],
+          "bn": "প্রস্তাবিত স্থানে পৌঁছানো নিয়মিত সম্ভব হবে না; সাইটে প্রবেশ অনিয়মিত।",
+          "speakerLines": [
+            [
+              "A",
+              "Before we go through our method, Nina, have you heard anything about access to the abandoned garden? We had hoped to record changes there over several visits."
+            ],
+            [
+              "B",
+              "Yes, the owner cannot guarantee that the gate will be open when we need to visit. We would have to arrange access each time. With our limited schedule, that is not reliable enough, so let's use the managed site near the university."
+            ]
+          ],
+          "evidence": "cannot guarantee that the gate will be open",
+          "options": [
+            "Regular access could not be guaranteed",
+            "The plants were too difficult to identify",
+            "The site was too small"
+          ]
+        },
+        {
+          "prompt": "What is the advantage of the replacement fieldwork site?",
+          "answers": [
+            "C"
+          ],
+          "bn": "কাছাকাছি হলেও ভিন্ন পরিস্থিতির একাধিক অংশ পাওয়া যায়।",
+          "speakerLines": [
+            [
+              "B",
+              "I was worried the managed site might be too uniform for a useful study. After visiting yesterday, though, I think we have quite a good range of conditions."
+            ],
+            [
+              "A",
+              "Exactly. There are several sections with contrasting amounts of sunlight within a short walk of one another. That means we can compare them without spending most of our afternoons travelling between locations."
+            ]
+          ],
+          "evidence": "several sections with contrasting amounts of sunlight",
+          "options": [
+            "It has a greater number of rare species",
+            "A member of staff can gather the data",
+            "Different conditions occur close together"
+          ]
+        },
+        {
+          "prompt": "What will the students measure using a simple frame?",
+          "answers": [
+            "B"
+          ],
+          "bn": "ফ্রেমের ভিতর কতটা জমি উদ্ভিদে ঢাকা তা মাপবে।",
+          "speakerLines": [
+            [
+              "A",
+              "We need a way of describing what is growing at each sampling point without counting every individual shoot. Some species spread across the surface, so counting plants would be very difficult."
+            ],
+            [
+              "B",
+              "We can place a simple frame on the ground and estimate the proportion of the area covered by vegetation inside it. A grid across the frame would help us make the estimates more consistent."
+            ]
+          ],
+          "evidence": "proportion of the area covered by vegetation",
+          "options": [
+            "The height of the tallest plant",
+            "The proportion of ground covered",
+            "The number of individual shoots"
+          ]
+        },
+        {
+          "prompt": "Why will the students agree on a sampling procedure before visiting?",
+          "answers": [
+            "A"
+          ],
+          "bn": "দেখতে আকর্ষণীয় বা অস্বাভাবিক জায়গা বেছে নেওয়ার প্রবণতা কমাতে।",
+          "speakerLines": [
+            [
+              "B",
+              "We could choose the positions once we are on site, depending on what looks interesting."
+            ],
+            [
+              "A",
+              "I think we need to decide on a procedure beforehand. Otherwise we might select unusual or attractive patches and ignore less interesting ones. That could bias the study. If we follow a prearranged set of positions, we can explain why the samples were taken where they were."
+            ]
+          ],
+          "evidence": "we might select unusual or attractive patches",
+          "options": [
+            "To reduce biased selection",
+            "To shorten the report",
+            "To avoid recording the positions"
+          ]
+        },
+        {
+          "prompt": "What do the students agree to do with uncertain plant identifications?",
+          "answers": [
+            "C"
+          ],
+          "bn": "পরিচয় নিশ্চিত না হলে নমুনার ছবি তুলে পরে শনাক্ত করবে।",
+          "speakerLines": [
+            [
+              "A",
+              "There may be some species we can't identify immediately. I could make a guess based on the shape of the leaves, but I don't want to add incorrect information to the data sheet."
+            ],
+            [
+              "B",
+              "If we are unsure, let's photograph the plant and identify it later, using the library guide. We can give it a temporary reference number. We should not remove plants just to identify them."
+            ]
+          ],
+          "evidence": "photograph the plant and identify it later",
+          "options": [
+            "Make a tentative identification",
+            "Collect and remove a sample",
+            "Photograph it for later identification"
+          ]
+        },
+        {
+          "prompt": "Photographs of the frames: how will they be used?",
+          "answers": [
+            "B"
+          ],
+          "bn": "ফটো পরে সংখ্যাগত অনুমান যাচাইয়ের জন্য।",
+          "speakerLines": [
+            [
+              "B",
+              "We should decide what kinds of records we really need. I suggest photographing every sampling frame after we have entered our estimate of vegetation cover."
+            ],
+            [
+              "A",
+              "That would help us check our estimates afterwards if we find an unexpected figure in the spreadsheet. The photographs are not the primary measurement, but will be a useful way of verifying it."
+            ]
+          ],
+          "evidence": "check our estimates afterwards",
+          "options": [
+            "As a primary measurement",
+            "As a check on measurements",
+            "As a record of site access"
+          ],
+          "tag": "matching"
+        },
+        {
+          "prompt": "Marked field sheet: how will it be used?",
+          "answers": [
+            "A"
+          ],
+          "bn": "মাঠেই সংখ্যাগত তথ্যের প্রাথমিক রেকর্ড হিসেবে।",
+          "speakerLines": [
+            [
+              "A",
+              "The marked field sheet, on the other hand, is where we will enter each estimate directly. We can use a pencil if the weather is poor and take a photograph of the sheet later in the day."
+            ],
+            [
+              "B",
+              "So the field sheet forms the primary measurement record. We should check that each entry has the site code and sample number before moving to the next position."
+            ]
+          ],
+          "evidence": "the primary measurement record",
+          "options": [
+            "As a primary measurement",
+            "As a check on measurements",
+            "As a record of site access"
+          ],
+          "tag": "matching"
+        },
+        {
+          "prompt": "Sign-in log: how will it be used?",
+          "answers": [
+            "C"
+          ],
+          "bn": "সাইটে কখন কে প্রবেশ করেছে তার রেকর্ড।",
+          "speakerLines": [
+            [
+              "B",
+              "We were also given a sign-in log by the person responsible for the site. It will be kept separately from our data sheets."
+            ],
+            [
+              "A",
+              "Yes, it simply provides a record of when we enter and leave the site. The log isn't evidence about the plants or the quality of our measurements, though it lets staff know when to expect us."
+            ]
+          ],
+          "evidence": "record of when we enter and leave the site",
+          "options": [
+            "As a primary measurement",
+            "As a check on measurements",
+            "As a record of site access"
+          ],
+          "tag": "matching"
+        },
+        {
+          "prompt": "Second observer's estimate: how will it be used?",
+          "answers": [
+            "B"
+          ],
+          "bn": "প্রথম পর্যবেক্ষকের অনুমান যাচাই করতে দ্বিতীয় পরিমাপ।",
+          "speakerLines": [
+            [
+              "A",
+              "There is one other way we might assess the consistency of our measurements. At a small number of frames, we could each estimate the cover independently without seeing the other person's result."
+            ],
+            [
+              "B",
+              "Good idea. The second observer's estimate gives us a check on the first estimate. We can compare the figures to see where our judgments differ, and then improve the procedure if necessary."
+            ]
+          ],
+          "evidence": "a check on the first estimate",
+          "options": [
+            "As a primary measurement",
+            "As a check on measurements",
+            "As a record of site access"
+          ],
+          "tag": "matching"
+        },
+        {
+          "prompt": "Site booking confirmation: how will it be used?",
+          "answers": [
+            "C"
+          ],
+          "bn": "প্রবেশের অনুমোদিত সময় প্রমাণের রেকর্ড।",
+          "speakerLines": [
+            [
+              "B",
+              "Lastly, I have the email confirming that the site is available on the afternoons we requested. I'll save a copy with the project administration documents."
+            ],
+            [
+              "A",
+              "That should be kept as evidence of the dates when we have been given access. It is useful for organizing field visits, but we don't need to include the email in the analysis of our observations."
+            ],
+            [
+              "B",
+              "Agreed. Let's complete the method section."
+            ]
+          ],
+          "evidence": "evidence of the dates when we have been given access",
+          "options": [
+            "As a primary measurement",
+            "As a check on measurements",
+            "As a record of site access"
+          ],
+          "tag": "matching"
+        }
+      ]
+    },
+    {
+      "title": "Using satellite imagery to map coastline change",
+      "kind": "Academic monologue",
+      "groups": [
+        {
+          "prompt": "A series of images can reveal changes in the position of the ______.",
+          "answers": [
+            "shoreline"
+          ],
+          "bn": "সময়ভিত্তিক ছবিতে তটরেখার অবস্থান পরিবর্তন ধরা যায়।",
+          "speakerLines": [
+            [
+              "B",
+              "Today we will discuss one application of satellite imagery in the study of coastal environments. In the past, researchers often had to rely heavily on field observations and on maps drawn many years apart. Remote sensing provides a different kind of evidence. If suitable images are available over a period of time, we can compare them to investigate changes in the position of the shoreline. The method has important advantages, but it is not without limitations."
+            ]
+          ],
+          "evidence": "changes in the position of the shoreline"
+        },
+        {
+          "prompt": "A limitation of optical images is that the view can be obscured by ______.",
+          "answers": [
+            "clouds",
+            "cloud"
+          ],
+          "bn": "মেঘ থাকলে অপটিক্যাল ছবিতে ভূমি ঢাকা পড়ে যেতে পারে।",
+          "speakerLines": [
+            [
+              "B",
+              "Let us first consider the availability of usable images. Optical sensors record reflected light from the surface. Under favourable conditions they can provide very useful information about coastal features. However, the view of the land may be obscured by clouds. An image recorded on a particular day is therefore not necessarily suitable for analysis. Researchers often need to select from a number of possible dates rather than simply use the first available image."
+            ]
+          ],
+          "evidence": "obscured by clouds"
+        },
+        {
+          "prompt": "The level of detail shown in an image depends partly on its spatial ______.",
+          "answers": [
+            "resolution"
+          ],
+          "bn": "ছবির বিস্তারিত তথ্য স্থানিক রেজোলিউশনের ওপর নির্ভর করে।",
+          "speakerLines": [
+            [
+              "B",
+              "A second consideration is the size of the features of interest. A wide coastal inlet may be clearly visible even when the image contains relatively little fine detail. A narrow strip of sand, on the other hand, may be difficult to distinguish. The detail we can observe depends partly on the spatial resolution of the image. We must select imagery that is appropriate for the scale of the changes we are trying to detect."
+            ]
+          ],
+          "evidence": "spatial resolution of the image"
+        },
+        {
+          "prompt": "To compare images accurately, they must be aligned to a common coordinate ______.",
+          "answers": [
+            "system"
+          ],
+          "bn": "সঠিক তুলনার জন্য একই স্থানাঙ্ক ব্যবস্থায় ছবি সাজাতে হবে।",
+          "speakerLines": [
+            [
+              "B",
+              "Even when two images are individually very clear, we cannot assume that every feature appears in precisely the correct position relative to the other image. Differences can arise from the way the original data were collected and processed. Before comparison, the images need to be aligned to a common coordinate system. Without that step, an apparent movement of the coastline might actually reflect a difference in the position of the images themselves."
+            ]
+          ],
+          "evidence": "aligned to a common coordinate system"
+        },
+        {
+          "prompt": "A coastal image taken at high tide may show a different edge from one taken at ______ tide.",
+          "answers": [
+            "low"
+          ],
+          "bn": "জোয়ার-ভাটায় পানির রেখা বদলায়; উচ্চ জোয়ারের সঙ্গে নিম্ন জোয়ারের তুলনা সতর্কতার সঙ্গে করতে হয়।",
+          "speakerLines": [
+            [
+              "B",
+              "Next we need to think about what is meant by the edge of the land. There may be several possible indicators, including vegetation boundaries and the visible boundary between land and water. This last indicator is particularly sensitive to tide level. A coastal image taken at high tide may show a quite different edge from one taken at low tide, even if there has been no lasting movement of sediment between the two dates."
+            ]
+          ],
+          "evidence": "one taken at low tide"
+        },
+        {
+          "prompt": "A researcher may use observations on the ground to ______ the image interpretation.",
+          "answers": [
+            "validate"
+          ],
+          "bn": "মাঠের পর্যবেক্ষণ দিয়ে ছবির ব্যাখ্যা যাচাই করা যায়।",
+          "speakerLines": [
+            [
+              "B",
+              "We should also remember that an image is not a direct explanation of the processes taking place in a coastal environment. Features that have similar visual properties can be difficult to distinguish, especially where the water contains a large amount of suspended material. Whenever possible, researchers use observations on the ground to validate the image interpretation. This may involve visiting a small number of locations and comparing the identified features with what is actually present."
+            ]
+          ],
+          "evidence": "validate the image interpretation"
+        },
+        {
+          "prompt": "Image classification can be partly automated by taking advantage of differences in ______.",
+          "answers": [
+            "reflectance"
+          ],
+          "bn": "ভূমি ও পানির প্রতিফলনধর্মের পার্থক্য কাজে লাগানো যায়।",
+          "speakerLines": [
+            [
+              "B",
+              "In a large study area it may be impractical to trace every coastal feature by hand. In some circumstances digital image classification can provide an alternative. Different materials may reflect light differently, and a classification method can take advantage of differences in reflectance. However, the outputs still require careful assessment. A method that separates land from water successfully in one location may give quite different results in an area with different sediments or vegetation."
+            ]
+          ],
+          "evidence": "differences in reflectance"
+        },
+        {
+          "prompt": "It is important to quantify ______ associated with a measured change.",
+          "answers": [
+            "uncertainty"
+          ],
+          "bn": "পরিমাপের সঙ্গে যুক্ত অনিশ্চয়তার মাত্রা নির্ণয় করা জরুরি।",
+          "speakerLines": [
+            [
+              "B",
+              "Suppose we have used the methods discussed so far and obtained two mapped positions of a coastal feature. If the distance between them is small, that does not necessarily demonstrate a genuine environmental change. Our measurements may be affected by several sources of error, including the resolution and alignment of the original images. It is important to quantify uncertainty associated with a measured change before drawing conclusions, particularly when the estimated change is small."
+            ]
+          ],
+          "evidence": "quantify uncertainty"
+        },
+        {
+          "prompt": "A longer series of observations helps distinguish long-term trends from ______ variations.",
+          "answers": [
+            "seasonal"
+          ],
+          "bn": "দীর্ঘ সময়ের পর্যবেক্ষণ মৌসুমি ওঠানামা থেকে দীর্ঘমেয়াদি ধারা আলাদা করতে সাহায্য করে।",
+          "speakerLines": [
+            [
+              "B",
+              "A further reason for using several images rather than just two is that coastal conditions may vary naturally over relatively short periods. For some types of shoreline, sediment distribution can alter between different seasons. A longer series of observations helps researchers distinguish long-term trends from seasonal variations. Even then, the relationship between the observed trend and the forces responsible for it may require more evidence, such as records of waves, storms, or human activities."
+            ]
+          ],
+          "evidence": "long-term trends from seasonal variations"
+        },
+        {
+          "prompt": "Satellite imagery is most useful when combined with other sources of ______.",
+          "answers": [
+            "evidence"
+          ],
+          "bn": "স্যাটেলাইট তথ্য অন্যান্য প্রমাণের সঙ্গে মিলিয়ে ব্যবহার করলে ভালো ফল পাওয়া যায়।",
+          "speakerLines": [
+            [
+              "B",
+              "In conclusion, satellite imagery is highly valuable because it allows us to observe large areas and extend our investigation across a range of dates. But it should not be treated as a complete substitute for other approaches to coastal research. It is most useful when combined with other sources of evidence. By acknowledging the limitations of each source and bringing their strengths together, researchers can produce a more defensible interpretation of environmental change."
+            ]
+          ],
+          "evidence": "combined with other sources of evidence"
+        }
+      ]
+    }
+  ]
+}

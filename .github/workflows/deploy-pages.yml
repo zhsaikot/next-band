@@ -35,6 +35,9 @@ jobs:
           python -m pip install PyYAML==6.0.3
           python scripts/prepare-dictionary.py
 
+      - name: Verify Listening test manifests and audio checksums
+        run: python scripts/verify-full-listening.py --manifest-only
+
       - name: Typecheck workspaces
         run: |
           npm run typecheck --workspace=@nextband/domain

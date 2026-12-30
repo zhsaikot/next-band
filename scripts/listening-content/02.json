@@ -1,0 +1,804 @@
+{
+  "id": "listening-full-02",
+  "title": "Listening Test 02",
+  "theme": "Travel, community learning and material recovery",
+  "parts": [
+    {
+      "title": "A guesthouse reservation",
+      "kind": "Everyday conversation",
+      "groups": [
+        {
+          "prompt": "Name of the guesthouse: ______ House",
+          "answers": [
+            "rowan"
+          ],
+          "bn": "গেস্টহাউসের নাম রোয়ান হাউস।",
+          "speakerLines": [
+            [
+              "B",
+              "Hello, I'm looking for a room for a short visit to the area. A colleague gave me your number after he stayed with you last year, but I'm not quite sure I have the right place."
+            ],
+            [
+              "A",
+              "You've reached Rowan House, the family-run guesthouse near the old market. There are two hotels in the same street, but we're the small building with the blue front door."
+            ]
+          ],
+          "evidence": "You've reached Rowan House"
+        },
+        {
+          "prompt": "Arrival date: ______ June",
+          "answers": [
+            "12",
+            "twelve",
+            "12th",
+            "twelfth"
+          ],
+          "bn": "আগমনের তারিখ ১২ জুন।",
+          "speakerLines": [
+            [
+              "A",
+              "When are you planning to arrive? The town is quite busy during the music festival in the middle of June."
+            ],
+            [
+              "B",
+              "Originally we were going to travel on the tenth of June, but my colleague has arranged a meeting for the following day. We'll arrive on the twelfth of June, and stay for three nights if you have space."
+            ]
+          ],
+          "evidence": "arrive on the twelfth of June"
+        },
+        {
+          "prompt": "Room type requested: ______",
+          "answers": [
+            "twin",
+            "twin room"
+          ],
+          "bn": "দুটি আলাদা বিছানার টুইন রুম চাওয়া হয়েছে।",
+          "speakerLines": [
+            [
+              "A",
+              "We still have a double room overlooking the courtyard and a twin room upstairs. The double is a little larger, but both have private bathrooms."
+            ],
+            [
+              "B",
+              "We're two friends travelling together, so we'll take the twin room. We're not worried about the size or the view, as we expect to spend most of our time outdoors."
+            ]
+          ],
+          "evidence": "we'll take the twin room"
+        },
+        {
+          "prompt": "Nightly room rate: £______",
+          "answers": [
+            "76",
+            "seventy-six",
+            "seventy six"
+          ],
+          "bn": "প্রতিদিনের রুমের ভাড়া ৭৬ পাউন্ড।",
+          "speakerLines": [
+            [
+              "B",
+              "I saw an advertisement saying rooms were from sixty pounds, though that was probably the winter rate. What would the twin cost at that time of year?"
+            ],
+            [
+              "A",
+              "For June, the rate for that room is seventy-six pounds a night, including breakfast. There is no separate charge for the second person. I'll give you the total when I confirm the booking."
+            ]
+          ],
+          "evidence": "seventy-six pounds a night"
+        },
+        {
+          "prompt": "Breakfast is served in the ______",
+          "answers": [
+            "conservatory"
+          ],
+          "bn": "সকালের নাশতা কনজারভেটরিতে পরিবেশিত হয়।",
+          "speakerLines": [
+            [
+              "B",
+              "It would be nice to have breakfast before we leave for our walks. I imagine we need to come down to the dining room?"
+            ],
+            [
+              "A",
+              "We used to serve it there, but breakfast is now served in the conservatory at the back of the house. On warm days people can sit outside afterwards, though all food is prepared in the kitchen."
+            ]
+          ],
+          "evidence": "breakfast is now served in the conservatory"
+        },
+        {
+          "prompt": "Nearest bus stop: opposite the ______",
+          "answers": [
+            "pharmacy"
+          ],
+          "bn": "বাস স্টপটি ফার্মেসির বিপরীতে।",
+          "speakerLines": [
+            [
+              "B",
+              "We don't want to hire a car. How easy is it to get from the railway station to you with luggage?"
+            ],
+            [
+              "A",
+              "Get the number eight bus towards the market. Alight at the stop opposite the pharmacy, not the one beside the bank. From there the walk is only about two minutes, and the pavement is reasonably level."
+            ]
+          ],
+          "evidence": "the stop opposite the pharmacy"
+        },
+        {
+          "prompt": "Free vehicles available to borrow: ______",
+          "answers": [
+            "bicycles"
+          ],
+          "bn": "অতিথিরা সাইকেল ধার নিতে পারবেন।",
+          "speakerLines": [
+            [
+              "B",
+              "My friend wondered whether there was any way of travelling to the lake without a car. We considered using a local taxi, but we'd also enjoy being a little more active."
+            ],
+            [
+              "A",
+              "We have two bicycles that guests can borrow without paying extra. Please reserve them the day before, especially at weekends. Walking maps are also available at reception."
+            ]
+          ],
+          "evidence": "two bicycles that guests can borrow"
+        },
+        {
+          "prompt": "Luggage storage closes at ______ p.m.",
+          "answers": [
+            "4:30",
+            "4.30",
+            "four thirty"
+          ],
+          "bn": "লাগেজ রাখার কক্ষ বিকেল সাড়ে চারটায় বন্ধ হয়।",
+          "speakerLines": [
+            [
+              "B",
+              "On our last day the train doesn't leave until the evening, although we will need to check out in the morning. Can we leave our bags somewhere?"
+            ],
+            [
+              "A",
+              "Yes, you may leave them in the locked storage room after checkout. But remember that luggage storage closes at four thirty, a little before the reception desk closes for the evening."
+            ]
+          ],
+          "evidence": "luggage storage closes at four thirty"
+        },
+        {
+          "prompt": "Reservation reference: ______",
+          "answers": [
+            "h47",
+            "h 47"
+          ],
+          "bn": "রেফারেন্স H47।",
+          "speakerLines": [
+            [
+              "A",
+              "Let me enter your details. We no longer use the date as the reference because several people may share the same arrival date. Your reservation reference is H four seven."
+            ],
+            [
+              "B",
+              "I'll make a note of that. I assume I should quote it if I need to contact you again?"
+            ],
+            [
+              "A",
+              "Exactly, it makes finding your booking much quicker."
+            ]
+          ],
+          "evidence": "Your reservation reference is H four seven"
+        },
+        {
+          "prompt": "Payment method for deposit: ______",
+          "answers": [
+            "bank transfer"
+          ],
+          "bn": "ডিপোজিট ব্যাংক ট্রান্সফারের মাধ্যমে দিতে হবে।",
+          "speakerLines": [
+            [
+              "B",
+              "Do you need a deposit at this stage? I was going to offer my card details, but if there's an online payment page I can use that instead."
+            ],
+            [
+              "A",
+              "For the deposit, please use a bank transfer. We'll email you the instructions with the confirmation. The remaining amount can be paid at the guesthouse when you check in."
+            ]
+          ],
+          "evidence": "please use a bank transfer"
+        }
+      ]
+    },
+    {
+      "title": "A community learning programme",
+      "kind": "Everyday monologue",
+      "groups": [
+        {
+          "prompt": "What led to the creation of the programme?",
+          "answers": [
+            "B"
+          ],
+          "bn": "স্থানীয় বাসিন্দারা সন্ধ্যায় কোর্স করার সুযোগ চেয়েছিলেন।",
+          "speakerLines": [
+            [
+              "A",
+              "Welcome to this introductory session about the community learning programme. We have been asked why the council started offering extra classes. The proposal did not come from employers, although some now recommend our courses. It began when residents told us that they could not attend daytime courses and wanted opportunities to learn in the evening. This explains why many activities still take place outside normal working hours."
+            ]
+          ],
+          "evidence": "wanted opportunities to learn in the evening",
+          "options": [
+            "A request from employers",
+            "Demand for evening learning",
+            "A shortage of buildings"
+          ]
+        },
+        {
+          "prompt": "What does a course registration fee cover?",
+          "answers": [
+            "A"
+          ],
+          "bn": "ক্লাসে প্রয়োজনীয় মৌলিক উপকরণ ফি-তে অন্তর্ভুক্ত।",
+          "speakerLines": [
+            [
+              "A",
+              "We try to make our fees predictable, especially for people who are returning to education after a long absence. The amount shown on each course page covers the basic materials used during class. You may choose to buy additional equipment afterwards, but that is entirely optional. We do not include travel costs, and refreshments are available to purchase separately at our small café."
+            ]
+          ],
+          "evidence": "covers the basic materials used during class",
+          "options": [
+            "Materials needed during sessions",
+            "Refreshments from the café",
+            "Transport to class"
+          ]
+        },
+        {
+          "prompt": "How can a learner change from one class to another?",
+          "answers": [
+            "C"
+          ],
+          "bn": "কোর্স সমন্বয়কের সঙ্গে কথা বলে পরিবর্তন করা যায়।",
+          "speakerLines": [
+            [
+              "A",
+              "Sometimes learners discover that a different class would suit them better. In such cases, please do not register a second time online, as this may lead to a duplicated payment. Speak to the course coordinator before making the change. The coordinator can check the availability of the alternative class and advise you about any difference in the fees. Our volunteer receptionists cannot authorize a transfer themselves."
+            ]
+          ],
+          "evidence": "Speak to the course coordinator before making the change",
+          "options": [
+            "Register online a second time",
+            "Ask a volunteer receptionist",
+            "Contact the course coordinator"
+          ]
+        },
+        {
+          "prompt": "Why does the programme use some rooms in local schools?",
+          "answers": [
+            "A"
+          ],
+          "bn": "বিশেষায়িত সরঞ্জাম আগে থেকেই সেখানে রয়েছে।",
+          "speakerLines": [
+            [
+              "A",
+              "Not all our classes are based at this building. Some of the more practical activities take place in local schools. The reason is not simply a lack of space here. The schools already have specialist equipment which would be expensive for us to buy and install. These classrooms would otherwise be empty in the evenings, so the arrangement makes good use of existing resources."
+            ]
+          ],
+          "evidence": "The schools already have specialist equipment",
+          "options": [
+            "Equipment is already available",
+            "The rooms are nearer most homes",
+            "Classes are larger than expected"
+          ]
+        },
+        {
+          "prompt": "When are certificates available?",
+          "answers": [
+            "B"
+          ],
+          "bn": "কার্যক্রমের উপস্থিতির রেকর্ড যাচাইয়ের পর সার্টিফিকেট দেওয়া হয়।",
+          "speakerLines": [
+            [
+              "A",
+              "Learners sometimes ask for certificates before the final class. Although we can print a certificate quickly, we must first check the attendance records. The certificates become available once those records have been checked at the end of the course. If you require a statement of your participation earlier, contact us and we can explain what information is available at that stage."
+            ]
+          ],
+          "evidence": "once those records have been checked",
+          "options": [
+            "On the first day",
+            "After attendance has been checked",
+            "Immediately after any class"
+          ]
+        },
+        {
+          "prompt": "Digital photography class: who is it best suited to?",
+          "answers": [
+            "A"
+          ],
+          "bn": "প্রথমবার ক্যামেরা ব্যবহার শিখতে চাওয়া শিক্ষার্থীদের জন্য।",
+          "speakerLines": [
+            [
+              "A",
+              "Let me outline several courses and their intended participants. Our digital photography course has been carefully designed for people who are using a camera for the first time. There is no need to own an expensive camera or to have edited images on a computer. The tutor will demonstrate settings and provide simple exercises, and learners can use the equipment supplied during class."
+            ]
+          ],
+          "evidence": "using a camera for the first time",
+          "options": [
+            "Learners with no previous experience",
+            "Learners returning after a break",
+            "Learners with advanced skills"
+          ],
+          "tag": "matching"
+        },
+        {
+          "prompt": "Evening French class: who is it best suited to?",
+          "answers": [
+            "B"
+          ],
+          "bn": "আগে কিছুটা ফরাসি শিখেছেন কিন্তু দীর্ঘদিন ব্যবহার করেননি এমন শিক্ষার্থী।",
+          "speakerLines": [
+            [
+              "A",
+              "The evening French class is described on the timetable as a refresher. It is not an introduction to the language from the very beginning, and neither is it intended for fluent speakers planning to study literature. It will suit people who studied French in the past but have not used it for some time. The early lessons review useful everyday expressions, before gradually adding less familiar vocabulary."
+            ]
+          ],
+          "evidence": "studied French in the past but have not used it for some time",
+          "options": [
+            "Learners with no previous experience",
+            "Learners returning after a break",
+            "Learners with advanced skills"
+          ],
+          "tag": "matching"
+        },
+        {
+          "prompt": "Furniture design class: who is it best suited to?",
+          "answers": [
+            "C"
+          ],
+          "bn": "নকশা ও যন্ত্র ব্যবহারে দক্ষ শিক্ষার্থীরা এই কোর্সে কাজ করতে পারবেন।",
+          "speakerLines": [
+            [
+              "A",
+              "The furniture design workshop involves rather demanding independent projects. Participants will be expected to interpret technical drawings and to use workshop machinery with confidence. We cannot teach those basic skills within the available time, so it is appropriate for experienced designers who want to extend what they can do. There will be advice on developing an original project rather than following a fixed pattern."
+            ]
+          ],
+          "evidence": "appropriate for experienced designers",
+          "options": [
+            "Learners with no previous experience",
+            "Learners returning after a break",
+            "Learners with advanced skills"
+          ],
+          "tag": "matching"
+        },
+        {
+          "prompt": "Drawing fundamentals class: who is it best suited to?",
+          "answers": [
+            "A"
+          ],
+          "bn": "একেবারে নতুনদের জন্য এই ড্রয়িং কোর্স।",
+          "speakerLines": [
+            [
+              "A",
+              "The drawing fundamentals course is entirely different. Some people who have never drawn outside school are anxious that everyone else will be more skilful. In fact, the sessions are explicitly aimed at complete beginners. The exercises begin with observing shapes and making simple lines on paper. The tutor will give feedback on the process, not compare one person's work with that of another."
+            ]
+          ],
+          "evidence": "explicitly aimed at complete beginners",
+          "options": [
+            "Learners with no previous experience",
+            "Learners returning after a break",
+            "Learners with advanced skills"
+          ],
+          "tag": "matching"
+        },
+        {
+          "prompt": "Keyboard practice class: who is it best suited to?",
+          "answers": [
+            "B"
+          ],
+          "bn": "আগে বাজানো শিখেছিলেন কিন্তু বিরতির পর আবার শুরু করতে চান।",
+          "speakerLines": [
+            [
+              "A",
+              "Finally, the keyboard practice group is for anyone who played in the past and now wishes to start again. Tutors have found that people often remember more than they expect once they have a regular opportunity to practise. The class assumes some ability to read simple music, but there are no auditions. If you have never played, ask us about the separate introductory course."
+            ]
+          ],
+          "evidence": "played in the past and now wishes to start again",
+          "options": [
+            "Learners with no previous experience",
+            "Learners returning after a break",
+            "Learners with advanced skills"
+          ],
+          "tag": "matching"
+        }
+      ]
+    },
+    {
+      "title": "A study of pedestrian signs",
+      "kind": "Academic conversation",
+      "groups": [
+        {
+          "prompt": "Why did the students reject their original comparison?",
+          "answers": [
+            "C"
+          ],
+          "bn": "দুটি এলাকার সাইন একই সংস্থা বসিয়েছিল, তাই যথেষ্ট ভিন্নতা ছিল না।",
+          "speakerLines": [
+            [
+              "A",
+              "Before we decide on our method, we really need to reconsider the sites, Tom. We were going to compare the signs in the two parks that are closest to campus, because travelling there would be easy."
+            ],
+            [
+              "B",
+              "I checked the plans. Both parks had their signs installed by the same organisation as part of a single project. There would not be enough variation to make the comparison interesting. Let's choose sites with different signing systems."
+            ]
+          ],
+          "evidence": "not be enough variation",
+          "options": [
+            "Travel would take too long",
+            "The signs were recently removed",
+            "The signing systems were too similar"
+          ]
+        },
+        {
+          "prompt": "What will be the main outcome measured?",
+          "answers": [
+            "A"
+          ],
+          "bn": "নির্দিষ্ট গন্তব্যে পৌঁছাতে কতবার ভুল দিকে মোড় নেয়, সেটাই মূল পরিমাপ।",
+          "speakerLines": [
+            [
+              "B",
+              "We could ask participants whether they like the colour and design of every sign. That would give us some interesting comments."
+            ],
+            [
+              "A",
+              "Yes, but our primary concern is whether the signs help people find a destination. The main measure should be the number of wrong turns made before reaching it. We can collect comments separately to help explain why a particular sign was or wasn't useful."
+            ]
+          ],
+          "evidence": "the number of wrong turns",
+          "options": [
+            "Number of incorrect turns",
+            "Opinions about colour",
+            "Total distance walked"
+          ]
+        },
+        {
+          "prompt": "Why will participants receive the same destination instructions?",
+          "answers": [
+            "B"
+          ],
+          "bn": "নির্দেশনার ভিন্নতা যেন ফলাফলে প্রভাব না ফেলে।",
+          "speakerLines": [
+            [
+              "A",
+              "Some participants might need additional explanation about their task, particularly if they aren't familiar with the area."
+            ],
+            [
+              "B",
+              "We should give everyone exactly the same destination instructions; otherwise differences in how the task was described could influence the results. If someone asks for clarification, we can use a prepared response rather than offer a hint. We need to include that procedure in the method section."
+            ]
+          ],
+          "evidence": "differences in how the task was described could influence the results",
+          "options": [
+            "To give participants a choice of route",
+            "To keep the task consistent",
+            "To avoid providing any written instructions"
+          ]
+        },
+        {
+          "prompt": "What issue arose when they tried using a phone timer?",
+          "answers": [
+            "C"
+          ],
+          "bn": "টাইমার দেখার সময় পর্যবেক্ষক অংশগ্রহণকারীর চলাচল থেকে মনোযোগ হারাচ্ছিলেন।",
+          "speakerLines": [
+            [
+              "B",
+              "I tried walking the route with a volunteer and using the timer on my phone. It worked electronically, and we did not lose the data, but I kept looking down at the screen."
+            ],
+            [
+              "A",
+              "So that distracted you from observing the participant's movements?"
+            ],
+            [
+              "B",
+              "Exactly. I almost missed a wrong turn at a junction. We should either use a separate observer or find a way of recording the time without looking at a screen."
+            ]
+          ],
+          "evidence": "I almost missed a wrong turn",
+          "options": [
+            "The phone lost the recorded figures",
+            "The timer stopped working",
+            "It distracted the observer"
+          ]
+        },
+        {
+          "prompt": "How will the students recruit participants?",
+          "answers": [
+            "A"
+          ],
+          "bn": "ক্যাম্পাসের স্বেচ্ছাসেবী তালিকা ব্যবহার করা হবে।",
+          "speakerLines": [
+            [
+              "A",
+              "We need participants who have not been to either site before. Recruitment on the streets near the test sites would probably include a great many local residents."
+            ],
+            [
+              "B",
+              "We can use the university's volunteer register instead and send a short eligibility questionnaire. People will need to indicate whether they have visited either location, and we will exclude anyone who is familiar with one of the routes."
+            ]
+          ],
+          "evidence": "use the university's volunteer register",
+          "options": [
+            "Use the university's volunteer register",
+            "Approach pedestrians near the signs",
+            "Ask the park staff to participate"
+          ]
+        },
+        {
+          "prompt": "Who will write the participant instructions?",
+          "answers": [
+            "A"
+          ],
+          "bn": "এমা নির্দেশনা লিখবে।",
+          "speakerLines": [
+            [
+              "B",
+              "Let's allocate the responsibilities. Emma, you have written instructions for another experimental project, so perhaps you could take the first task."
+            ],
+            [
+              "A",
+              "Sure, I'll draft the participant instructions and send them to you for comments. I'll make sure the language is clear and doesn't suggest what we think the correct route should be."
+            ]
+          ],
+          "evidence": "I'll draft the participant instructions",
+          "options": [
+            "Emma",
+            "Tom",
+            "Both students"
+          ],
+          "tag": "matching"
+        },
+        {
+          "prompt": "Who will prepare the route maps for the observers?",
+          "answers": [
+            "B"
+          ],
+          "bn": "টম পর্যবেক্ষকদের জন্য রুট ম্যাপ বানাবে।",
+          "speakerLines": [
+            [
+              "A",
+              "We will also need a map for each observer, not for the participants. It should be possible to mark a wrong turn without needing to write a long description."
+            ],
+            [
+              "B",
+              "I'll prepare those route maps in the mapping software. I'll visit the sites to check the paths and junctions against the existing map, which might be a little out of date."
+            ]
+          ],
+          "evidence": "I'll prepare those route maps",
+          "options": [
+            "Emma",
+            "Tom",
+            "Both students"
+          ],
+          "tag": "matching"
+        },
+        {
+          "prompt": "Who will run the first practice session?",
+          "answers": [
+            "C"
+          ],
+          "bn": "প্রথম পাইলট দুজন একসঙ্গে পরিচালনা করবে।",
+          "speakerLines": [
+            [
+              "B",
+              "Should we run separate pilots after we have the maps and the instructions ready? It might save some time."
+            ],
+            [
+              "A",
+              "For the first practice session, I'd prefer us to work together. We can see whether we agree about what constitutes a wrong turn and discuss any differences in how we interpret the instructions. Later trials can be run independently once we have a shared approach."
+            ]
+          ],
+          "evidence": "I'd prefer us to work together",
+          "options": [
+            "Emma",
+            "Tom",
+            "Both students"
+          ],
+          "tag": "matching"
+        },
+        {
+          "prompt": "Who will organize the participant booking schedule?",
+          "answers": [
+            "B"
+          ],
+          "bn": "টম অংশগ্রহণকারীদের সময়সূচি ঠিক করবে।",
+          "speakerLines": [
+            [
+              "A",
+              "When people sign up, we will need to organize the visits so that we don't have two people starting at the same time. I don't think that will be too difficult, but the dates need to be agreed with the volunteers."
+            ],
+            [
+              "B",
+              "Leave the booking schedule to me. I can offer short slots and send each participant a confirmation explaining where to meet the observer."
+            ]
+          ],
+          "evidence": "Leave the booking schedule to me",
+          "options": [
+            "Emma",
+            "Tom",
+            "Both students"
+          ],
+          "tag": "matching"
+        },
+        {
+          "prompt": "Who will examine the findings before the report is written?",
+          "answers": [
+            "C"
+          ],
+          "bn": "রিপোর্ট লেখার আগে উভয়ে একই সঙ্গে ফলাফল বিশ্লেষণ করবে।",
+          "speakerLines": [
+            [
+              "B",
+              "One of us could write the report from the spreadsheet once the study is finished."
+            ],
+            [
+              "A",
+              "I would rather analyse the findings together before writing anything. We may notice different patterns, especially if one site produces more mistakes even though participants describe its signs as attractive. After we agree how to interpret the data, we can divide the writing."
+            ],
+            [
+              "B",
+              "That sounds sensible."
+            ]
+          ],
+          "evidence": "analyse the findings together",
+          "options": [
+            "Emma",
+            "Tom",
+            "Both students"
+          ],
+          "tag": "matching"
+        }
+      ]
+    },
+    {
+      "title": "The recovery of paper fibres",
+      "kind": "Academic monologue",
+      "groups": [
+        {
+          "prompt": "Used paper is collected as a source of ______.",
+          "answers": [
+            "fibre",
+            "fiber"
+          ],
+          "bn": "ব্যবহৃত কাগজ থেকে পুনর্ব্যবহারযোগ্য ফাইবার পাওয়া যায়।",
+          "speakerLines": [
+            [
+              "B",
+              "Today we are going to consider the recovery of paper from everyday waste streams. When we talk about recycling paper, we are not simply speaking about moving used material from one place to another. The essential idea is that discarded paper contains fibre which can be recovered and used as a raw material in manufacturing. The properties of that fibre and the way in which it is treated determine what products can subsequently be made."
+            ]
+          ],
+          "evidence": "discarded paper contains fibre"
+        },
+        {
+          "prompt": "At a sorting facility, paper is divided into different ______.",
+          "answers": [
+            "grades"
+          ],
+          "bn": "উপাদান ও মান অনুসারে কাগজ বিভিন্ন গ্রেডে ভাগ করা হয়।",
+          "speakerLines": [
+            [
+              "B",
+              "The first major stage is sorting. Waste paper arrives in a variety of forms, including packaging, printed documents, and newspaper. These materials do not all have the same physical properties or contain the same additives. At a sorting facility, paper is divided into different grades. This enables the processing plant to select an appropriate mixture for the type of paper that it intends to produce."
+            ]
+          ],
+          "evidence": "paper is divided into different grades"
+        },
+        {
+          "prompt": "To make pulp, the paper is mixed with ______.",
+          "answers": [
+            "water"
+          ],
+          "bn": "কাগজের সঙ্গে পানি মিশিয়ে পাল্প তৈরি করা হয়।",
+          "speakerLines": [
+            [
+              "B",
+              "After sorting, the material is normally transported to a processing plant. The paper is placed in a pulper, where it is mixed with water and agitated. The aim is to separate the fibres from one another, producing a suspension that can be passed through later processing stages. It is rather like the difference between an intact piece of cloth and a collection of loose threads, although the scale and structure of the fibres are quite different."
+            ]
+          ],
+          "evidence": "it is mixed with water"
+        },
+        {
+          "prompt": "Large unwanted objects are removed by ______.",
+          "answers": [
+            "screens"
+          ],
+          "bn": "স্ক্রিন বা ছাঁকনি দিয়ে বড় অবাঞ্ছিত বস্তু বাদ দেওয়া হয়।",
+          "speakerLines": [
+            [
+              "B",
+              "One problem is that the incoming material is rarely pure paper. It may contain plastic pieces from packaging, staples, or other unwanted objects. The pulp suspension is passed through screens which remove larger contaminants. Different screens have different openings, and the equipment must be chosen carefully so that useful fibre is not unnecessarily lost along with the material intended for removal."
+            ]
+          ],
+          "evidence": "passed through screens"
+        },
+        {
+          "prompt": "A process called ______ can remove printing ink from pulp.",
+          "answers": [
+            "deinking",
+            "de-inking"
+          ],
+          "bn": "ডি-ইঙ্কিং প্রক্রিয়ায় ছাপার কালি অপসারণ করা হয়।",
+          "speakerLines": [
+            [
+              "B",
+              "Depending on the intended product, it may also be necessary to reduce the amount of printing ink present in the recovered pulp. This is particularly important for products that need a relatively clean and bright appearance. A process called deinking is used for this purpose. There are several ways of separating ink particles, and the details depend partly on the type of printing and the properties of the paper."
+            ]
+          ],
+          "evidence": "A process called deinking"
+        },
+        {
+          "prompt": "Repeated processing generally causes fibres to become ______.",
+          "answers": [
+            "shorter"
+          ],
+          "bn": "বারবার প্রক্রিয়াজাত হলে ফাইবার সাধারণত ছোট হয়ে আসে।",
+          "speakerLines": [
+            [
+              "B",
+              "We now arrive at an important limitation. Paper cannot normally be recycled indefinitely without some change in its properties. Fibres undergo mechanical and other forms of stress during processing, and they generally become shorter over repeated cycles. A mixture with suitable fibre characteristics is needed to produce a particular kind of paper. This is why a product made from recovered materials may also contain new fibre."
+            ]
+          ],
+          "evidence": "generally become shorter"
+        },
+        {
+          "prompt": "Before the sheet is formed, manufacturers may add substances to modify its ______.",
+          "answers": [
+            "properties"
+          ],
+          "bn": "কাগজের বৈশিষ্ট্য পরিবর্তনে অতিরিক্ত উপাদান ব্যবহার হতে পারে।",
+          "speakerLines": [
+            [
+              "B",
+              "The pulp mixture must be prepared for the paper machine. Simply recovering fibre is not always enough to make a useful product. Before the sheet is formed, manufacturers may add substances to modify its properties, for example its strength or its surface behaviour. The choice depends on the final application. Packaging material must meet different requirements from paper intended for high-quality printing."
+            ]
+          ],
+          "evidence": "modify its properties"
+        },
+        {
+          "prompt": "Pressure is applied to the wet sheet by ______.",
+          "answers": [
+            "rollers"
+          ],
+          "bn": "ভেজা শিটের ওপর রোলার চাপ প্রয়োগ করে।",
+          "speakerLines": [
+            [
+              "B",
+              "As the suspension passes along the paper machine, a wet sheet begins to form. At this point there is still a considerable amount of moisture in the sheet. It passes between rollers, which exert pressure and remove some of the water. Reducing the moisture mechanically before using heat is an important aspect of the process, because evaporating large amounts of liquid requires considerable energy."
+            ]
+          ],
+          "evidence": "passes between rollers"
+        },
+        {
+          "prompt": "In the final stage, the sheet is ______ to produce a suitable moisture level.",
+          "answers": [
+            "dried"
+          ],
+          "bn": "শেষে কাগজ শুকিয়ে নির্দিষ্ট আর্দ্রতার মাত্রায় আনা হয়।",
+          "speakerLines": [
+            [
+              "B",
+              "The partially dewatered sheet is then dried using industrial equipment. The aim is not necessarily to remove every trace of moisture, but to reach a level appropriate for the finished product. After drying, the sheet may be wound onto a roll or cut into specific sizes. Further treatment can be carried out when a manufacturer needs a particular finish or thickness."
+            ]
+          ],
+          "evidence": "sheet is then dried"
+        },
+        {
+          "prompt": "Evaluating the process requires considering resource use and the final product's ______.",
+          "answers": [
+            "quality"
+          ],
+          "bn": "সম্পদ ব্যবহার ও শেষ পণ্যের মান উভয়ই মূল্যায়ন করা দরকার।",
+          "speakerLines": [
+            [
+              "B",
+              "Finally, it is not enough to evaluate recycling solely by the tonnage collected. Material may be lost during sorting and cleaning, and the process itself requires water and energy. An assessment needs to consider resource use as well as the quality of the final product. Only then can we understand how effectively a particular system recovers useful material. Next week we will compare this process with some approaches to recovering plastics."
+            ]
+          ],
+          "evidence": "the quality of the final product"
+        }
+      ]
+    }
+  ]
+}

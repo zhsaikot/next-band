@@ -18,6 +18,7 @@ import { ASSETS_3D } from '../../assets/3d/index.ts';
 import { StudyCalendar } from '../../components/StudyWidgets.tsx';
 import { TRAINING_WRITING_TASKS } from '../../fixtures/trainingContent.ts';
 import { MOCK_BANK } from '../../fixtures/contentBank.ts';
+import { FULL_LISTENING_PACKS } from '../../fixtures/fullListening.ts';
 import { useAppStore } from '../../app/store.tsx';
 
 export const TodayPage: React.FC = () => {
@@ -44,6 +45,7 @@ export const TodayPage: React.FC = () => {
   const latestListening = baseline.find(a => a.skill === 'listening');
   const writingCount = TRAINING_WRITING_TASKS.filter(t => (t.track === 'both' || t.track === profile.track) && writingDrafts[t.id]?.submitted).length;
   const speakingCount = speakingCompletedIds.length;
+  const freshFull=FULL_LISTENING_PACKS.filter(p=>!seenSetIds.includes(p.id)&&!attempts.some(a=>a.setId===p.id)).length;
   const freshMocks = MOCK_BANK.filter(set => availableFor(set, profile.track) && !seenSetIds.includes(set.id) && !attempts.some(a => a.setId === set.id)).length;
   const completedToday = tasks.filter(t => t.completed).length;
   const trackName = profile.track === 'academic' ? 'Academic' : 'General Training';
@@ -112,7 +114,7 @@ export const TodayPage: React.FC = () => {
         <p className="nb-ielts-skill-note">Reading &amp; Listening show first-attempt accuracy; Writing &amp; Speaking show practice activity, not band scores.</p>
       </section>
       <section className="nb-ielts-quick-actions" aria-label="IELTS assessment and review">
-        <Link to="/mock"><span className="nb-ielts-action-icon"><ClipboardCheck size={21}/></span><span><strong>IELTS mini mocks</strong><small>{freshMocks} fresh timed sets</small></span><ArrowRight size={16}/></Link>
+        <Link to="/mock"><span className="nb-ielts-action-icon"><ClipboardCheck size={21}/></span><span><strong>IELTS Mock Center</strong><small>{freshFull} full · {freshMocks} mini fresh sets</small></span><ArrowRight size={16}/></Link>
         <Link to="/review?tab=vocab"><span className="nb-ielts-action-icon"><BookOpen size={21}/></span><span><strong>Vocabulary Studio</strong><small>{newVocabCount} new · {dueVocabCount} due</small></span><ArrowRight size={16}/></Link>
         <Link to="/review"><span className="nb-ielts-action-icon"><RotateCcw size={21}/></span><span><strong>Review mistakes</strong><small>{dueMistakes} due for review</small></span><ArrowRight size={16}/></Link>
       </section>

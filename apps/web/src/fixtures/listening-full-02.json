@@ -1,0 +1,1981 @@
+{
+  "id": "listening-full-02",
+  "title": "Listening Test 02",
+  "theme": "Travel, community learning and material recovery",
+  "version": "1.0",
+  "parts": [
+    {
+      "part": 1,
+      "title": "A guesthouse reservation",
+      "kind": "Everyday conversation",
+      "filename": "listening-full-02-p1.mp3",
+      "duration": 316.104,
+      "bytes": 1264652,
+      "sha256": "27a0a5dca46ce1e7d9dadbfde7d78d1e62c11e3dc9ea8a04d5b87949663bfd76",
+      "cues": [
+        {
+          "start": 0.2,
+          "end": 7.166,
+          "speaker": "A",
+          "text": "Part 1. You will hear a conversation about a guesthouse reservation. Take some time to look at questions 1 to 5."
+        },
+        {
+          "start": 42.566,
+          "end": 53.038,
+          "speaker": "B",
+          "text": "Hello, I'm looking for a room for a short visit to the area. A colleague gave me your number after he stayed with you last year, but I'm not quite sure I have the right place."
+        },
+        {
+          "start": 53.438,
+          "end": 62.668,
+          "speaker": "A",
+          "text": "You've reached Rowan House, the family-run guesthouse near the old market. There are two hotels in the same street, but we're the small building with the blue front door."
+        },
+        {
+          "start": 63.718,
+          "end": 69.744,
+          "speaker": "A",
+          "text": "When are you planning to arrive? The town is quite busy during the music festival in the middle of June."
+        },
+        {
+          "start": 70.144,
+          "end": 81.719,
+          "speaker": "B",
+          "text": "Originally we were going to travel on the tenth of June, but my colleague has arranged a meeting for the following day. We'll arrive on the twelfth of June, and stay for three nights if you have space."
+        },
+        {
+          "start": 82.769,
+          "end": 91.395,
+          "speaker": "A",
+          "text": "We still have a double room overlooking the courtyard and a twin room upstairs. The double is a little larger, but both have private bathrooms."
+        },
+        {
+          "start": 91.795,
+          "end": 101.396,
+          "speaker": "B",
+          "text": "We're two friends travelling together, so we'll take the twin room. We're not worried about the size or the view, as we expect to spend most of our time outdoors."
+        },
+        {
+          "start": 102.446,
+          "end": 111.514,
+          "speaker": "B",
+          "text": "I saw an advertisement saying rooms were from sixty pounds, though that was probably the winter rate. What would the twin cost at that time of year?"
+        },
+        {
+          "start": 111.914,
+          "end": 122.386,
+          "speaker": "A",
+          "text": "For June, the rate for that room is seventy-six pounds a night, including breakfast. There is no separate charge for the second person. I'll give you the total when I confirm the booking."
+        },
+        {
+          "start": 123.436,
+          "end": 130.379,
+          "speaker": "B",
+          "text": "It would be nice to have breakfast before we leave for our walks. I imagine we need to come down to the dining room?"
+        },
+        {
+          "start": 130.779,
+          "end": 142.528,
+          "speaker": "A",
+          "text": "We used to serve it there, but breakfast is now served in the conservatory at the back of the house. On warm days people can sit outside afterwards, though all food is prepared in the kitchen."
+        },
+        {
+          "start": 143.578,
+          "end": 145.888,
+          "speaker": "A",
+          "text": "Now look at questions 6 to 10."
+        },
+        {
+          "start": 176.288,
+          "end": 182.233,
+          "speaker": "B",
+          "text": "We don't want to hire a car. How easy is it to get from the railway station to you with luggage?"
+        },
+        {
+          "start": 182.633,
+          "end": 193.987,
+          "speaker": "A",
+          "text": "Get the number eight bus towards the market. Alight at the stop opposite the pharmacy, not the one beside the bank. From there the walk is only about two minutes, and the pavement is reasonably level."
+        },
+        {
+          "start": 195.037,
+          "end": 205.254,
+          "speaker": "B",
+          "text": "My friend wondered whether there was any way of travelling to the lake without a car. We considered using a local taxi, but we'd also enjoy being a little more active."
+        },
+        {
+          "start": 205.654,
+          "end": 216.382,
+          "speaker": "A",
+          "text": "We have two bicycles that guests can borrow without paying extra. Please reserve them the day before, especially at weekends. Walking maps are also available at reception."
+        },
+        {
+          "start": 217.432,
+          "end": 225.408,
+          "speaker": "B",
+          "text": "On our last day the train doesn't leave until the evening, although we will need to check out in the morning. Can we leave our bags somewhere?"
+        },
+        {
+          "start": 225.808,
+          "end": 236.663,
+          "speaker": "A",
+          "text": "Yes, you may leave them in the locked storage room after checkout. But remember that luggage storage closes at four thirty, a little before the reception desk closes for the evening."
+        },
+        {
+          "start": 237.713,
+          "end": 248.29,
+          "speaker": "A",
+          "text": "Let me enter your details. We no longer use the date as the reference because several people may share the same arrival date. Your reservation reference is H four seven."
+        },
+        {
+          "start": 248.69,
+          "end": 253.845,
+          "speaker": "B",
+          "text": "I'll make a note of that. I assume I should quote it if I need to contact you again?"
+        },
+        {
+          "start": 254.245,
+          "end": 257.101,
+          "speaker": "A",
+          "text": "Exactly, it makes finding your booking much quicker."
+        },
+        {
+          "start": 258.151,
+          "end": 267.137,
+          "speaker": "B",
+          "text": "Do you need a deposit at this stage? I was going to offer my card details, but if there's an online payment page I can use that instead."
+        },
+        {
+          "start": 267.537,
+          "end": 276.523,
+          "speaker": "A",
+          "text": "For the deposit, please use a bank transfer. We'll email you the instructions with the confirmation. The remaining amount can be paid at the guesthouse when you check in."
+        },
+        {
+          "start": 277.573,
+          "end": 280.835,
+          "speaker": "B",
+          "text": "You now have thirty seconds to check your answers."
+        },
+        {
+          "start": 311.235,
+          "end": 313.638,
+          "speaker": "B",
+          "text": "That is the end of Part 1."
+        }
+      ],
+      "paragraphs": [
+        {
+          "label": "P1 · 00:42",
+          "text": "Speaker B: Hello, I'm looking for a room for a short visit to the area. A colleague gave me your number after he stayed with you last year, but I'm not quite sure I have the right place."
+        },
+        {
+          "label": "P1 · 00:53",
+          "text": "Speaker A: You've reached Rowan House, the family-run guesthouse near the old market. There are two hotels in the same street, but we're the small building with the blue front door."
+        },
+        {
+          "label": "P1 · 01:03",
+          "text": "Speaker A: When are you planning to arrive? The town is quite busy during the music festival in the middle of June."
+        },
+        {
+          "label": "P1 · 01:10",
+          "text": "Speaker B: Originally we were going to travel on the tenth of June, but my colleague has arranged a meeting for the following day. We'll arrive on the twelfth of June, and stay for three nights if you have space."
+        },
+        {
+          "label": "P1 · 01:22",
+          "text": "Speaker A: We still have a double room overlooking the courtyard and a twin room upstairs. The double is a little larger, but both have private bathrooms."
+        },
+        {
+          "label": "P1 · 01:31",
+          "text": "Speaker B: We're two friends travelling together, so we'll take the twin room. We're not worried about the size or the view, as we expect to spend most of our time outdoors."
+        },
+        {
+          "label": "P1 · 01:42",
+          "text": "Speaker B: I saw an advertisement saying rooms were from sixty pounds, though that was probably the winter rate. What would the twin cost at that time of year?"
+        },
+        {
+          "label": "P1 · 01:51",
+          "text": "Speaker A: For June, the rate for that room is seventy-six pounds a night, including breakfast. There is no separate charge for the second person. I'll give you the total when I confirm the booking."
+        },
+        {
+          "label": "P1 · 02:03",
+          "text": "Speaker B: It would be nice to have breakfast before we leave for our walks. I imagine we need to come down to the dining room?"
+        },
+        {
+          "label": "P1 · 02:10",
+          "text": "Speaker A: We used to serve it there, but breakfast is now served in the conservatory at the back of the house. On warm days people can sit outside afterwards, though all food is prepared in the kitchen."
+        },
+        {
+          "label": "P1 · 02:56",
+          "text": "Speaker B: We don't want to hire a car. How easy is it to get from the railway station to you with luggage?"
+        },
+        {
+          "label": "P1 · 03:02",
+          "text": "Speaker A: Get the number eight bus towards the market. Alight at the stop opposite the pharmacy, not the one beside the bank. From there the walk is only about two minutes, and the pavement is reasonably level."
+        },
+        {
+          "label": "P1 · 03:15",
+          "text": "Speaker B: My friend wondered whether there was any way of travelling to the lake without a car. We considered using a local taxi, but we'd also enjoy being a little more active."
+        },
+        {
+          "label": "P1 · 03:25",
+          "text": "Speaker A: We have two bicycles that guests can borrow without paying extra. Please reserve them the day before, especially at weekends. Walking maps are also available at reception."
+        },
+        {
+          "label": "P1 · 03:37",
+          "text": "Speaker B: On our last day the train doesn't leave until the evening, although we will need to check out in the morning. Can we leave our bags somewhere?"
+        },
+        {
+          "label": "P1 · 03:45",
+          "text": "Speaker A: Yes, you may leave them in the locked storage room after checkout. But remember that luggage storage closes at four thirty, a little before the reception desk closes for the evening."
+        },
+        {
+          "label": "P1 · 03:57",
+          "text": "Speaker A: Let me enter your details. We no longer use the date as the reference because several people may share the same arrival date. Your reservation reference is H four seven."
+        },
+        {
+          "label": "P1 · 04:08",
+          "text": "Speaker B: I'll make a note of that. I assume I should quote it if I need to contact you again?"
+        },
+        {
+          "label": "P1 · 04:14",
+          "text": "Speaker A: Exactly, it makes finding your booking much quicker."
+        },
+        {
+          "label": "P1 · 04:18",
+          "text": "Speaker B: Do you need a deposit at this stage? I was going to offer my card details, but if there's an online payment page I can use that instead."
+        },
+        {
+          "label": "P1 · 04:27",
+          "text": "Speaker A: For the deposit, please use a bank transfer. We'll email you the instructions with the confirmation. The remaining amount can be paid at the guesthouse when you check in."
+        }
+      ],
+      "questions": [
+        {
+          "id": "listening-full-02-q1",
+          "position": 1,
+          "type": "short_answer",
+          "prompt": "Name of the guesthouse: ______ House",
+          "instruction": "NO MORE THAN 1 WORD AND/OR A NUMBER",
+          "maxWords": 1,
+          "difficulty": "standard",
+          "tags": [
+            "form_completion"
+          ]
+        },
+        {
+          "id": "listening-full-02-q2",
+          "position": 2,
+          "type": "short_answer",
+          "prompt": "Arrival date: ______ June",
+          "instruction": "NO MORE THAN 1 WORD AND/OR A NUMBER",
+          "maxWords": 1,
+          "difficulty": "standard",
+          "tags": [
+            "form_completion"
+          ]
+        },
+        {
+          "id": "listening-full-02-q3",
+          "position": 3,
+          "type": "short_answer",
+          "prompt": "Room type requested: ______",
+          "instruction": "NO MORE THAN 2 WORDS AND/OR A NUMBER",
+          "maxWords": 2,
+          "difficulty": "standard",
+          "tags": [
+            "form_completion"
+          ]
+        },
+        {
+          "id": "listening-full-02-q4",
+          "position": 4,
+          "type": "short_answer",
+          "prompt": "Nightly room rate: £______",
+          "instruction": "NO MORE THAN 2 WORDS AND/OR A NUMBER",
+          "maxWords": 2,
+          "difficulty": "standard",
+          "tags": [
+            "form_completion"
+          ]
+        },
+        {
+          "id": "listening-full-02-q5",
+          "position": 5,
+          "type": "short_answer",
+          "prompt": "Breakfast is served in the ______",
+          "instruction": "NO MORE THAN 1 WORD AND/OR A NUMBER",
+          "maxWords": 1,
+          "difficulty": "standard",
+          "tags": [
+            "form_completion"
+          ]
+        },
+        {
+          "id": "listening-full-02-q6",
+          "position": 6,
+          "type": "short_answer",
+          "prompt": "Nearest bus stop: opposite the ______",
+          "instruction": "NO MORE THAN 1 WORD AND/OR A NUMBER",
+          "maxWords": 1,
+          "difficulty": "standard",
+          "tags": [
+            "form_completion"
+          ]
+        },
+        {
+          "id": "listening-full-02-q7",
+          "position": 7,
+          "type": "short_answer",
+          "prompt": "Free vehicles available to borrow: ______",
+          "instruction": "NO MORE THAN 1 WORD AND/OR A NUMBER",
+          "maxWords": 1,
+          "difficulty": "standard",
+          "tags": [
+            "form_completion"
+          ]
+        },
+        {
+          "id": "listening-full-02-q8",
+          "position": 8,
+          "type": "short_answer",
+          "prompt": "Luggage storage closes at ______ p.m.",
+          "instruction": "NO MORE THAN 2 WORDS AND/OR A NUMBER",
+          "maxWords": 2,
+          "difficulty": "standard",
+          "tags": [
+            "form_completion"
+          ]
+        },
+        {
+          "id": "listening-full-02-q9",
+          "position": 9,
+          "type": "short_answer",
+          "prompt": "Reservation reference: ______",
+          "instruction": "NO MORE THAN 2 WORDS AND/OR A NUMBER",
+          "maxWords": 2,
+          "difficulty": "standard",
+          "tags": [
+            "form_completion"
+          ]
+        },
+        {
+          "id": "listening-full-02-q10",
+          "position": 10,
+          "type": "short_answer",
+          "prompt": "Payment method for deposit: ______",
+          "instruction": "NO MORE THAN 2 WORDS AND/OR A NUMBER",
+          "maxWords": 2,
+          "difficulty": "standard",
+          "tags": [
+            "form_completion"
+          ]
+        }
+      ],
+      "keys": [
+        {
+          "questionId": "listening-full-02-q1",
+          "acceptedAnswers": [
+            "rowan"
+          ],
+          "evidenceParagraph": "P1 · 00:53",
+          "evidenceQuote": "You've reached Rowan House",
+          "rationaleEn": "The recording states: You've reached Rowan House.",
+          "rationaleBn": "গেস্টহাউসের নাম রোয়ান হাউস।",
+          "suggestedErrorTag": "spelling_or_number"
+        },
+        {
+          "questionId": "listening-full-02-q2",
+          "acceptedAnswers": [
+            "12",
+            "twelve",
+            "12th",
+            "twelfth"
+          ],
+          "evidenceParagraph": "P1 · 01:10",
+          "evidenceQuote": "arrive on the twelfth of June",
+          "rationaleEn": "The recording states: arrive on the twelfth of June.",
+          "rationaleBn": "আগমনের তারিখ ১২ জুন।",
+          "suggestedErrorTag": "spelling_or_number"
+        },
+        {
+          "questionId": "listening-full-02-q3",
+          "acceptedAnswers": [
+            "twin",
+            "twin room"
+          ],
+          "evidenceParagraph": "P1 · 01:31",
+          "evidenceQuote": "we'll take the twin room",
+          "rationaleEn": "The recording states: we'll take the twin room.",
+          "rationaleBn": "দুটি আলাদা বিছানার টুইন রুম চাওয়া হয়েছে।",
+          "suggestedErrorTag": "spelling_or_number"
+        },
+        {
+          "questionId": "listening-full-02-q4",
+          "acceptedAnswers": [
+            "76",
+            "seventy-six",
+            "seventy six"
+          ],
+          "evidenceParagraph": "P1 · 01:51",
+          "evidenceQuote": "seventy-six pounds a night",
+          "rationaleEn": "The recording states: seventy-six pounds a night.",
+          "rationaleBn": "প্রতিদিনের রুমের ভাড়া ৭৬ পাউন্ড।",
+          "suggestedErrorTag": "spelling_or_number"
+        },
+        {
+          "questionId": "listening-full-02-q5",
+          "acceptedAnswers": [
+            "conservatory"
+          ],
+          "evidenceParagraph": "P1 · 02:10",
+          "evidenceQuote": "breakfast is now served in the conservatory",
+          "rationaleEn": "The recording states: breakfast is now served in the conservatory.",
+          "rationaleBn": "সকালের নাশতা কনজারভেটরিতে পরিবেশিত হয়।",
+          "suggestedErrorTag": "spelling_or_number"
+        },
+        {
+          "questionId": "listening-full-02-q6",
+          "acceptedAnswers": [
+            "pharmacy"
+          ],
+          "evidenceParagraph": "P1 · 03:02",
+          "evidenceQuote": "the stop opposite the pharmacy",
+          "rationaleEn": "The recording states: the stop opposite the pharmacy.",
+          "rationaleBn": "বাস স্টপটি ফার্মেসির বিপরীতে।",
+          "suggestedErrorTag": "spelling_or_number"
+        },
+        {
+          "questionId": "listening-full-02-q7",
+          "acceptedAnswers": [
+            "bicycles"
+          ],
+          "evidenceParagraph": "P1 · 03:25",
+          "evidenceQuote": "two bicycles that guests can borrow",
+          "rationaleEn": "The recording states: two bicycles that guests can borrow.",
+          "rationaleBn": "অতিথিরা সাইকেল ধার নিতে পারবেন।",
+          "suggestedErrorTag": "spelling_or_number"
+        },
+        {
+          "questionId": "listening-full-02-q8",
+          "acceptedAnswers": [
+            "4:30",
+            "4.30",
+            "four thirty"
+          ],
+          "evidenceParagraph": "P1 · 03:45",
+          "evidenceQuote": "luggage storage closes at four thirty",
+          "rationaleEn": "The recording states: luggage storage closes at four thirty.",
+          "rationaleBn": "লাগেজ রাখার কক্ষ বিকেল সাড়ে চারটায় বন্ধ হয়।",
+          "suggestedErrorTag": "spelling_or_number"
+        },
+        {
+          "questionId": "listening-full-02-q9",
+          "acceptedAnswers": [
+            "h47",
+            "h 47"
+          ],
+          "evidenceParagraph": "P1 · 03:57",
+          "evidenceQuote": "Your reservation reference is H four seven",
+          "rationaleEn": "The recording states: Your reservation reference is H four seven.",
+          "rationaleBn": "রেফারেন্স H47।",
+          "suggestedErrorTag": "spelling_or_number"
+        },
+        {
+          "questionId": "listening-full-02-q10",
+          "acceptedAnswers": [
+            "bank transfer"
+          ],
+          "evidenceParagraph": "P1 · 04:27",
+          "evidenceQuote": "please use a bank transfer",
+          "rationaleEn": "The recording states: please use a bank transfer.",
+          "rationaleBn": "ডিপোজিট ব্যাংক ট্রান্সফারের মাধ্যমে দিতে হবে।",
+          "suggestedErrorTag": "spelling_or_number"
+        }
+      ]
+    },
+    {
+      "part": 2,
+      "title": "A community learning programme",
+      "kind": "Everyday monologue",
+      "filename": "listening-full-02-p2.mp3",
+      "duration": 359.76,
+      "bytes": 1439276,
+      "sha256": "e84b0f6eed98cb308cd9b2c3317a7c09161106a63ac8446f1c9af88aad432c58",
+      "cues": [
+        {
+          "start": 0.2,
+          "end": 8.246,
+          "speaker": "B",
+          "text": "Part 2. You will hear a talk about a community learning programme. Take some time to look at questions 11 to 15."
+        },
+        {
+          "start": 43.646,
+          "end": 68.654,
+          "speaker": "A",
+          "text": "Welcome to this introductory session about the community learning programme. We have been asked why the council started offering extra classes. The proposal did not come from employers, although some now recommend our courses. It began when residents told us that they could not attend daytime courses and wanted opportunities to learn in the evening. This explains why many activities still take place outside normal working hours."
+        },
+        {
+          "start": 69.704,
+          "end": 93.446,
+          "speaker": "A",
+          "text": "We try to make our fees predictable, especially for people who are returning to education after a long absence. The amount shown on each course page covers the basic materials used during class. You may choose to buy additional equipment afterwards, but that is entirely optional. We do not include travel costs, and refreshments are available to purchase separately at our small café."
+        },
+        {
+          "start": 94.496,
+          "end": 118.563,
+          "speaker": "A",
+          "text": "Sometimes learners discover that a different class would suit them better. In such cases, please do not register a second time online, as this may lead to a duplicated payment. Speak to the course coordinator before making the change. The coordinator can check the availability of the alternative class and advise you about any difference in the fees. Our volunteer receptionists cannot authorize a transfer themselves."
+        },
+        {
+          "start": 119.613,
+          "end": 140.79,
+          "speaker": "A",
+          "text": "Not all our classes are based at this building. Some of the more practical activities take place in local schools. The reason is not simply a lack of space here. The schools already have specialist equipment which would be expensive for us to buy and install. These classrooms would otherwise be empty in the evenings, so the arrangement makes good use of existing resources."
+        },
+        {
+          "start": 141.84,
+          "end": 163.051,
+          "speaker": "A",
+          "text": "Learners sometimes ask for certificates before the final class. Although we can print a certificate quickly, we must first check the attendance records. The certificates become available once those records have been checked at the end of the course. If you require a statement of your participation earlier, contact us and we can explain what information is available at that stage."
+        },
+        {
+          "start": 164.101,
+          "end": 167.108,
+          "speaker": "B",
+          "text": "Now look at questions 16 to 20."
+        },
+        {
+          "start": 197.508,
+          "end": 220.392,
+          "speaker": "A",
+          "text": "Let me outline several courses and their intended participants. Our digital photography course has been carefully designed for people who are using a camera for the first time. There is no need to own an expensive camera or to have edited images on a computer. The tutor will demonstrate settings and provide simple exercises, and learners can use the equipment supplied during class."
+        },
+        {
+          "start": 221.442,
+          "end": 246.74,
+          "speaker": "A",
+          "text": "The evening French class is described on the timetable as a refresher. It is not an introduction to the language from the very beginning, and neither is it intended for fluent speakers planning to study literature. It will suit people who studied French in the past but have not used it for some time. The early lessons review useful everyday expressions, before gradually adding less familiar vocabulary."
+        },
+        {
+          "start": 247.79,
+          "end": 272.821,
+          "speaker": "A",
+          "text": "The furniture design workshop involves rather demanding independent projects. Participants will be expected to interpret technical drawings and to use workshop machinery with confidence. We cannot teach those basic skills within the available time, so it is appropriate for experienced designers who want to extend what they can do. There will be advice on developing an original project rather than following a fixed pattern."
+        },
+        {
+          "start": 273.871,
+          "end": 298.054,
+          "speaker": "A",
+          "text": "The drawing fundamentals course is entirely different. Some people who have never drawn outside school are anxious that everyone else will be more skilful. In fact, the sessions are explicitly aimed at complete beginners. The exercises begin with observing shapes and making simple lines on paper. The tutor will give feedback on the process, not compare one person's work with that of another."
+        },
+        {
+          "start": 299.104,
+          "end": 320.444,
+          "speaker": "A",
+          "text": "Finally, the keyboard practice group is for anyone who played in the past and now wishes to start again. Tutors have found that people often remember more than they expect once they have a regular opportunity to practise. The class assumes some ability to read simple music, but there are no auditions. If you have never played, ask us about the separate introductory course."
+        },
+        {
+          "start": 321.494,
+          "end": 324.709,
+          "speaker": "B",
+          "text": "You now have thirty seconds to check your answers."
+        },
+        {
+          "start": 355.109,
+          "end": 357.292,
+          "speaker": "B",
+          "text": "That is the end of Part 2."
+        }
+      ],
+      "paragraphs": [
+        {
+          "label": "P2 · 00:43",
+          "text": "Speaker A: Welcome to this introductory session about the community learning programme. We have been asked why the council started offering extra classes. The proposal did not come from employers, although some now recommend our courses. It began when residents told us that they could not attend daytime courses and wanted opportunities to learn in the evening. This explains why many activities still take place outside normal working hours."
+        },
+        {
+          "label": "P2 · 01:09",
+          "text": "Speaker A: We try to make our fees predictable, especially for people who are returning to education after a long absence. The amount shown on each course page covers the basic materials used during class. You may choose to buy additional equipment afterwards, but that is entirely optional. We do not include travel costs, and refreshments are available to purchase separately at our small café."
+        },
+        {
+          "label": "P2 · 01:34",
+          "text": "Speaker A: Sometimes learners discover that a different class would suit them better. In such cases, please do not register a second time online, as this may lead to a duplicated payment. Speak to the course coordinator before making the change. The coordinator can check the availability of the alternative class and advise you about any difference in the fees. Our volunteer receptionists cannot authorize a transfer themselves."
+        },
+        {
+          "label": "P2 · 01:59",
+          "text": "Speaker A: Not all our classes are based at this building. Some of the more practical activities take place in local schools. The reason is not simply a lack of space here. The schools already have specialist equipment which would be expensive for us to buy and install. These classrooms would otherwise be empty in the evenings, so the arrangement makes good use of existing resources."
+        },
+        {
+          "label": "P2 · 02:21",
+          "text": "Speaker A: Learners sometimes ask for certificates before the final class. Although we can print a certificate quickly, we must first check the attendance records. The certificates become available once those records have been checked at the end of the course. If you require a statement of your participation earlier, contact us and we can explain what information is available at that stage."
+        },
+        {
+          "label": "P2 · 03:17",
+          "text": "Speaker A: Let me outline several courses and their intended participants. Our digital photography course has been carefully designed for people who are using a camera for the first time. There is no need to own an expensive camera or to have edited images on a computer. The tutor will demonstrate settings and provide simple exercises, and learners can use the equipment supplied during class."
+        },
+        {
+          "label": "P2 · 03:41",
+          "text": "Speaker A: The evening French class is described on the timetable as a refresher. It is not an introduction to the language from the very beginning, and neither is it intended for fluent speakers planning to study literature. It will suit people who studied French in the past but have not used it for some time. The early lessons review useful everyday expressions, before gradually adding less familiar vocabulary."
+        },
+        {
+          "label": "P2 · 04:07",
+          "text": "Speaker A: The furniture design workshop involves rather demanding independent projects. Participants will be expected to interpret technical drawings and to use workshop machinery with confidence. We cannot teach those basic skills within the available time, so it is appropriate for experienced designers who want to extend what they can do. There will be advice on developing an original project rather than following a fixed pattern."
+        },
+        {
+          "label": "P2 · 04:33",
+          "text": "Speaker A: The drawing fundamentals course is entirely different. Some people who have never drawn outside school are anxious that everyone else will be more skilful. In fact, the sessions are explicitly aimed at complete beginners. The exercises begin with observing shapes and making simple lines on paper. The tutor will give feedback on the process, not compare one person's work with that of another."
+        },
+        {
+          "label": "P2 · 04:59",
+          "text": "Speaker A: Finally, the keyboard practice group is for anyone who played in the past and now wishes to start again. Tutors have found that people often remember more than they expect once they have a regular opportunity to practise. The class assumes some ability to read simple music, but there are no auditions. If you have never played, ask us about the separate introductory course."
+        }
+      ],
+      "questions": [
+        {
+          "id": "listening-full-02-q11",
+          "position": 11,
+          "type": "mcq_single",
+          "prompt": "What led to the creation of the programme?",
+          "instruction": "Choose one answer.",
+          "options": [
+            {
+              "id": "A",
+              "label": "A request from employers"
+            },
+            {
+              "id": "B",
+              "label": "Demand for evening learning"
+            },
+            {
+              "id": "C",
+              "label": "A shortage of buildings"
+            }
+          ],
+          "difficulty": "standard",
+          "tags": [
+            "multiple_choice"
+          ]
+        },
+        {
+          "id": "listening-full-02-q12",
+          "position": 12,
+          "type": "mcq_single",
+          "prompt": "What does a course registration fee cover?",
+          "instruction": "Choose one answer.",
+          "options": [
+            {
+              "id": "A",
+              "label": "Materials needed during sessions"
+            },
+            {
+              "id": "B",
+              "label": "Refreshments from the café"
+            },
+            {
+              "id": "C",
+              "label": "Transport to class"
+            }
+          ],
+          "difficulty": "standard",
+          "tags": [
+            "multiple_choice"
+          ]
+        },
+        {
+          "id": "listening-full-02-q13",
+          "position": 13,
+          "type": "mcq_single",
+          "prompt": "How can a learner change from one class to another?",
+          "instruction": "Choose one answer.",
+          "options": [
+            {
+              "id": "A",
+              "label": "Register online a second time"
+            },
+            {
+              "id": "B",
+              "label": "Ask a volunteer receptionist"
+            },
+            {
+              "id": "C",
+              "label": "Contact the course coordinator"
+            }
+          ],
+          "difficulty": "standard",
+          "tags": [
+            "multiple_choice"
+          ]
+        },
+        {
+          "id": "listening-full-02-q14",
+          "position": 14,
+          "type": "mcq_single",
+          "prompt": "Why does the programme use some rooms in local schools?",
+          "instruction": "Choose one answer.",
+          "options": [
+            {
+              "id": "A",
+              "label": "Equipment is already available"
+            },
+            {
+              "id": "B",
+              "label": "The rooms are nearer most homes"
+            },
+            {
+              "id": "C",
+              "label": "Classes are larger than expected"
+            }
+          ],
+          "difficulty": "standard",
+          "tags": [
+            "multiple_choice"
+          ]
+        },
+        {
+          "id": "listening-full-02-q15",
+          "position": 15,
+          "type": "mcq_single",
+          "prompt": "When are certificates available?",
+          "instruction": "Choose one answer.",
+          "options": [
+            {
+              "id": "A",
+              "label": "On the first day"
+            },
+            {
+              "id": "B",
+              "label": "After attendance has been checked"
+            },
+            {
+              "id": "C",
+              "label": "Immediately after any class"
+            }
+          ],
+          "difficulty": "standard",
+          "tags": [
+            "multiple_choice"
+          ]
+        },
+        {
+          "id": "listening-full-02-q16",
+          "position": 16,
+          "type": "mcq_single",
+          "prompt": "Digital photography class: who is it best suited to?",
+          "instruction": "Choose the matching option. Letters may be reused.",
+          "options": [
+            {
+              "id": "A",
+              "label": "Learners with no previous experience"
+            },
+            {
+              "id": "B",
+              "label": "Learners returning after a break"
+            },
+            {
+              "id": "C",
+              "label": "Learners with advanced skills"
+            }
+          ],
+          "difficulty": "standard",
+          "tags": [
+            "matching"
+          ]
+        },
+        {
+          "id": "listening-full-02-q17",
+          "position": 17,
+          "type": "mcq_single",
+          "prompt": "Evening French class: who is it best suited to?",
+          "instruction": "Choose the matching option. Letters may be reused.",
+          "options": [
+            {
+              "id": "A",
+              "label": "Learners with no previous experience"
+            },
+            {
+              "id": "B",
+              "label": "Learners returning after a break"
+            },
+            {
+              "id": "C",
+              "label": "Learners with advanced skills"
+            }
+          ],
+          "difficulty": "standard",
+          "tags": [
+            "matching"
+          ]
+        },
+        {
+          "id": "listening-full-02-q18",
+          "position": 18,
+          "type": "mcq_single",
+          "prompt": "Furniture design class: who is it best suited to?",
+          "instruction": "Choose the matching option. Letters may be reused.",
+          "options": [
+            {
+              "id": "A",
+              "label": "Learners with no previous experience"
+            },
+            {
+              "id": "B",
+              "label": "Learners returning after a break"
+            },
+            {
+              "id": "C",
+              "label": "Learners with advanced skills"
+            }
+          ],
+          "difficulty": "standard",
+          "tags": [
+            "matching"
+          ]
+        },
+        {
+          "id": "listening-full-02-q19",
+          "position": 19,
+          "type": "mcq_single",
+          "prompt": "Drawing fundamentals class: who is it best suited to?",
+          "instruction": "Choose the matching option. Letters may be reused.",
+          "options": [
+            {
+              "id": "A",
+              "label": "Learners with no previous experience"
+            },
+            {
+              "id": "B",
+              "label": "Learners returning after a break"
+            },
+            {
+              "id": "C",
+              "label": "Learners with advanced skills"
+            }
+          ],
+          "difficulty": "standard",
+          "tags": [
+            "matching"
+          ]
+        },
+        {
+          "id": "listening-full-02-q20",
+          "position": 20,
+          "type": "mcq_single",
+          "prompt": "Keyboard practice class: who is it best suited to?",
+          "instruction": "Choose the matching option. Letters may be reused.",
+          "options": [
+            {
+              "id": "A",
+              "label": "Learners with no previous experience"
+            },
+            {
+              "id": "B",
+              "label": "Learners returning after a break"
+            },
+            {
+              "id": "C",
+              "label": "Learners with advanced skills"
+            }
+          ],
+          "difficulty": "standard",
+          "tags": [
+            "matching"
+          ]
+        }
+      ],
+      "keys": [
+        {
+          "questionId": "listening-full-02-q11",
+          "acceptedAnswers": [
+            "B"
+          ],
+          "evidenceParagraph": "P2 · 00:43",
+          "evidenceQuote": "wanted opportunities to learn in the evening",
+          "rationaleEn": "The recording states: wanted opportunities to learn in the evening.",
+          "rationaleBn": "স্থানীয় বাসিন্দারা সন্ধ্যায় কোর্স করার সুযোগ চেয়েছিলেন।",
+          "suggestedErrorTag": "distractor_trap"
+        },
+        {
+          "questionId": "listening-full-02-q12",
+          "acceptedAnswers": [
+            "A"
+          ],
+          "evidenceParagraph": "P2 · 01:09",
+          "evidenceQuote": "covers the basic materials used during class",
+          "rationaleEn": "The recording states: covers the basic materials used during class.",
+          "rationaleBn": "ক্লাসে প্রয়োজনীয় মৌলিক উপকরণ ফি-তে অন্তর্ভুক্ত।",
+          "suggestedErrorTag": "distractor_trap"
+        },
+        {
+          "questionId": "listening-full-02-q13",
+          "acceptedAnswers": [
+            "C"
+          ],
+          "evidenceParagraph": "P2 · 01:34",
+          "evidenceQuote": "Speak to the course coordinator before making the change",
+          "rationaleEn": "The recording states: Speak to the course coordinator before making the change.",
+          "rationaleBn": "কোর্স সমন্বয়কের সঙ্গে কথা বলে পরিবর্তন করা যায়।",
+          "suggestedErrorTag": "distractor_trap"
+        },
+        {
+          "questionId": "listening-full-02-q14",
+          "acceptedAnswers": [
+            "A"
+          ],
+          "evidenceParagraph": "P2 · 01:59",
+          "evidenceQuote": "The schools already have specialist equipment",
+          "rationaleEn": "The recording states: The schools already have specialist equipment.",
+          "rationaleBn": "বিশেষায়িত সরঞ্জাম আগে থেকেই সেখানে রয়েছে।",
+          "suggestedErrorTag": "distractor_trap"
+        },
+        {
+          "questionId": "listening-full-02-q15",
+          "acceptedAnswers": [
+            "B"
+          ],
+          "evidenceParagraph": "P2 · 02:21",
+          "evidenceQuote": "once those records have been checked",
+          "rationaleEn": "The recording states: once those records have been checked.",
+          "rationaleBn": "কার্যক্রমের উপস্থিতির রেকর্ড যাচাইয়ের পর সার্টিফিকেট দেওয়া হয়।",
+          "suggestedErrorTag": "distractor_trap"
+        },
+        {
+          "questionId": "listening-full-02-q16",
+          "acceptedAnswers": [
+            "A"
+          ],
+          "evidenceParagraph": "P2 · 03:17",
+          "evidenceQuote": "using a camera for the first time",
+          "rationaleEn": "The recording states: using a camera for the first time.",
+          "rationaleBn": "প্রথমবার ক্যামেরা ব্যবহার শিখতে চাওয়া শিক্ষার্থীদের জন্য।",
+          "suggestedErrorTag": "distractor_trap"
+        },
+        {
+          "questionId": "listening-full-02-q17",
+          "acceptedAnswers": [
+            "B"
+          ],
+          "evidenceParagraph": "P2 · 03:41",
+          "evidenceQuote": "studied French in the past but have not used it for some time",
+          "rationaleEn": "The recording states: studied French in the past but have not used it for some time.",
+          "rationaleBn": "আগে কিছুটা ফরাসি শিখেছেন কিন্তু দীর্ঘদিন ব্যবহার করেননি এমন শিক্ষার্থী।",
+          "suggestedErrorTag": "distractor_trap"
+        },
+        {
+          "questionId": "listening-full-02-q18",
+          "acceptedAnswers": [
+            "C"
+          ],
+          "evidenceParagraph": "P2 · 04:07",
+          "evidenceQuote": "appropriate for experienced designers",
+          "rationaleEn": "The recording states: appropriate for experienced designers.",
+          "rationaleBn": "নকশা ও যন্ত্র ব্যবহারে দক্ষ শিক্ষার্থীরা এই কোর্সে কাজ করতে পারবেন।",
+          "suggestedErrorTag": "distractor_trap"
+        },
+        {
+          "questionId": "listening-full-02-q19",
+          "acceptedAnswers": [
+            "A"
+          ],
+          "evidenceParagraph": "P2 · 04:33",
+          "evidenceQuote": "explicitly aimed at complete beginners",
+          "rationaleEn": "The recording states: explicitly aimed at complete beginners.",
+          "rationaleBn": "একেবারে নতুনদের জন্য এই ড্রয়িং কোর্স।",
+          "suggestedErrorTag": "distractor_trap"
+        },
+        {
+          "questionId": "listening-full-02-q20",
+          "acceptedAnswers": [
+            "B"
+          ],
+          "evidenceParagraph": "P2 · 04:59",
+          "evidenceQuote": "played in the past and now wishes to start again",
+          "rationaleEn": "The recording states: played in the past and now wishes to start again.",
+          "rationaleBn": "আগে বাজানো শিখেছিলেন কিন্তু বিরতির পর আবার শুরু করতে চান।",
+          "suggestedErrorTag": "distractor_trap"
+        }
+      ]
+    },
+    {
+      "part": 3,
+      "title": "A study of pedestrian signs",
+      "kind": "Academic conversation",
+      "filename": "listening-full-02-p3.mp3",
+      "duration": 352.8,
+      "bytes": 1411436,
+      "sha256": "e50ee79893b50760338ad1a5cfe4d1df63781252a99ba3968cd697741c084b9b",
+      "cues": [
+        {
+          "start": 0.2,
+          "end": 8.257,
+          "speaker": "A",
+          "text": "Part 3. You will hear a conversation about a study of pedestrian signs. Take some time to look at questions 21 to 25."
+        },
+        {
+          "start": 43.657,
+          "end": 54.547,
+          "speaker": "A",
+          "text": "Before we decide on our method, we really need to reconsider the sites, Tom. We were going to compare the signs in the two parks that are closest to campus, because travelling there would be easy."
+        },
+        {
+          "start": 54.947,
+          "end": 69.715,
+          "speaker": "B",
+          "text": "I checked the plans. Both parks had their signs installed by the same organisation as part of a single project. There would not be enough variation to make the comparison interesting. Let's choose sites with different signing systems."
+        },
+        {
+          "start": 70.765,
+          "end": 78.416,
+          "speaker": "B",
+          "text": "We could ask participants whether they like the colour and design of every sign. That would give us some interesting comments."
+        },
+        {
+          "start": 78.816,
+          "end": 92.934,
+          "speaker": "A",
+          "text": "Yes, but our primary concern is whether the signs help people find a destination. The main measure should be the number of wrong turns made before reaching it. We can collect comments separately to help explain why a particular sign was or wasn't useful."
+        },
+        {
+          "start": 93.984,
+          "end": 100.671,
+          "speaker": "A",
+          "text": "Some participants might need additional explanation about their task, particularly if they aren't familiar with the area."
+        },
+        {
+          "start": 101.071,
+          "end": 119.694,
+          "speaker": "B",
+          "text": "We should give everyone exactly the same destination instructions; otherwise differences in how the task was described could influence the results. If someone asks for clarification, we can use a prepared response rather than offer a hint. We need to include that procedure in the method section."
+        },
+        {
+          "start": 120.744,
+          "end": 130.705,
+          "speaker": "B",
+          "text": "I tried walking the route with a volunteer and using the timer on my phone. It worked electronically, and we did not lose the data, but I kept looking down at the screen."
+        },
+        {
+          "start": 131.105,
+          "end": 134.518,
+          "speaker": "A",
+          "text": "So that distracted you from observing the participant's movements?"
+        },
+        {
+          "start": 134.918,
+          "end": 144.508,
+          "speaker": "B",
+          "text": "Exactly. I almost missed a wrong turn at a junction. We should either use a separate observer or find a way of recording the time without looking at a screen."
+        },
+        {
+          "start": 145.558,
+          "end": 154.568,
+          "speaker": "A",
+          "text": "We need participants who have not been to either site before. Recruitment on the streets near the test sites would probably include a great many local residents."
+        },
+        {
+          "start": 154.968,
+          "end": 169.352,
+          "speaker": "B",
+          "text": "We can use the university's volunteer register instead and send a short eligibility questionnaire. People will need to indicate whether they have visited either location, and we will exclude anyone who is familiar with one of the routes."
+        },
+        {
+          "start": 170.402,
+          "end": 173.2,
+          "speaker": "A",
+          "text": "Now look at questions 26 to 30."
+        },
+        {
+          "start": 203.6,
+          "end": 213.086,
+          "speaker": "B",
+          "text": "Let's allocate the responsibilities. Emma, you have written instructions for another experimental project, so perhaps you could take the first task."
+        },
+        {
+          "start": 213.486,
+          "end": 222.716,
+          "speaker": "A",
+          "text": "Sure, I'll draft the participant instructions and send them to you for comments. I'll make sure the language is clear and doesn't suggest what we think the correct route should be."
+        },
+        {
+          "start": 223.766,
+          "end": 232.403,
+          "speaker": "A",
+          "text": "We will also need a map for each observer, not for the participants. It should be possible to mark a wrong turn without needing to write a long description."
+        },
+        {
+          "start": 232.803,
+          "end": 243.113,
+          "speaker": "B",
+          "text": "I'll prepare those route maps in the mapping software. I'll visit the sites to check the paths and junctions against the existing map, which might be a little out of date."
+        },
+        {
+          "start": 244.163,
+          "end": 250.85,
+          "speaker": "B",
+          "text": "Should we run separate pilots after we have the maps and the instructions ready? It might save some time."
+        },
+        {
+          "start": 251.25,
+          "end": 266.843,
+          "speaker": "A",
+          "text": "For the first practice session, I'd prefer us to work together. We can see whether we agree about what constitutes a wrong turn and discuss any differences in how we interpret the instructions. Later trials can be run independently once we have a shared approach."
+        },
+        {
+          "start": 267.893,
+          "end": 278.609,
+          "speaker": "A",
+          "text": "When people sign up, we will need to organize the visits so that we don't have two people starting at the same time. I don't think that will be too difficult, but the dates need to be agreed with the volunteers."
+        },
+        {
+          "start": 279.009,
+          "end": 287.554,
+          "speaker": "B",
+          "text": "Leave the booking schedule to me. I can offer short slots and send each participant a confirmation explaining where to meet the observer."
+        },
+        {
+          "start": 288.604,
+          "end": 293.375,
+          "speaker": "B",
+          "text": "One of us could write the report from the spreadsheet once the study is finished."
+        },
+        {
+          "start": 293.775,
+          "end": 311.028,
+          "speaker": "A",
+          "text": "I would rather analyse the findings together before writing anything. We may notice different patterns, especially if one site produces more mistakes even though participants describe its signs as attractive. After we agree how to interpret the data, we can divide the writing."
+        },
+        {
+          "start": 311.428,
+          "end": 313.308,
+          "speaker": "B",
+          "text": "That sounds sensible."
+        },
+        {
+          "start": 314.358,
+          "end": 317.679,
+          "speaker": "B",
+          "text": "You now have thirty seconds to check your answers."
+        },
+        {
+          "start": 348.079,
+          "end": 350.343,
+          "speaker": "B",
+          "text": "That is the end of Part 3."
+        }
+      ],
+      "paragraphs": [
+        {
+          "label": "P3 · 00:43",
+          "text": "Speaker A: Before we decide on our method, we really need to reconsider the sites, Tom. We were going to compare the signs in the two parks that are closest to campus, because travelling there would be easy."
+        },
+        {
+          "label": "P3 · 00:54",
+          "text": "Speaker B: I checked the plans. Both parks had their signs installed by the same organisation as part of a single project. There would not be enough variation to make the comparison interesting. Let's choose sites with different signing systems."
+        },
+        {
+          "label": "P3 · 01:10",
+          "text": "Speaker B: We could ask participants whether they like the colour and design of every sign. That would give us some interesting comments."
+        },
+        {
+          "label": "P3 · 01:18",
+          "text": "Speaker A: Yes, but our primary concern is whether the signs help people find a destination. The main measure should be the number of wrong turns made before reaching it. We can collect comments separately to help explain why a particular sign was or wasn't useful."
+        },
+        {
+          "label": "P3 · 01:33",
+          "text": "Speaker A: Some participants might need additional explanation about their task, particularly if they aren't familiar with the area."
+        },
+        {
+          "label": "P3 · 01:41",
+          "text": "Speaker B: We should give everyone exactly the same destination instructions; otherwise differences in how the task was described could influence the results. If someone asks for clarification, we can use a prepared response rather than offer a hint. We need to include that procedure in the method section."
+        },
+        {
+          "label": "P3 · 02:00",
+          "text": "Speaker B: I tried walking the route with a volunteer and using the timer on my phone. It worked electronically, and we did not lose the data, but I kept looking down at the screen."
+        },
+        {
+          "label": "P3 · 02:11",
+          "text": "Speaker A: So that distracted you from observing the participant's movements?"
+        },
+        {
+          "label": "P3 · 02:14",
+          "text": "Speaker B: Exactly. I almost missed a wrong turn at a junction. We should either use a separate observer or find a way of recording the time without looking at a screen."
+        },
+        {
+          "label": "P3 · 02:25",
+          "text": "Speaker A: We need participants who have not been to either site before. Recruitment on the streets near the test sites would probably include a great many local residents."
+        },
+        {
+          "label": "P3 · 02:34",
+          "text": "Speaker B: We can use the university's volunteer register instead and send a short eligibility questionnaire. People will need to indicate whether they have visited either location, and we will exclude anyone who is familiar with one of the routes."
+        },
+        {
+          "label": "P3 · 03:23",
+          "text": "Speaker B: Let's allocate the responsibilities. Emma, you have written instructions for another experimental project, so perhaps you could take the first task."
+        },
+        {
+          "label": "P3 · 03:33",
+          "text": "Speaker A: Sure, I'll draft the participant instructions and send them to you for comments. I'll make sure the language is clear and doesn't suggest what we think the correct route should be."
+        },
+        {
+          "label": "P3 · 03:43",
+          "text": "Speaker A: We will also need a map for each observer, not for the participants. It should be possible to mark a wrong turn without needing to write a long description."
+        },
+        {
+          "label": "P3 · 03:52",
+          "text": "Speaker B: I'll prepare those route maps in the mapping software. I'll visit the sites to check the paths and junctions against the existing map, which might be a little out of date."
+        },
+        {
+          "label": "P3 · 04:04",
+          "text": "Speaker B: Should we run separate pilots after we have the maps and the instructions ready? It might save some time."
+        },
+        {
+          "label": "P3 · 04:11",
+          "text": "Speaker A: For the first practice session, I'd prefer us to work together. We can see whether we agree about what constitutes a wrong turn and discuss any differences in how we interpret the instructions. Later trials can be run independently once we have a shared approach."
+        },
+        {
+          "label": "P3 · 04:27",
+          "text": "Speaker A: When people sign up, we will need to organize the visits so that we don't have two people starting at the same time. I don't think that will be too difficult, but the dates need to be agreed with the volunteers."
+        },
+        {
+          "label": "P3 · 04:39",
+          "text": "Speaker B: Leave the booking schedule to me. I can offer short slots and send each participant a confirmation explaining where to meet the observer."
+        },
+        {
+          "label": "P3 · 04:48",
+          "text": "Speaker B: One of us could write the report from the spreadsheet once the study is finished."
+        },
+        {
+          "label": "P3 · 04:53",
+          "text": "Speaker A: I would rather analyse the findings together before writing anything. We may notice different patterns, especially if one site produces more mistakes even though participants describe its signs as attractive. After we agree how to interpret the data, we can divide the writing."
+        },
+        {
+          "label": "P3 · 05:11",
+          "text": "Speaker B: That sounds sensible."
+        }
+      ],
+      "questions": [
+        {
+          "id": "listening-full-02-q21",
+          "position": 21,
+          "type": "mcq_single",
+          "prompt": "Why did the students reject their original comparison?",
+          "instruction": "Choose one answer.",
+          "options": [
+            {
+              "id": "A",
+              "label": "Travel would take too long"
+            },
+            {
+              "id": "B",
+              "label": "The signs were recently removed"
+            },
+            {
+              "id": "C",
+              "label": "The signing systems were too similar"
+            }
+          ],
+          "difficulty": "standard",
+          "tags": [
+            "multiple_choice"
+          ]
+        },
+        {
+          "id": "listening-full-02-q22",
+          "position": 22,
+          "type": "mcq_single",
+          "prompt": "What will be the main outcome measured?",
+          "instruction": "Choose one answer.",
+          "options": [
+            {
+              "id": "A",
+              "label": "Number of incorrect turns"
+            },
+            {
+              "id": "B",
+              "label": "Opinions about colour"
+            },
+            {
+              "id": "C",
+              "label": "Total distance walked"
+            }
+          ],
+          "difficulty": "standard",
+          "tags": [
+            "multiple_choice"
+          ]
+        },
+        {
+          "id": "listening-full-02-q23",
+          "position": 23,
+          "type": "mcq_single",
+          "prompt": "Why will participants receive the same destination instructions?",
+          "instruction": "Choose one answer.",
+          "options": [
+            {
+              "id": "A",
+              "label": "To give participants a choice of route"
+            },
+            {
+              "id": "B",
+              "label": "To keep the task consistent"
+            },
+            {
+              "id": "C",
+              "label": "To avoid providing any written instructions"
+            }
+          ],
+          "difficulty": "standard",
+          "tags": [
+            "multiple_choice"
+          ]
+        },
+        {
+          "id": "listening-full-02-q24",
+          "position": 24,
+          "type": "mcq_single",
+          "prompt": "What issue arose when they tried using a phone timer?",
+          "instruction": "Choose one answer.",
+          "options": [
+            {
+              "id": "A",
+              "label": "The phone lost the recorded figures"
+            },
+            {
+              "id": "B",
+              "label": "The timer stopped working"
+            },
+            {
+              "id": "C",
+              "label": "It distracted the observer"
+            }
+          ],
+          "difficulty": "standard",
+          "tags": [
+            "multiple_choice"
+          ]
+        },
+        {
+          "id": "listening-full-02-q25",
+          "position": 25,
+          "type": "mcq_single",
+          "prompt": "How will the students recruit participants?",
+          "instruction": "Choose one answer.",
+          "options": [
+            {
+              "id": "A",
+              "label": "Use the university's volunteer register"
+            },
+            {
+              "id": "B",
+              "label": "Approach pedestrians near the signs"
+            },
+            {
+              "id": "C",
+              "label": "Ask the park staff to participate"
+            }
+          ],
+          "difficulty": "standard",
+          "tags": [
+            "multiple_choice"
+          ]
+        },
+        {
+          "id": "listening-full-02-q26",
+          "position": 26,
+          "type": "mcq_single",
+          "prompt": "Who will write the participant instructions?",
+          "instruction": "Choose the matching option. Letters may be reused.",
+          "options": [
+            {
+              "id": "A",
+              "label": "Emma"
+            },
+            {
+              "id": "B",
+              "label": "Tom"
+            },
+            {
+              "id": "C",
+              "label": "Both students"
+            }
+          ],
+          "difficulty": "standard",
+          "tags": [
+            "matching"
+          ]
+        },
+        {
+          "id": "listening-full-02-q27",
+          "position": 27,
+          "type": "mcq_single",
+          "prompt": "Who will prepare the route maps for the observers?",
+          "instruction": "Choose the matching option. Letters may be reused.",
+          "options": [
+            {
+              "id": "A",
+              "label": "Emma"
+            },
+            {
+              "id": "B",
+              "label": "Tom"
+            },
+            {
+              "id": "C",
+              "label": "Both students"
+            }
+          ],
+          "difficulty": "standard",
+          "tags": [
+            "matching"
+          ]
+        },
+        {
+          "id": "listening-full-02-q28",
+          "position": 28,
+          "type": "mcq_single",
+          "prompt": "Who will run the first practice session?",
+          "instruction": "Choose the matching option. Letters may be reused.",
+          "options": [
+            {
+              "id": "A",
+              "label": "Emma"
+            },
+            {
+              "id": "B",
+              "label": "Tom"
+            },
+            {
+              "id": "C",
+              "label": "Both students"
+            }
+          ],
+          "difficulty": "standard",
+          "tags": [
+            "matching"
+          ]
+        },
+        {
+          "id": "listening-full-02-q29",
+          "position": 29,
+          "type": "mcq_single",
+          "prompt": "Who will organize the participant booking schedule?",
+          "instruction": "Choose the matching option. Letters may be reused.",
+          "options": [
+            {
+              "id": "A",
+              "label": "Emma"
+            },
+            {
+              "id": "B",
+              "label": "Tom"
+            },
+            {
+              "id": "C",
+              "label": "Both students"
+            }
+          ],
+          "difficulty": "standard",
+          "tags": [
+            "matching"
+          ]
+        },
+        {
+          "id": "listening-full-02-q30",
+          "position": 30,
+          "type": "mcq_single",
+          "prompt": "Who will examine the findings before the report is written?",
+          "instruction": "Choose the matching option. Letters may be reused.",
+          "options": [
+            {
+              "id": "A",
+              "label": "Emma"
+            },
+            {
+              "id": "B",
+              "label": "Tom"
+            },
+            {
+              "id": "C",
+              "label": "Both students"
+            }
+          ],
+          "difficulty": "standard",
+          "tags": [
+            "matching"
+          ]
+        }
+      ],
+      "keys": [
+        {
+          "questionId": "listening-full-02-q21",
+          "acceptedAnswers": [
+            "C"
+          ],
+          "evidenceParagraph": "P3 · 00:54",
+          "evidenceQuote": "not be enough variation",
+          "rationaleEn": "The recording states: not be enough variation.",
+          "rationaleBn": "দুটি এলাকার সাইন একই সংস্থা বসিয়েছিল, তাই যথেষ্ট ভিন্নতা ছিল না।",
+          "suggestedErrorTag": "distractor_trap"
+        },
+        {
+          "questionId": "listening-full-02-q22",
+          "acceptedAnswers": [
+            "A"
+          ],
+          "evidenceParagraph": "P3 · 01:18",
+          "evidenceQuote": "the number of wrong turns",
+          "rationaleEn": "The recording states: the number of wrong turns.",
+          "rationaleBn": "নির্দিষ্ট গন্তব্যে পৌঁছাতে কতবার ভুল দিকে মোড় নেয়, সেটাই মূল পরিমাপ।",
+          "suggestedErrorTag": "distractor_trap"
+        },
+        {
+          "questionId": "listening-full-02-q23",
+          "acceptedAnswers": [
+            "B"
+          ],
+          "evidenceParagraph": "P3 · 01:41",
+          "evidenceQuote": "differences in how the task was described could influence the results",
+          "rationaleEn": "The recording states: differences in how the task was described could influence the results.",
+          "rationaleBn": "নির্দেশনার ভিন্নতা যেন ফলাফলে প্রভাব না ফেলে।",
+          "suggestedErrorTag": "distractor_trap"
+        },
+        {
+          "questionId": "listening-full-02-q24",
+          "acceptedAnswers": [
+            "C"
+          ],
+          "evidenceParagraph": "P3 · 02:14",
+          "evidenceQuote": "I almost missed a wrong turn",
+          "rationaleEn": "The recording states: I almost missed a wrong turn.",
+          "rationaleBn": "টাইমার দেখার সময় পর্যবেক্ষক অংশগ্রহণকারীর চলাচল থেকে মনোযোগ হারাচ্ছিলেন।",
+          "suggestedErrorTag": "distractor_trap"
+        },
+        {
+          "questionId": "listening-full-02-q25",
+          "acceptedAnswers": [
+            "A"
+          ],
+          "evidenceParagraph": "P3 · 02:34",
+          "evidenceQuote": "use the university's volunteer register",
+          "rationaleEn": "The recording states: use the university's volunteer register.",
+          "rationaleBn": "ক্যাম্পাসের স্বেচ্ছাসেবী তালিকা ব্যবহার করা হবে।",
+          "suggestedErrorTag": "distractor_trap"
+        },
+        {
+          "questionId": "listening-full-02-q26",
+          "acceptedAnswers": [
+            "A"
+          ],
+          "evidenceParagraph": "P3 · 03:33",
+          "evidenceQuote": "I'll draft the participant instructions",
+          "rationaleEn": "The recording states: I'll draft the participant instructions.",
+          "rationaleBn": "এমা নির্দেশনা লিখবে।",
+          "suggestedErrorTag": "distractor_trap"
+        },
+        {
+          "questionId": "listening-full-02-q27",
+          "acceptedAnswers": [
+            "B"
+          ],
+          "evidenceParagraph": "P3 · 03:52",
+          "evidenceQuote": "I'll prepare those route maps",
+          "rationaleEn": "The recording states: I'll prepare those route maps.",
+          "rationaleBn": "টম পর্যবেক্ষকদের জন্য রুট ম্যাপ বানাবে।",
+          "suggestedErrorTag": "distractor_trap"
+        },
+        {
+          "questionId": "listening-full-02-q28",
+          "acceptedAnswers": [
+            "C"
+          ],
+          "evidenceParagraph": "P3 · 04:11",
+          "evidenceQuote": "I'd prefer us to work together",
+          "rationaleEn": "The recording states: I'd prefer us to work together.",
+          "rationaleBn": "প্রথম পাইলট দুজন একসঙ্গে পরিচালনা করবে।",
+          "suggestedErrorTag": "distractor_trap"
+        },
+        {
+          "questionId": "listening-full-02-q29",
+          "acceptedAnswers": [
+            "B"
+          ],
+          "evidenceParagraph": "P3 · 04:39",
+          "evidenceQuote": "Leave the booking schedule to me",
+          "rationaleEn": "The recording states: Leave the booking schedule to me.",
+          "rationaleBn": "টম অংশগ্রহণকারীদের সময়সূচি ঠিক করবে।",
+          "suggestedErrorTag": "distractor_trap"
+        },
+        {
+          "questionId": "listening-full-02-q30",
+          "acceptedAnswers": [
+            "C"
+          ],
+          "evidenceParagraph": "P3 · 04:53",
+          "evidenceQuote": "analyse the findings together",
+          "rationaleEn": "The recording states: analyse the findings together.",
+          "rationaleBn": "রিপোর্ট লেখার আগে উভয়ে একই সঙ্গে ফলাফল বিশ্লেষণ করবে।",
+          "suggestedErrorTag": "distractor_trap"
+        }
+      ]
+    },
+    {
+      "part": 4,
+      "title": "The recovery of paper fibres",
+      "kind": "Academic monologue",
+      "filename": "listening-full-02-p4.mp3",
+      "duration": 328.08,
+      "bytes": 1312556,
+      "sha256": "213623b66a93b02ac527482d2f288584cf416688c1cb653244e42b9cb4b0dabb",
+      "cues": [
+        {
+          "start": 0.2,
+          "end": 8.466,
+          "speaker": "B",
+          "text": "Part 4. You will hear a talk about the recovery of paper fibres. Take some time to look at questions 31 to 40."
+        },
+        {
+          "start": 53.866,
+          "end": 79.977,
+          "speaker": "B",
+          "text": "Today we are going to consider the recovery of paper from everyday waste streams. When we talk about recycling paper, we are not simply speaking about moving used material from one place to another. The essential idea is that discarded paper contains fibre which can be recovered and used as a raw material in manufacturing. The properties of that fibre and the way in which it is treated determine what products can subsequently be made."
+        },
+        {
+          "start": 81.027,
+          "end": 107.173,
+          "speaker": "B",
+          "text": "The first major stage is sorting. Waste paper arrives in a variety of forms, including packaging, printed documents, and newspaper. These materials do not all have the same physical properties or contain the same additives. At a sorting facility, paper is divided into different grades. This enables the processing plant to select an appropriate mixture for the type of paper that it intends to produce."
+        },
+        {
+          "start": 108.223,
+          "end": 135.402,
+          "speaker": "B",
+          "text": "After sorting, the material is normally transported to a processing plant. The paper is placed in a pulper, where it is mixed with water and agitated. The aim is to separate the fibres from one another, producing a suspension that can be passed through later processing stages. It is rather like the difference between an intact piece of cloth and a collection of loose threads, although the scale and structure of the fibres are quite different."
+        },
+        {
+          "start": 136.452,
+          "end": 162.145,
+          "speaker": "B",
+          "text": "One problem is that the incoming material is rarely pure paper. It may contain plastic pieces from packaging, staples, or other unwanted objects. The pulp suspension is passed through screens which remove larger contaminants. Different screens have different openings, and the equipment must be chosen carefully so that useful fibre is not unnecessarily lost along with the material intended for removal."
+        },
+        {
+          "start": 163.195,
+          "end": 187.355,
+          "speaker": "B",
+          "text": "Depending on the intended product, it may also be necessary to reduce the amount of printing ink present in the recovered pulp. This is particularly important for products that need a relatively clean and bright appearance. A process called deinking is used for this purpose. There are several ways of separating ink particles, and the details depend partly on the type of printing and the properties of the paper."
+        },
+        {
+          "start": 188.405,
+          "end": 215.712,
+          "speaker": "B",
+          "text": "We now arrive at an important limitation. Paper cannot normally be recycled indefinitely without some change in its properties. Fibres undergo mechanical and other forms of stress during processing, and they generally become shorter over repeated cycles. A mixture with suitable fibre characteristics is needed to produce a particular kind of paper. This is why a product made from recovered materials may also contain new fibre."
+        },
+        {
+          "start": 216.762,
+          "end": 243.07,
+          "speaker": "B",
+          "text": "The pulp mixture must be prepared for the paper machine. Simply recovering fibre is not always enough to make a useful product. Before the sheet is formed, manufacturers may add substances to modify its properties, for example its strength or its surface behaviour. The choice depends on the final application. Packaging material must meet different requirements from paper intended for high-quality printing."
+        },
+        {
+          "start": 244.12,
+          "end": 269.395,
+          "speaker": "B",
+          "text": "As the suspension passes along the paper machine, a wet sheet begins to form. At this point there is still a considerable amount of moisture in the sheet. It passes between rollers, which exert pressure and remove some of the water. Reducing the moisture mechanically before using heat is an important aspect of the process, because evaporating large amounts of liquid requires considerable energy."
+        },
+        {
+          "start": 270.445,
+          "end": 293.409,
+          "speaker": "B",
+          "text": "The partially dewatered sheet is then dried using industrial equipment. The aim is not necessarily to remove every trace of moisture, but to reach a level appropriate for the finished product. After drying, the sheet may be wound onto a roll or cut into specific sizes. Further treatment can be carried out when a manufacturer needs a particular finish or thickness."
+        },
+        {
+          "start": 294.459,
+          "end": 322.346,
+          "speaker": "B",
+          "text": "Finally, it is not enough to evaluate recycling solely by the tonnage collected. Material may be lost during sorting and cleaning, and the process itself requires water and energy. An assessment needs to consider resource use as well as the quality of the final product. Only then can we understand how effectively a particular system recovers useful material. Next week we will compare this process with some approaches to recovering plastics."
+        },
+        {
+          "start": 323.396,
+          "end": 325.625,
+          "speaker": "B",
+          "text": "That is the end of Part 4."
+        }
+      ],
+      "paragraphs": [
+        {
+          "label": "P4 · 00:53",
+          "text": "Speaker B: Today we are going to consider the recovery of paper from everyday waste streams. When we talk about recycling paper, we are not simply speaking about moving used material from one place to another. The essential idea is that discarded paper contains fibre which can be recovered and used as a raw material in manufacturing. The properties of that fibre and the way in which it is treated determine what products can subsequently be made."
+        },
+        {
+          "label": "P4 · 01:21",
+          "text": "Speaker B: The first major stage is sorting. Waste paper arrives in a variety of forms, including packaging, printed documents, and newspaper. These materials do not all have the same physical properties or contain the same additives. At a sorting facility, paper is divided into different grades. This enables the processing plant to select an appropriate mixture for the type of paper that it intends to produce."
+        },
+        {
+          "label": "P4 · 01:48",
+          "text": "Speaker B: After sorting, the material is normally transported to a processing plant. The paper is placed in a pulper, where it is mixed with water and agitated. The aim is to separate the fibres from one another, producing a suspension that can be passed through later processing stages. It is rather like the difference between an intact piece of cloth and a collection of loose threads, although the scale and structure of the fibres are quite different."
+        },
+        {
+          "label": "P4 · 02:16",
+          "text": "Speaker B: One problem is that the incoming material is rarely pure paper. It may contain plastic pieces from packaging, staples, or other unwanted objects. The pulp suspension is passed through screens which remove larger contaminants. Different screens have different openings, and the equipment must be chosen carefully so that useful fibre is not unnecessarily lost along with the material intended for removal."
+        },
+        {
+          "label": "P4 · 02:43",
+          "text": "Speaker B: Depending on the intended product, it may also be necessary to reduce the amount of printing ink present in the recovered pulp. This is particularly important for products that need a relatively clean and bright appearance. A process called deinking is used for this purpose. There are several ways of separating ink particles, and the details depend partly on the type of printing and the properties of the paper."
+        },
+        {
+          "label": "P4 · 03:08",
+          "text": "Speaker B: We now arrive at an important limitation. Paper cannot normally be recycled indefinitely without some change in its properties. Fibres undergo mechanical and other forms of stress during processing, and they generally become shorter over repeated cycles. A mixture with suitable fibre characteristics is needed to produce a particular kind of paper. This is why a product made from recovered materials may also contain new fibre."
+        },
+        {
+          "label": "P4 · 03:36",
+          "text": "Speaker B: The pulp mixture must be prepared for the paper machine. Simply recovering fibre is not always enough to make a useful product. Before the sheet is formed, manufacturers may add substances to modify its properties, for example its strength or its surface behaviour. The choice depends on the final application. Packaging material must meet different requirements from paper intended for high-quality printing."
+        },
+        {
+          "label": "P4 · 04:04",
+          "text": "Speaker B: As the suspension passes along the paper machine, a wet sheet begins to form. At this point there is still a considerable amount of moisture in the sheet. It passes between rollers, which exert pressure and remove some of the water. Reducing the moisture mechanically before using heat is an important aspect of the process, because evaporating large amounts of liquid requires considerable energy."
+        },
+        {
+          "label": "P4 · 04:30",
+          "text": "Speaker B: The partially dewatered sheet is then dried using industrial equipment. The aim is not necessarily to remove every trace of moisture, but to reach a level appropriate for the finished product. After drying, the sheet may be wound onto a roll or cut into specific sizes. Further treatment can be carried out when a manufacturer needs a particular finish or thickness."
+        },
+        {
+          "label": "P4 · 04:54",
+          "text": "Speaker B: Finally, it is not enough to evaluate recycling solely by the tonnage collected. Material may be lost during sorting and cleaning, and the process itself requires water and energy. An assessment needs to consider resource use as well as the quality of the final product. Only then can we understand how effectively a particular system recovers useful material. Next week we will compare this process with some approaches to recovering plastics."
+        }
+      ],
+      "questions": [
+        {
+          "id": "listening-full-02-q31",
+          "position": 31,
+          "type": "short_answer",
+          "prompt": "Used paper is collected as a source of ______.",
+          "instruction": "NO MORE THAN 1 WORD AND/OR A NUMBER",
+          "maxWords": 1,
+          "difficulty": "standard",
+          "tags": [
+            "form_completion"
+          ]
+        },
+        {
+          "id": "listening-full-02-q32",
+          "position": 32,
+          "type": "short_answer",
+          "prompt": "At a sorting facility, paper is divided into different ______.",
+          "instruction": "NO MORE THAN 1 WORD AND/OR A NUMBER",
+          "maxWords": 1,
+          "difficulty": "standard",
+          "tags": [
+            "form_completion"
+          ]
+        },
+        {
+          "id": "listening-full-02-q33",
+          "position": 33,
+          "type": "short_answer",
+          "prompt": "To make pulp, the paper is mixed with ______.",
+          "instruction": "NO MORE THAN 1 WORD AND/OR A NUMBER",
+          "maxWords": 1,
+          "difficulty": "standard",
+          "tags": [
+            "form_completion"
+          ]
+        },
+        {
+          "id": "listening-full-02-q34",
+          "position": 34,
+          "type": "short_answer",
+          "prompt": "Large unwanted objects are removed by ______.",
+          "instruction": "NO MORE THAN 1 WORD AND/OR A NUMBER",
+          "maxWords": 1,
+          "difficulty": "standard",
+          "tags": [
+            "form_completion"
+          ]
+        },
+        {
+          "id": "listening-full-02-q35",
+          "position": 35,
+          "type": "short_answer",
+          "prompt": "A process called ______ can remove printing ink from pulp.",
+          "instruction": "NO MORE THAN 1 WORD AND/OR A NUMBER",
+          "maxWords": 1,
+          "difficulty": "standard",
+          "tags": [
+            "form_completion"
+          ]
+        },
+        {
+          "id": "listening-full-02-q36",
+          "position": 36,
+          "type": "short_answer",
+          "prompt": "Repeated processing generally causes fibres to become ______.",
+          "instruction": "NO MORE THAN 1 WORD AND/OR A NUMBER",
+          "maxWords": 1,
+          "difficulty": "standard",
+          "tags": [
+            "form_completion"
+          ]
+        },
+        {
+          "id": "listening-full-02-q37",
+          "position": 37,
+          "type": "short_answer",
+          "prompt": "Before the sheet is formed, manufacturers may add substances to modify its ______.",
+          "instruction": "NO MORE THAN 1 WORD AND/OR A NUMBER",
+          "maxWords": 1,
+          "difficulty": "standard",
+          "tags": [
+            "form_completion"
+          ]
+        },
+        {
+          "id": "listening-full-02-q38",
+          "position": 38,
+          "type": "short_answer",
+          "prompt": "Pressure is applied to the wet sheet by ______.",
+          "instruction": "NO MORE THAN 1 WORD AND/OR A NUMBER",
+          "maxWords": 1,
+          "difficulty": "standard",
+          "tags": [
+            "form_completion"
+          ]
+        },
+        {
+          "id": "listening-full-02-q39",
+          "position": 39,
+          "type": "short_answer",
+          "prompt": "In the final stage, the sheet is ______ to produce a suitable moisture level.",
+          "instruction": "NO MORE THAN 1 WORD AND/OR A NUMBER",
+          "maxWords": 1,
+          "difficulty": "standard",
+          "tags": [
+            "form_completion"
+          ]
+        },
+        {
+          "id": "listening-full-02-q40",
+          "position": 40,
+          "type": "short_answer",
+          "prompt": "Evaluating the process requires considering resource use and the final product's ______.",
+          "instruction": "NO MORE THAN 1 WORD AND/OR A NUMBER",
+          "maxWords": 1,
+          "difficulty": "standard",
+          "tags": [
+            "form_completion"
+          ]
+        }
+      ],
+      "keys": [
+        {
+          "questionId": "listening-full-02-q31",
+          "acceptedAnswers": [
+            "fibre",
+            "fiber"
+          ],
+          "evidenceParagraph": "P4 · 00:53",
+          "evidenceQuote": "discarded paper contains fibre",
+          "rationaleEn": "The recording states: discarded paper contains fibre.",
+          "rationaleBn": "ব্যবহৃত কাগজ থেকে পুনর্ব্যবহারযোগ্য ফাইবার পাওয়া যায়।",
+          "suggestedErrorTag": "spelling_or_number"
+        },
+        {
+          "questionId": "listening-full-02-q32",
+          "acceptedAnswers": [
+            "grades"
+          ],
+          "evidenceParagraph": "P4 · 01:21",
+          "evidenceQuote": "paper is divided into different grades",
+          "rationaleEn": "The recording states: paper is divided into different grades.",
+          "rationaleBn": "উপাদান ও মান অনুসারে কাগজ বিভিন্ন গ্রেডে ভাগ করা হয়।",
+          "suggestedErrorTag": "spelling_or_number"
+        },
+        {
+          "questionId": "listening-full-02-q33",
+          "acceptedAnswers": [
+            "water"
+          ],
+          "evidenceParagraph": "P4 · 01:48",
+          "evidenceQuote": "it is mixed with water",
+          "rationaleEn": "The recording states: it is mixed with water.",
+          "rationaleBn": "কাগজের সঙ্গে পানি মিশিয়ে পাল্প তৈরি করা হয়।",
+          "suggestedErrorTag": "spelling_or_number"
+        },
+        {
+          "questionId": "listening-full-02-q34",
+          "acceptedAnswers": [
+            "screens"
+          ],
+          "evidenceParagraph": "P4 · 02:16",
+          "evidenceQuote": "passed through screens",
+          "rationaleEn": "The recording states: passed through screens.",
+          "rationaleBn": "স্ক্রিন বা ছাঁকনি দিয়ে বড় অবাঞ্ছিত বস্তু বাদ দেওয়া হয়।",
+          "suggestedErrorTag": "spelling_or_number"
+        },
+        {
+          "questionId": "listening-full-02-q35",
+          "acceptedAnswers": [
+            "deinking",
+            "de-inking"
+          ],
+          "evidenceParagraph": "P4 · 02:43",
+          "evidenceQuote": "A process called deinking",
+          "rationaleEn": "The recording states: A process called deinking.",
+          "rationaleBn": "ডি-ইঙ্কিং প্রক্রিয়ায় ছাপার কালি অপসারণ করা হয়।",
+          "suggestedErrorTag": "spelling_or_number"
+        },
+        {
+          "questionId": "listening-full-02-q36",
+          "acceptedAnswers": [
+            "shorter"
+          ],
+          "evidenceParagraph": "P4 · 03:08",
+          "evidenceQuote": "generally become shorter",
+          "rationaleEn": "The recording states: generally become shorter.",
+          "rationaleBn": "বারবার প্রক্রিয়াজাত হলে ফাইবার সাধারণত ছোট হয়ে আসে।",
+          "suggestedErrorTag": "spelling_or_number"
+        },
+        {
+          "questionId": "listening-full-02-q37",
+          "acceptedAnswers": [
+            "properties"
+          ],
+          "evidenceParagraph": "P4 · 03:36",
+          "evidenceQuote": "modify its properties",
+          "rationaleEn": "The recording states: modify its properties.",
+          "rationaleBn": "কাগজের বৈশিষ্ট্য পরিবর্তনে অতিরিক্ত উপাদান ব্যবহার হতে পারে।",
+          "suggestedErrorTag": "spelling_or_number"
+        },
+        {
+          "questionId": "listening-full-02-q38",
+          "acceptedAnswers": [
+            "rollers"
+          ],
+          "evidenceParagraph": "P4 · 04:04",
+          "evidenceQuote": "passes between rollers",
+          "rationaleEn": "The recording states: passes between rollers.",
+          "rationaleBn": "ভেজা শিটের ওপর রোলার চাপ প্রয়োগ করে।",
+          "suggestedErrorTag": "spelling_or_number"
+        },
+        {
+          "questionId": "listening-full-02-q39",
+          "acceptedAnswers": [
+            "dried"
+          ],
+          "evidenceParagraph": "P4 · 04:30",
+          "evidenceQuote": "sheet is then dried",
+          "rationaleEn": "The recording states: sheet is then dried.",
+          "rationaleBn": "শেষে কাগজ শুকিয়ে নির্দিষ্ট আর্দ্রতার মাত্রায় আনা হয়।",
+          "suggestedErrorTag": "spelling_or_number"
+        },
+        {
+          "questionId": "listening-full-02-q40",
+          "acceptedAnswers": [
+            "quality"
+          ],
+          "evidenceParagraph": "P4 · 04:54",
+          "evidenceQuote": "the quality of the final product",
+          "rationaleEn": "The recording states: the quality of the final product.",
+          "rationaleBn": "সম্পদ ব্যবহার ও শেষ পণ্যের মান উভয়ই মূল্যায়ন করা দরকার।",
+          "suggestedErrorTag": "spelling_or_number"
+        }
+      ]
+    }
+  ]
+}

@@ -143,6 +143,7 @@ export interface AttemptResult {
   questionPrompts?: Record<string,string>;
   passageSnapshot?: Passage;
   isRetake?: boolean;
+  assessmentStatus?: 'completed' | 'interrupted';
   skill: Skill;
   track: ExamTrack;
   mode: 'practice' | 'strict_mock';
@@ -151,7 +152,7 @@ export interface AttemptResult {
   rawScore: number;
   totalQuestions: number;
   accuracyPercent: number;
-  /** Only populated for complete 40-question full objective mocks. */
+  /** Only populated for complete calibrated objective mock estimates, otherwise null. */
   estimatedBand: number | null;
   items: GradedItem[];
 }

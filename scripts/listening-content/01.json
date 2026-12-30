@@ -1,0 +1,802 @@
+{
+  "id": "listening-full-01",
+  "title": "Listening Test 01",
+  "theme": "Community life and environmental research",
+  "parts": [
+    {
+      "title": "Community workshop booking",
+      "kind": "Everyday conversation",
+      "groups": [
+        {
+          "prompt": "Workshop venue: the ______ Centre",
+          "answers": [
+            "cedar"
+          ],
+          "bn": "কর্মশালাটি সিডার সেন্টারে হবে।",
+          "speakerLines": [
+            [
+              "B",
+              "Good morning. I'm ringing about the furniture repair workshops advertised in the community newsletter. I thought I'd better book a place because I missed the last one. Are they still held at the town hall?"
+            ],
+            [
+              "A",
+              "We've moved those sessions to the Cedar Centre, next to the public swimming pool. The town hall is being decorated, and this new building has a much better space for working with tools."
+            ]
+          ],
+          "evidence": "to the Cedar Centre"
+        },
+        {
+          "prompt": "Preferred day: ______",
+          "answers": [
+            "thursday"
+          ],
+          "bn": "বৃহস্পতিবারের ক্লাসে জায়গা আছে এবং সেটিই বুক করা হচ্ছে।",
+          "speakerLines": [
+            [
+              "B",
+              "That sounds convenient. I usually work evenings on Mondays and Wednesdays, but I can change my hours if necessary. Do you have a Saturday class?"
+            ],
+            [
+              "A",
+              "The Saturday course has a waiting list. However, there are places on Thursday."
+            ],
+            [
+              "B",
+              "Thursday would be perfect, actually. I can go straight from work."
+            ]
+          ],
+          "evidence": "there are places on Thursday"
+        },
+        {
+          "prompt": "Class begins at ______ p.m.",
+          "answers": [
+            "6:15",
+            "6.15",
+            "six fifteen"
+          ],
+          "bn": "নির্ধারিত শুরুর সময় সন্ধ্যা সোয়া ছয়টা।",
+          "speakerLines": [
+            [
+              "B",
+              "The newsletter just says evening, which is a little vague. What time should I get there?"
+            ],
+            [
+              "A",
+              "We used to begin at six, but several people found that difficult. This term the class starts at six fifteen. We open the room ten minutes beforehand, so you can get settled."
+            ]
+          ],
+          "evidence": "the class starts at six fifteen"
+        },
+        {
+          "prompt": "Total course fee: £______",
+          "answers": [
+            "48",
+            "forty-eight",
+            "forty eight"
+          ],
+          "bn": "চারটি সেশনের মোট মূল্য ৪৮ পাউন্ড।",
+          "speakerLines": [
+            [
+              "B",
+              "Is that a one-off session, or do we keep coming back to the same group?"
+            ],
+            [
+              "A",
+              "It's a course of four sessions. Rather than paying each week, you pay forty-eight pounds for the whole course. Materials for the first project are covered in that price."
+            ]
+          ],
+          "evidence": "forty-eight pounds for the whole course"
+        },
+        {
+          "prompt": "Learners must bring their own ______",
+          "answers": [
+            "apron"
+          ],
+          "bn": "সুরক্ষার জন্য নিজের এপ্রন আনতে হবে।",
+          "speakerLines": [
+            [
+              "B",
+              "I don't own any proper equipment yet. Should I get a set of tools before I come?"
+            ],
+            [
+              "A",
+              "No, please don't spend money on tools. We lend you everything you'll need, including safety glasses. Just bring your own apron, something you don't mind getting dirty."
+            ]
+          ],
+          "evidence": "bring your own apron"
+        },
+        {
+          "prompt": "First project: repair a wooden ______",
+          "answers": [
+            "stool"
+          ],
+          "bn": "প্রথম প্রকল্পে কাঠের স্টুল মেরামত করা হবে।",
+          "speakerLines": [
+            [
+              "B",
+              "I was hoping to learn enough to fix a dining table at home. Would that be too ambitious?"
+            ],
+            [
+              "A",
+              "You'll work up to larger items later. Everyone starts by repairing a wooden stool. It's small enough to carry and it teaches several basic techniques without being overwhelming."
+            ]
+          ],
+          "evidence": "repairing a wooden stool"
+        },
+        {
+          "prompt": "Instructor's surname: ______",
+          "answers": [
+            "bennet"
+          ],
+          "bn": "প্রশিক্ষকের নামের বানান B-E-N-N-E-T, একটিমাত্র শেষ T।",
+          "speakerLines": [
+            [
+              "B",
+              "Who teaches the class? I remember a woman who ran a similar course a while ago."
+            ],
+            [
+              "A",
+              "Our new instructor is Marie Bennet. The spelling is B, E, N, N, E, T. There is only one letter T at the end. She's worked in a restoration shop for years and enjoys showing beginners how to avoid common mistakes."
+            ]
+          ],
+          "evidence": "The spelling is B, E, N, N, E, T"
+        },
+        {
+          "prompt": "Accessible parking is behind the ______",
+          "answers": [
+            "library"
+          ],
+          "bn": "অ্যাক্সেসিবল পার্কিং লাইব্রেরির পেছনে।",
+          "speakerLines": [
+            [
+              "B",
+              "My knee is a bit troublesome at the moment, so I'll probably drive. Is there anywhere nearby to leave the car?"
+            ],
+            [
+              "A",
+              "The spaces beside the pool are usually full by then. There's accessible parking behind the library, with a level path connecting it to the workshop entrance."
+            ]
+          ],
+          "evidence": "accessible parking behind the library"
+        },
+        {
+          "prompt": "Cancellation notice required: ______ hours",
+          "answers": [
+            "24",
+            "twenty-four",
+            "twenty four"
+          ],
+          "bn": "রিফান্ডের জন্য কমপক্ষে ২৪ ঘণ্টা আগে জানাতে হবে।",
+          "speakerLines": [
+            [
+              "B",
+              "One last thing. If my work schedule changes and I can't attend the first session, will I lose the fee?"
+            ],
+            [
+              "A",
+              "You can cancel the booking and get a refund if you give us at least twenty-four hours' notice before the course begins. After that, we can't promise to refill the place in time."
+            ]
+          ],
+          "evidence": "at least twenty-four hours' notice"
+        },
+        {
+          "prompt": "Booking confirmation sent by ______",
+          "answers": [
+            "email",
+            "e-mail"
+          ],
+          "bn": "নিশ্চিতকরণ ইমেইলে যাবে, টেক্সট মেসেজে নয়।",
+          "speakerLines": [
+            [
+              "B",
+              "That's fair. I'll go ahead and book, then. Could you send me the details so I don't forget what to bring?"
+            ],
+            [
+              "A",
+              "Certainly. We don't send text messages for these workshops, but you'll receive the booking confirmation by email this afternoon."
+            ],
+            [
+              "B",
+              "Lovely. Thanks very much for your help."
+            ]
+          ],
+          "evidence": "booking confirmation by email"
+        }
+      ]
+    },
+    {
+      "title": "An introduction to the riverside heritage centre",
+      "kind": "Everyday monologue",
+      "groups": [
+        {
+          "prompt": "Why did the heritage centre move into its present building?",
+          "answers": [
+            "B"
+          ],
+          "bn": "পুরাতন জায়গায় সংগ্রহ সংরক্ষণ করা সম্ভব হচ্ছিল না।",
+          "speakerLines": [
+            [
+              "B",
+              "Good morning, everyone, and welcome to the Riverside Heritage Centre. My name is Daniel, and I will be showing you around. Some people suppose that we moved here because this is a more attractive part of town. In fact, the previous building could no longer safely house our growing collection. This converted warehouse offered the extra storage that we needed, as well as a much more flexible exhibition space."
+            ]
+          ],
+          "evidence": "the previous building could no longer safely house our growing collection",
+          "options": [
+            "To attract more visitors",
+            "To provide sufficient storage",
+            "To reduce running costs"
+          ]
+        },
+        {
+          "prompt": "Which feature of the warehouse was kept during conversion?",
+          "answers": [
+            "C"
+          ],
+          "bn": "মূল কাঠের সিঁড়িটি রেখে দেওয়া হয়েছে।",
+          "speakerLines": [
+            [
+              "B",
+              "The conversion took nearly two years. We had to replace the damaged roof and put in new windows, even though we originally hoped to keep them. If you look to your left, however, you will see the original wooden staircase. We had to reinforce it, but it is still recognizable from photographs of the warehouse taken a hundred years ago. Visitors are welcome to use it."
+            ]
+          ],
+          "evidence": "the original wooden staircase",
+          "options": [
+            "The roof",
+            "The windows",
+            "The staircase"
+          ]
+        },
+        {
+          "prompt": "What is unusual about the current temporary exhibition?",
+          "answers": [
+            "A"
+          ],
+          "bn": "প্রদর্শনীর বেশিরভাগ বস্তু স্থানীয় পরিবার থেকে ধার নেওয়া।",
+          "speakerLines": [
+            [
+              "B",
+              "Our temporary exhibition is about domestic life by the river. Rather than buying objects from dealers, we decided to ask local people what was still in their attics and cupboards. Almost all the objects on display have been lent by families who live nearby. The labels include short accounts of how those objects were used. The photographs have also been collected locally, but they form only a small part of the exhibition."
+            ]
+          ],
+          "evidence": "Almost all the objects on display have been lent by families",
+          "options": [
+            "Most exhibits come from local residents",
+            "It consists mainly of photographs",
+            "Objects are available for purchase"
+          ]
+        },
+        {
+          "prompt": "Who is the weekday introductory tour mainly intended for?",
+          "answers": [
+            "C"
+          ],
+          "bn": "সপ্তাহের দিনে নতুন আগত দর্শকদের জন্য পরিচিতিমূলক ট্যুরটি।",
+          "speakerLines": [
+            [
+              "B",
+              "You may have seen the timetable for our weekday introductory tour. We sometimes run special sessions for school groups, and at weekends we organize longer talks for enthusiasts with a detailed knowledge of the town. The weekday tour is different. It is designed primarily for first-time visitors who want a general introduction. There is no requirement to know any local history, and there is plenty of time to ask questions."
+            ]
+          ],
+          "evidence": "designed primarily for first-time visitors",
+          "options": [
+            "School teachers",
+            "Experienced local historians",
+            "People visiting for the first time"
+          ]
+        },
+        {
+          "prompt": "Why are the guided tours limited in size?",
+          "answers": [
+            "A"
+          ],
+          "bn": "ছোট কক্ষগুলোতে দল খুব বড় হলে চলাচলে সমস্যা।",
+          "speakerLines": [
+            [
+              "B",
+              "You do not need to pay for that tour if you have an admission ticket. However, we limit each group to twelve people. Occasionally someone suggests increasing the number because guides can be heard perfectly well in the main hall. The difficulty is that several of our smaller rooms become congested if two large groups arrive together. Keeping groups small means everybody can move around comfortably."
+            ]
+          ],
+          "evidence": "our smaller rooms become congested",
+          "options": [
+            "Some rooms have restricted space",
+            "The guides cannot speak loudly",
+            "Not enough tickets are sold"
+          ]
+        },
+        {
+          "prompt": "Recorded memories: which activity is available?",
+          "answers": [
+            "A"
+          ],
+          "bn": "অডিও স্টেশনে দর্শকরা পুরনো স্মৃতি শুনতে পারেন।",
+          "speakerLines": [
+            [
+              "B",
+              "For the rest of our visit, we are going to look at five areas and what you can do in each one. Our first stop is the recorded memories station. There are no specialist staff there, and you cannot add an interview to the archive during a visit. What you can do is put on a set of headphones and listen independently to people describing daily life in the town. The recordings are grouped by subject rather than by date."
+            ]
+          ],
+          "evidence": "listen independently to people describing daily life",
+          "options": [
+            "Independent listening",
+            "Hands-on demonstration",
+            "Staff-assisted research"
+          ],
+          "tag": "matching"
+        },
+        {
+          "prompt": "The conservation table: which activity is available?",
+          "answers": [
+            "B"
+          ],
+          "bn": "নিরাপদ প্রতিরূপে সংরক্ষণ পদ্ধতি হাতে-কলমে দেখা যাবে।",
+          "speakerLines": [
+            [
+              "B",
+              "At the conservation table we show how we care for fragile documents and objects. Visitors often expect to see staff simply working behind glass. Instead, there is a short hands-on demonstration using safe replica materials. You can try cleaning a mock object without damaging its surface. We never allow visitors to handle the genuine pieces from the collection, because many are particularly vulnerable to repeated contact."
+            ]
+          ],
+          "evidence": "a short hands-on demonstration using safe replica materials",
+          "options": [
+            "Independent listening",
+            "Hands-on demonstration",
+            "Staff-assisted research"
+          ],
+          "tag": "matching"
+        },
+        {
+          "prompt": "The records room: which activity is available?",
+          "answers": [
+            "C"
+          ],
+          "bn": "আর্কাইভ কর্মীর সাহায্যে নির্দিষ্ট তথ্য খোঁজা যাবে।",
+          "speakerLines": [
+            [
+              "B",
+              "The records room is popular with people trying to find out about a former business or someone in their family. Although many items have been scanned, the catalogue can be difficult for a new user to interpret. On Wednesdays and Fridays an archive worker is available to help you research a particular question. It is worth booking a time in advance; casual visitors may have to wait until an appointment finishes."
+            ]
+          ],
+          "evidence": "available to help you research a particular question",
+          "options": [
+            "Independent listening",
+            "Hands-on demonstration",
+            "Staff-assisted research"
+          ],
+          "tag": "matching"
+        },
+        {
+          "prompt": "The model workshop: which activity is available?",
+          "answers": [
+            "B"
+          ],
+          "bn": "কাগজের মডেল তৈরি করে প্রদর্শিত পদ্ধতি অনুসরণ করা যাবে।",
+          "speakerLines": [
+            [
+              "B",
+              "Next comes the model workshop, where we display miniature versions of boats that once used the river. You will see some exceptionally detailed models made by volunteers, but the activity offered to visitors is much simpler. A volunteer shows you how to assemble a paper model, and you can make one yourself to take away. It is suitable for children as well as adults, provided they can follow the basic instructions."
+            ]
+          ],
+          "evidence": "you can make one yourself",
+          "options": [
+            "Independent listening",
+            "Hands-on demonstration",
+            "Staff-assisted research"
+          ],
+          "tag": "matching"
+        },
+        {
+          "prompt": "The old pier gallery: which activity is available?",
+          "answers": [
+            "A"
+          ],
+          "bn": "নিজে হেডসেট ব্যবহার করে অতীতের শব্দ ও বর্ণনা শোনা যাবে।",
+          "speakerLines": [
+            [
+              "B",
+              "Our last stop is the old pier gallery. In the centre stands a scale reconstruction of the pier before it was removed. Beside it, visitors can use a headset to hear a sound reconstruction and spoken description of a busy trading day. You can control the recording yourself, without waiting for a guide. When you leave, remember that the café closes half an hour earlier than the rest of the centre. Thank you for joining the tour."
+            ]
+          ],
+          "evidence": "You can control the recording yourself",
+          "options": [
+            "Independent listening",
+            "Hands-on demonstration",
+            "Staff-assisted research"
+          ],
+          "tag": "matching"
+        }
+      ]
+    },
+    {
+      "title": "Planning a study of reusable containers",
+      "kind": "Academic conversation",
+      "groups": [
+        {
+          "prompt": "Why did the students change the focus of their research?",
+          "answers": [
+            "B"
+          ],
+          "bn": "আগের বিষয়ে নির্ভরযোগ্য ব্যবহারসংক্রান্ত তথ্য পাওয়া যাচ্ছিল না।",
+          "speakerLines": [
+            [
+              "A",
+              "So, Leo, we need to decide what to include in our proposal. I know we originally wanted to compare different sorts of disposable cups, but I have been trying to get usable figures from the suppliers. Most of them give the weight of a cup, but not how often it is actually used."
+            ],
+            [
+              "B",
+              "Yes, the tutor agreed. We changed the focus to a reusable container scheme because reliable information about the use of disposable cups was unavailable. At least the campus database gives us a starting point."
+            ]
+          ],
+          "evidence": "reliable information about the use of disposable cups was unavailable",
+          "options": [
+            "The topic was too unfamiliar",
+            "The required usage data was missing",
+            "The materials were too expensive"
+          ]
+        },
+        {
+          "prompt": "Which group will take part in the first round of interviews?",
+          "answers": [
+            "C"
+          ],
+          "bn": "প্রথমে ক্যাফেতে কাজ করা কর্মীদের সাক্ষাৎকার নেওয়া হবে।",
+          "speakerLines": [
+            [
+              "B",
+              "I thought we might interview the students who buy lunch, as their experiences are important. Should we put the request on the student portal?"
+            ],
+            [
+              "A",
+              "Eventually, yes. But the tutor said the first interviews should be with café employees. They know how the scheme works on a normal shift and can tell us where the containers tend to build up. After that we can design a better questionnaire for customers."
+            ]
+          ],
+          "evidence": "the first interviews should be with café employees",
+          "options": [
+            "Student customers",
+            "The equipment suppliers",
+            "Café employees"
+          ]
+        },
+        {
+          "prompt": "What concern does the tutor have about the data collection period?",
+          "answers": [
+            "A"
+          ],
+          "bn": "পরীক্ষার সপ্তাহে ক্যাম্পাসের স্বাভাবিক কার্যক্রম বদলে যাবে।",
+          "speakerLines": [
+            [
+              "A",
+              "I put four weeks in our draft schedule. That seemed long enough to observe a range of behaviour without taking up the whole term."
+            ],
+            [
+              "B",
+              "It isn’t the length that concerns her. The final week overlaps with exams, when people spend much less time on campus. If we combine those figures with a normal week, the comparison could be misleading. We should finish collecting before the exam period begins."
+            ]
+          ],
+          "evidence": "The final week overlaps with exams",
+          "options": [
+            "It includes an atypical week",
+            "It is too short to identify patterns",
+            "It coincides with the project deadline"
+          ]
+        },
+        {
+          "prompt": "Why will the students record returns at different times of day?",
+          "answers": [
+            "C"
+          ],
+          "bn": "দিনের বিভিন্ন সময়ে ফেরতের ধরন বদলায় কি না জানতে।",
+          "speakerLines": [
+            [
+              "B",
+              "We could save a lot of time by visiting the return point at lunchtime and assuming the other periods are similar."
+            ],
+            [
+              "A",
+              "I don’t think that’s safe. A container borrowed at lunch might be brought back late in the afternoon, whereas staff may return theirs earlier. We need to know whether the pattern of returns changes during the day. If it does, it might affect how frequently the collection point needs to be emptied."
+            ]
+          ],
+          "evidence": "whether the pattern of returns changes during the day",
+          "options": [
+            "To compare staff with students",
+            "To reduce the number of observations",
+            "To identify changes across the day"
+          ]
+        },
+        {
+          "prompt": "What will they do to reduce the possibility of counting a container twice?",
+          "answers": [
+            "B"
+          ],
+          "bn": "প্রতিটি পর্যবেক্ষণের পর ফেরত পাত্রটি নির্দিষ্ট ঝুড়িতে রাখা হবে।",
+          "speakerLines": [
+            [
+              "A",
+              "We must make sure that we count a return only once. Labelling every individual container would be awkward because the cafés have several hundred in circulation."
+            ],
+            [
+              "B",
+              "Instead, we’ll place each observed return in a designated basket. Then at the next visit we count only the containers in the new collection area. We can agree that arrangement with the employees without changing how customers use the scheme."
+            ]
+          ],
+          "evidence": "place each observed return in a designated basket",
+          "options": [
+            "Label every container",
+            "Use a separate basket",
+            "Observe only one café"
+          ]
+        },
+        {
+          "prompt": "Who will prepare the interview questions?",
+          "answers": [
+            "A"
+          ],
+          "bn": "মায়া সাক্ষাৎকারের প্রশ্ন তৈরি করবে।",
+          "speakerLines": [
+            [
+              "B",
+              "We should divide the preparation now. Maya, you have more experience with interviews, so would you like to prepare the interview questions? I can check the wording once you have a draft. We should avoid leading questions and include opportunities for employees to mention problems we haven’t anticipated."
+            ],
+            [
+              "A",
+              "All right, I will write the interview questions this evening. We can pilot them with a volunteer tomorrow."
+            ]
+          ],
+          "evidence": "I will write the interview questions this evening",
+          "options": [
+            "Maya",
+            "Leo",
+            "Both students"
+          ],
+          "tag": "matching"
+        },
+        {
+          "prompt": "Who will obtain access to the existing return records?",
+          "answers": [
+            "B"
+          ],
+          "bn": "লিও ক্যাম্পাস অফিস থেকে রিটার্ন ডেটা ব্যবহারের অনুমতি নেবে।",
+          "speakerLines": [
+            [
+              "A",
+              "What about getting access to the records? The existing spreadsheets may contain staff names, which we do not need for our project. We should ask for anonymous totals."
+            ],
+            [
+              "B",
+              "I’ll contact the campus office for permission to use the return figures. I’ve already spoken to the administrator about our proposal, so I’ll explain exactly which columns we need and ask for a copy without identifying information."
+            ]
+          ],
+          "evidence": "I’ll contact the campus office for permission",
+          "options": [
+            "Maya",
+            "Leo",
+            "Both students"
+          ],
+          "tag": "matching"
+        },
+        {
+          "prompt": "Who will carry out the pilot observation?",
+          "answers": [
+            "C"
+          ],
+          "bn": "পাইলট পর্যবেক্ষণ দুজন মিলে করবে।",
+          "speakerLines": [
+            [
+              "B",
+              "For the observation pilot, should one of us watch while the other works on the questionnaire?"
+            ],
+            [
+              "A",
+              "It would be useful if we both did the pilot observation together. Then we can compare our counts immediately and discuss any disagreements, such as what counts as a return when someone leaves a container beside the collection point rather than putting it inside. Once the procedure is clear, we can work separately."
+            ]
+          ],
+          "evidence": "we both did the pilot observation together",
+          "options": [
+            "Maya",
+            "Leo",
+            "Both students"
+          ],
+          "tag": "matching"
+        },
+        {
+          "prompt": "Who will create the first set of charts?",
+          "answers": [
+            "B"
+          ],
+          "bn": "লিও প্রথম চার্টগুলো বানাবে।",
+          "speakerLines": [
+            [
+              "A",
+              "When the data are ready, we will need some charts showing patterns across the day. You said you were learning to use the graphing software."
+            ],
+            [
+              "B",
+              "Yes, let me produce the first set of charts. We will still interpret them together, but I can create consistent axes and labels, and check that we are not presenting percentages without also stating the actual number of returns."
+            ]
+          ],
+          "evidence": "let me produce the first set of charts",
+          "options": [
+            "Maya",
+            "Leo",
+            "Both students"
+          ],
+          "tag": "matching"
+        },
+        {
+          "prompt": "Who will check the final recommendation against the evidence?",
+          "answers": [
+            "C"
+          ],
+          "bn": "সুপারিশ ও প্রমাণের সামঞ্জস্য দুজন যাচাই করবে।",
+          "speakerLines": [
+            [
+              "B",
+              "We should also think about the final recommendation. It would be tempting to recommend more collection points if people complain that the current one is inconvenient."
+            ],
+            [
+              "A",
+              "But a complaint alone does not establish that a new location would improve the return rate. Let’s both check the final recommendation against the evidence before we submit. We can include limitations and suggest what the university might investigate next."
+            ],
+            [
+              "B",
+              "Agreed. That should make the project much more convincing."
+            ]
+          ],
+          "evidence": "both check the final recommendation against the evidence",
+          "options": [
+            "Maya",
+            "Leo",
+            "Both students"
+          ],
+          "tag": "matching"
+        }
+      ]
+    },
+    {
+      "title": "How trees influence the urban microclimate",
+      "kind": "Academic monologue",
+      "groups": [
+        {
+          "prompt": "Urban trees can reduce heat reaching surfaces by providing ______.",
+          "answers": [
+            "shade"
+          ],
+          "bn": "গাছের ছায়া সরাসরি সূর্যের তাপ কমায়।",
+          "speakerLines": [
+            [
+              "B",
+              "Today we will consider how trees influence the microclimate of streets and public spaces. By microclimate I mean environmental conditions within a relatively small area, sometimes quite different from those at the nearest weather station. Let’s begin with a simple physical mechanism. A tree canopy provides shade, preventing part of the incoming solar radiation from reaching the ground, walls, or a person standing beneath it. This is particularly relevant to exposed paved areas on sunny days."
+            ]
+          ],
+          "evidence": "A tree canopy provides shade"
+        },
+        {
+          "prompt": "Water released from leaves produces cooling through ______.",
+          "answers": [
+            "evaporation"
+          ],
+          "bn": "পাতা থেকে নির্গত পানি বাষ্পীভূত হলে শীতলতা সৃষ্টি হয়।",
+          "speakerLines": [
+            [
+              "B",
+              "There is also a mechanism which is less immediately visible. Water moves through the plant and eventually reaches the leaves. Some is released to the air through tiny openings on the leaf surface. The conversion of liquid water to water vapour requires energy. In other words, evaporation produces a cooling effect. Its magnitude depends on conditions such as humidity and on whether the plant has an adequate supply of water."
+            ]
+          ],
+          "evidence": "evaporation produces a cooling effect"
+        },
+        {
+          "prompt": "When choosing trees, planners must consider the amount of ______ available below ground.",
+          "answers": [
+            "soil"
+          ],
+          "bn": "শিকড় বিস্তারের জন্য পর্যাপ্ত মাটির পরিমাণ জরুরি।",
+          "speakerLines": [
+            [
+              "B",
+              "It is tempting to choose trees entirely on the basis of canopy size. Yet any improvement depends on the tree surviving long enough to develop that canopy. In a city street the space occupied by roots may be severely restricted by roads and underground structures. Planners need to consider the volume of soil available below the surface, rather than just the width of the visible planting hole. Competition with other infrastructure can affect the long-term health of trees."
+            ]
+          ],
+          "evidence": "the volume of soil available below the surface"
+        },
+        {
+          "prompt": "Trees in narrow streets can sometimes restrict ______.",
+          "answers": [
+            "airflow",
+            "air flow"
+          ],
+          "bn": "খুব ঘন পাতার গাছ সরু রাস্তার বায়ুপ্রবাহ কমাতে পারে।",
+          "speakerLines": [
+            [
+              "B",
+              "We should not assume that the effect of trees is identical in every location. The geometry of the surrounding buildings influences the movement of air and the position of shadows. In a narrow street, a very dense canopy may restrict airflow, even though it provides useful shade. In an open square the same canopy may behave quite differently. This is one reason why researchers examine individual streets rather than applying a single estimate to an entire city."
+            ]
+          ],
+          "evidence": "may restrict airflow"
+        },
+        {
+          "prompt": "Researchers use an infrared camera to measure the temperature of a ______.",
+          "answers": [
+            "surface"
+          ],
+          "bn": "ইনফ্রারেড ক্যামেরা দিয়ে পৃষ্ঠের তাপমাত্রা মাপা হয়।",
+          "speakerLines": [
+            [
+              "B",
+              "How can we measure these effects? One common technique is to take thermal images of a site. An infrared camera gives information about the temperature of a surface, for example a pavement or building wall. It is important not to confuse that measurement with the temperature of the air. A camera may reveal a substantial difference between shaded and exposed paving, but we still need additional instruments to describe the experience of someone walking through the space."
+            ]
+          ],
+          "evidence": "temperature of a surface"
+        },
+        {
+          "prompt": "Air temperature sensors are placed inside protective ______.",
+          "answers": [
+            "shields"
+          ],
+          "bn": "রোদ থেকে সেন্সরকে সুরক্ষিত রাখতে শিল্ড ব্যবহার করা হয়।",
+          "speakerLines": [
+            [
+              "B",
+              "Now we will consider measuring air conditions. If a small thermometer is left in direct sunshine, its reading may be affected by heating of the device itself. Researchers place their temperature sensors inside protective shields that allow air to circulate while limiting direct solar radiation. Ideally, instruments at comparison sites are installed at the same height and under comparable conditions. Otherwise, a measurement difference might simply be an artefact of how the instruments were positioned."
+            ]
+          ],
+          "evidence": "inside protective shields"
+        },
+        {
+          "prompt": "A fair comparison should use observations made at the same ______.",
+          "answers": [
+            "time"
+          ],
+          "bn": "তাপমাত্রা সময়ের সঙ্গে বদলায়, তাই একই সময়ে পরিমাপ জরুরি।",
+          "speakerLines": [
+            [
+              "B",
+              "Another concern is timing. A street measured early in the morning cannot be compared directly with one measured at midday, because the general temperature of the city may have altered considerably. For a fair comparison, observations should be made at the same time. Where simultaneous measurements are impossible, researchers have to account for changing conditions using additional data. A convenient method is to leave instruments in both locations for a series of days."
+            ]
+          ],
+          "evidence": "observations should be made at the same time"
+        },
+        {
+          "prompt": "Alongside physical measurements, researchers can obtain ______ from pedestrians.",
+          "answers": [
+            "feedback"
+          ],
+          "bn": "পথচারীর অভিজ্ঞতা জানার জন্য মতামত নেওয়া হয়।",
+          "speakerLines": [
+            [
+              "B",
+              "Instrument readings tell us a great deal, but they do not fully capture how people experience a location. Clothing, activity, and personal expectations all matter. A complementary approach is to gather feedback from pedestrians as they pass through a study site. Their reports can help identify situations in which a measured environmental improvement is noticeable or valuable to users. Researchers should not, however, treat these subjective responses as a replacement for the physical measurements."
+            ]
+          ],
+          "evidence": "gather feedback from pedestrians"
+        },
+        {
+          "prompt": "Long-term tree care requires plans for watering during ______.",
+          "answers": [
+            "droughts",
+            "drought"
+          ],
+          "bn": "শুকনো সময়ে পানি সরবরাহের পরিকল্পনা করতে হবে।",
+          "speakerLines": [
+            [
+              "B",
+              "We should also think beyond the first summer after planting. The environment of a city street can be demanding for a young tree. In dry conditions its roots may not have access to much water, particularly where rain runs quickly off sealed surfaces. Maintenance plans must include watering during droughts, as well as appropriate inspection and care over the years. A tree planting scheme is an ongoing commitment, rather than a single event that finishes when planting is completed."
+            ]
+          ],
+          "evidence": "watering during droughts"
+        },
+        {
+          "prompt": "The benefits of planting should be assessed at a local ______.",
+          "answers": [
+            "scale"
+          ],
+          "bn": "প্রতিটি রাস্তার স্থানীয় পরিস্থিতির ভিত্তিতে উপকারিতা মূল্যায়ন করা উচিত।",
+          "speakerLines": [
+            [
+              "B",
+              "To conclude, it is clear that trees can alter urban conditions through more than one mechanism. But the benefits depend on species, water availability, the design of the street, and the way people use it. Rather than assume the same effect everywhere, we should assess the benefits at a local scale and choose the planting strategy accordingly. In the next lecture we will look at ways of combining vegetation with other forms of urban design."
+            ]
+          ],
+          "evidence": "assess the benefits at a local scale"
+        }
+      ]
+    }
+  ]
+}

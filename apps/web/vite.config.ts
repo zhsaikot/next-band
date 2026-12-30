@@ -26,7 +26,7 @@ function nextBandPwa(): Plugin {
       }
       walk(publicDir);
       const files = [...new Set(['index.html', ...Object.keys(bundle), ...publicFiles])]
-        .filter(file => !file.endsWith('.map') && !file.endsWith('.txt') && (!file.startsWith('dictionary/') || file === 'dictionary/manifest.json'))
+        .filter(file => !file.endsWith('.map') && !file.endsWith('.txt') && !file.startsWith('listening/full/') && (!file.startsWith('dictionary/') || file === 'dictionary/manifest.json'))
         .sort();
       const template = readFileSync(join(root, 'pwa-worker.js'), 'utf8');
       const hash = createHash('sha256').update(template);

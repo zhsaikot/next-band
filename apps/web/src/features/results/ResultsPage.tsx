@@ -96,10 +96,10 @@ export const ResultsPage: React.FC = () => {
               </span>
             </div>
             <p style={{ fontSize: '0.9rem', color: 'var(--nb-muted)' }}>
-              {attempt.setTitle} · {isRetake?'Retake (revision)':'First completed attempt'} ·{' '}
+              {attempt.setTitle} · {attempt.assessmentStatus==='interrupted'?'Interrupted / partial result':isRetake?'Retake (revision)':'First completed attempt'} ·{' '}
               {attempt.estimatedBand !== null
                 ? `Estimated Band ${attempt.estimatedBand}`
-                : 'Band not assessed (short assessment)'}
+                : attempt.totalQuestions===40?'Original mock · raw score only (not IELTS-calibrated)':'Band not assessed (short assessment)'}
             </p>
           </div>
           <img
@@ -126,7 +126,7 @@ export const ResultsPage: React.FC = () => {
         {/* Left: Question list */}
         <Card className="nb-stack-sm">
           <h3>Questions</h3>
-          {attempt.items.map((item) => {
+          {attempt.totalQuestions>10?<><p className="nb-full-muted">Select a question to review its evidence.</p><div className="nb-result-questions-grid" role="group" aria-label="Result question navigation">{attempt.items.map(item=><button key={item.questionId} type="button" className={['nb-result-number',item.isCorrect?'correct':item.isSkipped?'skipped':'incorrect',item.questionId===selectedItem.questionId?'selected':''].join(' ')} aria-label={'Question '+item.position+' '+(item.isCorrect?'correct':item.isSkipped?'skipped':'incorrect')} aria-pressed={item.questionId===selectedItem.questionId} onClick={()=>setSelectedQId(item.questionId)}>{item.position}</button>)}</div><div className="nb-result-number-legend"><span>● Correct</span><span>● Review</span><span>● Skipped</span></div></>:attempt.items.map((item) => {
             const active = item.questionId === selectedItem.questionId;
             return (
               <button
@@ -243,7 +243,7 @@ export const ResultsPage: React.FC = () => {
           <Card className="nb-stack-sm">
             <h3>{dueCount} review{dueCount === 1 ? '' : 's'} due</h3>
             <p style={{ fontSize: '0.84rem', color: 'var(--nb-muted)' }}>
-              Missed items are automatically queued for spaced repetition retry.
+              {attempt.assessmentStatus==='interrupted'?'Incorrect attempted answers are queued; unanswered items in a partial test are not.':'Missed items are automatically queued for spaced repetition retry.'}
             </p>
             <Link to="/review" className="nb-btn nb-btn-primary nb-btn-sm" style={{ marginTop: 4 }}>
               Review now <ArrowRight size={14} />
@@ -269,7 +269,7 @@ export const ResultsPage: React.FC = () => {
       {attempt.skill === 'listening' && passage && <Card className="nb-stack-sm">
         <h2>Full audio transcript</h2>
         <p style={{fontSize:'.85rem',color:'var(--nb-muted)'}}>Review the recording text after your attempt.</p>
-        {passage.paragraphs.map(p=><p key={p.label} className="nb-evidence-quote"><strong>{p.label}</strong> · {p.text}</p>)}
+        {attempt.totalQuestions>10?<details className="nb-full-transcript"><summary>Expand the complete transcript ({passage.paragraphs.length} speaker turns)</summary>{passage.paragraphs.map(p=><p key={p.label} className="nb-evidence-quote"><strong>{p.label}</strong> · {p.text}</p>)}</details>:passage.paragraphs.map(p=><p key={p.label} className="nb-evidence-quote"><strong>{p.label}</strong> · {p.text}</p>)}
       </Card>}
     </div>
   );

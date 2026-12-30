@@ -11,6 +11,7 @@ import { LearnHubPage, LessonDetailPage } from '../features/learn/LearnPages.tsx
 import { PracticeHubPage } from '../features/practice/PracticeHubPage.tsx';
 import { MockCenterPage } from '../features/mock/MockCenterPage.tsx';
 import { ReadingPlayerPage } from '../features/player/ReadingPlayerPage.tsx';
+import { FullListeningExamRoute } from '../features/listening/FullListeningExam.tsx';
 import { ListeningPlayerPage } from '../features/listening/ListeningPlayerPage.tsx';
 import { WritingStudioPage } from '../features/writing/WritingStudioPage.tsx';
 import { SpeakingStudioPage } from '../features/speaking/SpeakingStudioPage.tsx';
@@ -64,6 +65,7 @@ export const App: React.FC = () => (
         <Route element={<RequireAccount/>}>
           <Route path="/onboarding" element={<OnboardingRoute/>}/>
           <Route element={<RequireOnboarding/>}>
+            <Route path="/listening/exam/:packId" element={<FullListeningExamRoute/>}/>
             <Route path="/practice/:setId" element={<ReadingPlayerPage/>}/>
             <Route element={<AppShell/>}>
               <Route path="/today" element={<TodayPage/>}/>

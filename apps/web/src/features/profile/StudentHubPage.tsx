@@ -624,7 +624,7 @@ export const StudentHubPage: React.FC = () => {
                       </span>
                     </div>
                     <Badge tone="primary" className="nb-tabular">
-                      {a.rawScore}/{a.totalQuestions} ({a.accuracyPercent}%) · {firstAttempts(attempts).some(f=>f.attemptId===a.attemptId)?'First attempt':'Retake'}
+                      {a.rawScore}/{a.totalQuestions} ({a.accuracyPercent}%) · {a.assessmentStatus==='interrupted'?'Partial':firstAttempts(attempts).some(f=>f.attemptId===a.attemptId)?'First attempt':'Retake'}
                     </Badge>
                   </Link>
                 ))}

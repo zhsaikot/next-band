@@ -194,7 +194,7 @@ export const ProgressPage: React.FC = () => {
                   </span>
                 </div>
                 <Badge tone="primary" className="nb-tabular">
-                  {a.rawScore}/{a.totalQuestions} ({a.accuracyPercent}%) · {fresh.some(f=>f.attemptId===a.attemptId)?'First attempt':'Retake'}
+                  {a.rawScore}/{a.totalQuestions} ({a.accuracyPercent}%) · {a.assessmentStatus==='interrupted'?'Partial':fresh.some(f=>f.attemptId===a.attemptId)?'First attempt':'Retake'}
                 </Badge>
               </Link>
             ))}
