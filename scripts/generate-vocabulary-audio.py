@@ -7,23 +7,26 @@ import json, os, pathlib, tempfile, subprocess, wave
 import numpy as np
 from piper_tts import PiperVoice, SynthesisConfig
 ROOT = pathlib.Path(__file__).resolve().parents[1] / 'apps/web'
-details = json.loads((ROOT/'src/fixtures/vocabularyDetails.json').read_text())
+import argparse
+parser=argparse.ArgumentParser();parser.add_argument('--append-daily',action='store_true');args=parser.parse_args()
+details = json.loads((ROOT/'src/fixtures'/('dailyVocabulary.json' if args.append_daily else 'vocabularyDetails.json')).read_text())
 model = pathlib.Path(os.environ.get('VOICE_DIR','/tmp/nb-vocab-model'))/'en_GB-cori-medium.onnx'
 voice = PiperVoice.load(model)
 rate = voice.config.sample_rate
 assert rate == 22050
 out = ROOT/'public/vocabulary'
 out.mkdir(parents=True,exist_ok=True)
-manifest = {}
+manifest = json.loads((ROOT/'src/fixtures/vocabularyAudio.json').read_text()) if args.append_daily else {}
 def synth(text):
     chunks = [c.audio_int16_array for c in voice.synthesize(text, syn_config=SynthesisConfig(length_scale=1.08,noise_scale=.4,noise_w_scale=.3))]
     y = np.concatenate(chunks)
     return np.clip(y.astype(np.float32)*.9,-32767,32767).astype(np.int16)
-for i in range(0,len(details),5):
-    file = f'uk-{i//5+1:02}.mp3'; parts=[]; pos=0
-    for row in details[i:i+5]:
+group = 12 if args.append_daily else 5
+for i in range(0,len(details),group):
+    file = f'uk-daily-{i//group+1:02}.mp3' if args.append_daily else f'uk-{i//group+1:02}.mp3'; parts=[]; pos=0
+    for row in details[i:i+group]:
         rec={'file':file}
-        for name,text in [('word',row['word']),('example',row['exampleEn'])]:
+        for name,text in [('word',row.get('wordAudioText',row['word'])),('example',row['exampleEn'])]:
             # Pads are part of the clip; full silence between clips prevents bleed
             # even with MP3 encoder priming / device resampling.
             y=synth(text)

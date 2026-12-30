@@ -9,3 +9,7 @@ coverage
 .vite
 NextBand-Full-UI-Kit.zip
 NextBand-Full-UI-Kit/
+# Rebuilt from pinned upstream dictionary source commits, not a startup bundle.
+.dictionary-sources/
+apps/web/public/dictionary/
+apps/web/public/dictionary-building/

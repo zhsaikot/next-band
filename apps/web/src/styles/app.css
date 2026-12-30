@@ -1282,3 +1282,55 @@
  .nb-vocab-hero-goal{padding:8px 11px;gap:5px}
  .nb-vocab-hero .nb-vocab-kicker{font-size:.65rem}
 }
+
+/* Vocabulary Studio 2.0: separate daily learning, searchable lexicon and personal recall. */
+.nb-vocab-modes{grid-template-columns:repeat(4,minmax(0,1fr))}
+.nb-vocab-modes button{min-width:0}
+.nb-daily-steps{display:flex;align-items:center;gap:7px}
+.nb-daily-steps button{border:1px solid var(--nb-border);border-radius:50%;width:32px;height:32px;display:grid;place-items:center;font-size:.82rem;font-weight:750;background:var(--nb-surface);color:var(--nb-muted);cursor:pointer}
+.nb-daily-steps button[aria-current=step]{outline:2px solid var(--nb-primary);outline-offset:2px;color:var(--nb-primary)}
+.nb-daily-steps button.done{background:var(--nb-primary);color:var(--nb-primary-ink);border-color:var(--nb-primary)}
+.nb-daily-card-source{flex-wrap:wrap;gap:8px}
+.nb-dict-save{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--nb-border);background:var(--nb-surface);border-radius:10px;padding:8px 12px;min-height:38px;color:var(--nb-primary);font:inherit;font-size:.82rem;font-weight:750;cursor:pointer;flex-shrink:0}
+.nb-dict-save.is-saved{background:var(--nb-surface-mint);border-color:var(--nb-primary)}
+.nb-dict-save:disabled{opacity:.6;cursor:default}
+.nb-daily-complete{display:flex;align-items:center;gap:11px;padding:13px 15px;background:var(--nb-surface-mint);border:1px solid var(--nb-border-subtle);border-radius:14px;color:var(--nb-primary)}
+.nb-daily-complete>svg{flex-shrink:0}.nb-daily-complete>div{flex:1;min-width:0}.nb-daily-complete strong,.nb-daily-complete small{display:block}.nb-daily-complete small{font-size:.76rem;line-height:1.5;color:var(--nb-muted);margin-top:3px}
+.nb-daily-streak{display:flex;gap:11px;align-items:center;padding:13px;border-radius:12px;background:var(--nb-skill-writing-bg);color:var(--nb-ink)}
+.nb-daily-streak>svg{color:#de8750;flex-shrink:0}.nb-daily-streak strong,.nb-daily-streak small{display:block}.nb-daily-streak strong{font-size:1.15rem}.nb-daily-streak small{color:var(--nb-muted);font-size:.77rem}
+.nb-revision-toggle{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.nb-revision-toggle button{display:flex;align-items:center;gap:6px;min-height:36px;border-radius:10px;border:1px solid var(--nb-border-subtle);background:var(--nb-surface);padding:7px 10px;color:var(--nb-muted);font:inherit;font-size:.78rem;font-weight:750;cursor:pointer}.nb-revision-toggle button.active{color:var(--nb-primary);background:var(--nb-surface-mint);border-color:var(--nb-primary)}.nb-revision-toggle small{font-size:.72rem;color:var(--nb-muted);margin-left:auto}
+.nb-dict-panel{gap:14px;min-width:0}.nb-dict-intro{display:flex;align-items:center;gap:12px}.nb-dict-intro>div{min-width:0}.nb-dict-intro h2{font-size:1.17rem}.nb-dict-intro p{font-size:.8rem;line-height:1.5}.nb-dict-intro-icon{display:grid;place-items:center;flex-shrink:0;width:48px;height:48px;border-radius:15px;background:var(--nb-surface-mint);color:var(--nb-primary)}.nb-dict-intro-icon.nb-dict-bookmark{background:var(--nb-skill-speaking-bg)}
+.nb-dict-search{min-height:52px;background:var(--nb-surface);box-shadow:var(--nb-shadow-xs)}
+.nb-dict-search button{border:0;background:none;font:inherit;font-size:.78rem;cursor:pointer;color:var(--nb-primary);font-weight:750}
+.nb-dict-examples,.nb-dict-collection-chips{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.nb-dict-examples>span{font-size:.77rem;color:var(--nb-muted)}
+.nb-dict-examples button,.nb-dict-collection-chips button,.nb-dict-related button,.nb-dict-related div>span{display:inline-flex;align-items:center;gap:3px;border:1px solid var(--nb-border-subtle);background:var(--nb-surface-muted);padding:6px 10px;font:inherit;font-size:.78rem;color:var(--nb-ink);border-radius:99px;cursor:pointer;max-width:100%;overflow-wrap:anywhere;text-align:left;min-height:32px}
+.nb-dict-collection-chips button.active{background:var(--nb-primary);border-color:var(--nb-primary);color:var(--nb-primary-ink)}
+.nb-dict-welcome{padding:24px 16px;text-align:center;background:var(--nb-surface-muted);border:1px dashed var(--nb-border);border-radius:16px;display:flex;flex-direction:column;align-items:center;gap:10px}.nb-dict-welcome>svg{color:var(--nb-primary)}.nb-dict-welcome h3{font-size:1.05rem}.nb-dict-welcome p{max-width:370px;line-height:1.6}.nb-dict-welcome .nb-btn{white-space:normal}
+.nb-dict-credit{font-size:.73rem!important;line-height:1.6;color:var(--nb-muted);overflow-wrap:anywhere}.nb-dict-credit a{color:var(--nb-primary);text-decoration:underline}
+.nb-dict-result strong{font-size:1rem}.nb-dict-result small{overflow-wrap:anywhere;line-height:1.45}.nb-dict-result-bn{color:var(--nb-primary)!important}.nb-dict-result>div:last-child{max-width:40%}.nb-dict-result>div:last-child .nb-badge{white-space:normal;overflow-wrap:anywhere}
+.nb-dict-notice{background:var(--nb-skill-writing-bg);border-radius:11px;padding:10px 12px;color:var(--nb-ink);font-size:.8rem;line-height:1.5;overflow-wrap:anywhere}
+.nb-dict-detail-top{padding:22px 24px;background:linear-gradient(135deg,var(--nb-surface-mint),var(--nb-surface));display:flex;flex-direction:column;gap:12px;border-bottom:1px solid var(--nb-border-subtle)}.nb-dict-detail-top>.nb-text-link{align-self:flex-start;background:none;border:0;padding:0;font:inherit;font-size:.82rem;color:var(--nb-primary);cursor:pointer;font-weight:700}
+.nb-dict-title{display:flex;align-items:center;justify-content:space-between;gap:10px}.nb-dict-title>div{min-width:0}.nb-dict-title h3{font-size:clamp(1.5rem,4vw,2.65rem);font-weight:800;line-height:1.12;letter-spacing:-.04em;overflow-wrap:anywhere;margin-top:5px}.nb-dict-listen{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.nb-dict-listen small{color:var(--nb-muted);font-size:.75rem}
+.nb-dict-body{padding:20px 24px;display:flex;flex-direction:column;gap:16px;overflow-wrap:anywhere}.nb-dict-body .nb-vocab-meaning{background:var(--nb-surface-mint);padding:14px;border-radius:12px}.nb-dict-body .nb-vocab-meaning strong{font-size:1.1rem}
+.nb-dict-section-heading{font-size:1rem;font-weight:800}
+.nb-dict-sense{border:1px solid var(--nb-border-subtle);background:var(--nb-surface);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:9px;min-width:0}.nb-dict-sense-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.nb-dict-number{display:grid;place-items:center;width:26px;height:26px;border-radius:9px;background:var(--nb-surface-muted);color:var(--nb-muted);font-size:.78rem;font-weight:800}
+.nb-dict-definition{font-weight:650;color:var(--nb-ink);font-size:.96rem;line-height:1.55}.nb-dict-example{display:flex;align-items:center;gap:10px;padding:10px 11px;border-radius:10px;border-left:3px solid var(--nb-primary);background:var(--nb-surface-muted)}.nb-dict-example p{flex:1;font-size:.87rem;line-height:1.5;min-width:0}.nb-dict-example .nb-vocab-audio{min-height:34px;padding:5px 8px}
+.nb-dict-related{display:flex;flex-direction:column;gap:6px}.nb-dict-related>div{display:flex;gap:5px;flex-wrap:wrap}.nb-dict-related div>span{cursor:default}
+.nb-dict-collection-edit strong{display:flex;align-items:center;gap:6px}.nb-dict-collection-edit form{display:flex;gap:8px}.nb-dict-collection-edit form input{flex:1;min-width:0}.nb-dict-collection-edit .nb-badge{max-width:45%;white-space:normal;overflow-wrap:anywhere}
+.nb-dict-recall progress{width:100%;accent-color:var(--nb-primary)}.nb-dict-recall-word{display:flex;align-items:center;gap:12px;justify-content:space-between;padding:16px;background:var(--nb-surface-mint);border-radius:14px;min-width:0}.nb-dict-recall-word h2{font-size:2rem;overflow-wrap:anywhere;min-width:0}.nb-dict-recall-actions{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:599px){
+ .nb-vocab-modes button{flex-direction:column;gap:4px;min-height:55px;font-size:.7rem;line-height:1.3}.nb-vocab-modes button svg{width:18px;height:18px}
+ .nb-dict-intro-icon{width:40px;height:40px;border-radius:12px}.nb-dict-intro h2{font-size:1.05rem}.nb-dict-intro p{font-size:.75rem}
+ .nb-dict-detail-top{padding:16px 15px}.nb-dict-body{padding:15px 13px;gap:12px}.nb-dict-sense{padding:12px}.nb-dict-title h3{font-size:1.85rem}.nb-dict-save{min-height:35px;padding:6px 9px;font-size:.75rem}.nb-dict-save svg{width:15px;height:15px}
+ .nb-daily-complete{padding:10px;gap:7px}.nb-daily-complete>button{font-size:.73rem}.nb-daily-card-source{gap:5px}.nb-daily-steps button{width:29px;height:29px}
+ .nb-dict-recall-word h2{font-size:1.6rem}.nb-dict-example{padding:8px;gap:6px}.nb-dict-example .nb-vocab-audio span{display:none}
+}
+.nb-dict-learning{padding:14px 16px;border-radius:14px;background:var(--nb-surface-mint);border:1px solid var(--nb-border-subtle);display:flex;flex-direction:column;gap:9px;align-items:flex-start;min-width:0}.nb-dict-learning>strong{font-size:1.15rem;color:var(--nb-primary);line-height:1.55}.nb-dict-learning>p{font-size:.9rem;line-height:1.6}.nb-dict-learning>.nb-dict-example{width:100%}
+.nb-saved-quiz-options{padding:0}
+@media(max-width:599px){
+ .nb-vocab-hero{padding:10px 13px;gap:5px;grid-template-columns:minmax(0,1fr) 46px}.nb-vocab-hero-art{width:46px;height:46px}.nb-vocab-hero-goal{padding:7px 10px;gap:4px}.nb-vocab-hero-goal small{font-size:.69rem}.nb-vocab-hero h2{margin:3px 0}.nb-vocab-hero-copy .nb-vocab-kicker{font-size:.62rem}
+ .nb-vocab-word-top{padding:13px 14px;gap:8px}.nb-daily-card-source .nb-dict-save{min-height:33px}
+}
+.nb-dict-recall>button.nb-text-link{align-self:flex-start;border:0;background:none;padding:0;color:var(--nb-primary);font:inherit;font-size:.85rem;font-weight:700;cursor:pointer}
+.nb-dict-recall progress{height:7px;border:0;border-radius:100px;background:var(--nb-surface-muted)}
+.nb-dict-recall progress::-webkit-progress-bar{border-radius:100px;background:var(--nb-surface-muted)}.nb-dict-recall progress::-webkit-progress-value{border-radius:100px;background:var(--nb-primary)}

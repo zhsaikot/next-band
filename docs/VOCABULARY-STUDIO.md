@@ -7,3 +7,5 @@
 - Today's word goal is five or the smaller available due queue. A due review is logged once; the existing estimated one-minute vocabulary activity is retained. The adaptive warm-up completes on reaching the goal or exhausting the due queue; no due vocabulary and no other due review means no warm-up assigned.
 - Word bank can search by English word, meaning, topic and collocation, filter by topic or due status, and open any card for study.
 - JSON export remains an archive, not a restore function; settings copy is explicit. Supabase is still not configured.
+
+> Superseded by [Vocabulary Studio 2.0](VOCABULARY-DICTIONARY-V2.md). Daily 5 now counts new study cards, not due reviews.

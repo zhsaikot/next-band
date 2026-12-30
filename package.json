@@ -2,7 +2,7 @@
   "name": "next-band",
   "private": true,
   "version": "0.1.0",
-  "description": "NextBand — Your Next IELTS Band Starts Here. Personal Bangladesh-focused IELTS Study Companion.",
+  "description": "NextBand \u2014 Your Next IELTS Band Starts Here. Personal Bangladesh-focused IELTS Study Companion.",
   "workspaces": [
     "packages/*",
     "apps/*"
@@ -12,7 +12,8 @@
     "build": "npm run build --workspace=@nextband/web",
     "typecheck": "tsc -b packages/domain packages/ui apps/web --noEmit || (npm run typecheck --workspace=@nextband/domain && npm run typecheck --workspace=@nextband/ui && npm run typecheck --workspace=@nextband/web)",
     "test": "vitest run",
-    "preview": "npm run preview --workspace=@nextband/web"
+    "preview": "npm run preview --workspace=@nextband/web",
+    "dictionary:prepare": "python scripts/prepare-dictionary.py"
   },
   "devDependencies": {
     "typescript": "^5.7.2",

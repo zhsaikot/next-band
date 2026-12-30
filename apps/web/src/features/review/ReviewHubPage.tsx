@@ -7,7 +7,7 @@ import { useAppStore } from '../../app/store.tsx';
 import { VocabularyStudio } from './VocabularyStudio.tsx';
 
 export const ReviewHubPage: React.FC = () => {
-  const { reviewItems, completeReviewItem, vocabCards, showBn } = useAppStore();
+  const { reviewItems, completeReviewItem, vocabCards, dailyVocabulary, showBn } = useAppStore();
   const [params, setParams] = useSearchParams();
   const tab = params.get('tab') === 'vocab' ? 'vocab' : 'mistakes';
   const setTab = (value: 'mistakes' | 'vocab') => {
@@ -17,6 +17,7 @@ export const ReviewHubPage: React.FC = () => {
 
   const dueMistakes = reviewItems.filter((item) => isDueToday(item));
   const dueVocab = vocabCards.filter((card) => isDueToday(card));
+  const newCount=dailyVocabulary.ids.length-dailyVocabulary.completedIds.length;
 
   const reveal = (id: string) => {
     setRevealedIds((prev) => (prev.includes(id) ? prev : [...prev, id]));
@@ -37,7 +38,7 @@ export const ReviewHubPage: React.FC = () => {
         onChange={setTab}
         options={[
           { value: 'mistakes', label: `Mistake Notebook (${dueMistakes.length} due)` },
-          { value: 'vocab', label: `Vocabulary (${dueVocab.length} due)` },
+          { value: 'vocab', label: newCount?`Vocabulary (${newCount} new)`:`Vocabulary (${dueVocab.length} due)` },
         ]}
       />
 

@@ -24,7 +24,7 @@ export const TodayPage: React.FC = () => {
   const {
     profile,
     attempts,
-    reviewItems, vocabCards,
+    reviewItems, vocabCards, dailyVocabulary,
     dailyLogs,
     studyMinutesToday,
     completedTaskIdsToday,
@@ -34,7 +34,8 @@ export const TodayPage: React.FC = () => {
 
   const dueMistakes = reviewItems.filter((item) => isDueToday(item)).length;
   const dueVocabCount = vocabCards.filter(card => isDueToday(card)).length;
-  const tasks=buildTrainingPlan({profile,attempts,seenSetIds,completedLessonIds,dueReviewCount:dueMistakes,dueVocabCount,completedTaskIdsToday,todayKey,writingDrafts,speakingCompletedIds,draftIds:Object.keys(readingDrafts)});
+  const newVocabCount=dailyVocabulary.ids.length-dailyVocabulary.completedIds.length;
+  const tasks=buildTrainingPlan({profile,attempts,seenSetIds,completedLessonIds,dueReviewCount:dueMistakes,dueVocabCount,newVocabCount,completedTaskIdsToday,todayKey,writingDrafts,speakingCompletedIds,draftIds:Object.keys(readingDrafts)});
   const days=daysUntilDhakaDate(profile.examDate);
   const baseline=firstAttempts(attempts);
 
@@ -112,7 +113,7 @@ export const TodayPage: React.FC = () => {
       </section>
       <section className="nb-ielts-quick-actions" aria-label="IELTS assessment and review">
         <Link to="/mock"><span className="nb-ielts-action-icon"><ClipboardCheck size={21}/></span><span><strong>IELTS mini mocks</strong><small>{freshMocks} fresh timed sets</small></span><ArrowRight size={16}/></Link>
-        <Link to="/review?tab=vocab"><span className="nb-ielts-action-icon"><BookOpen size={21}/></span><span><strong>Vocabulary Studio</strong><small>{dueVocabCount} words due</small></span><ArrowRight size={16}/></Link>
+        <Link to="/review?tab=vocab"><span className="nb-ielts-action-icon"><BookOpen size={21}/></span><span><strong>Vocabulary Studio</strong><small>{newVocabCount} new · {dueVocabCount} due</small></span><ArrowRight size={16}/></Link>
         <Link to="/review"><span className="nb-ielts-action-icon"><RotateCcw size={21}/></span><span><strong>Review mistakes</strong><small>{dueMistakes} due for review</small></span><ArrowRight size={16}/></Link>
       </section>
 

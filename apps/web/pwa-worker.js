@@ -42,6 +42,25 @@ self.addEventListener('fetch', event => {
     })());
     return;
   }
+  // Dictionary shards are fetched only on demand; keep at most 24 recent shards.
+  // The per-release cache is removed when a new worker activates.
+  if (/^dictionary\/(?:[a-z0-9]{2}|[a-z0-9]_|other)\.json$/.test(url.pathname.slice(scope.pathname.length))) {
+    event.respondWith((async () => {
+      const cache = await caches.open(cacheName);
+      const cached = await cache.match(request);
+      if (cached) return cached;
+      const response = await fetch(request);
+      if (response.ok && response.headers.get('content-type')?.includes('json')) {
+        try {
+          await cache.put(request, response.clone());
+          const shards = (await cache.keys()).filter(k => /^dictionary\/(?:[a-z0-9]{2}|[a-z0-9]_|other)\.json$/.test(new URL(k.url).pathname.slice(scope.pathname.length)));
+          for (const old of shards.slice(0, Math.max(0, shards.length - 24))) await cache.delete(old);
+        } catch { /* dictionary lookup still succeeds if storage is unavailable */ }
+      }
+      return response;
+    })());
+    return;
+  }
   if (!known.has(url.href)) return;
   event.respondWith((async () => {
     const cache = await caches.open(cacheName);

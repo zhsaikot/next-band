@@ -52,6 +52,14 @@ describe('adaptive training bank',()=>{
   expect(p.reduce((sum,t)=>sum+t.minutes,0)).toBeLessThanOrEqual(30);
   expect(p.some(t=>t.skill==='listening'&&t.kind==='practice')).toBe(true);
  });
+ it('keeps new word learning independent from due review completion',()=>{
+  const plan=buildTrainingPlan({...base,dueVocabCount:3,newVocabCount:5,completedTaskIdsToday:['task-review']});
+  expect(plan.find(t=>t.id==='task-vocabulary')?.completed).toBe(false);
+  expect(plan.find(t=>t.id==='task-review')?.completed).toBe(true);
+  const completed=buildTrainingPlan({...base,dueVocabCount:3,newVocabCount:0,completedTaskIdsToday:['task-vocabulary']});
+  expect(completed.find(t=>t.id==='task-vocabulary')?.completed).toBe(true);
+  expect(completed.find(t=>t.id==='task-review')?.completed).toBe(false);
+ });
  it('has enough expanded content across all four skills and no duplicated IDs',()=>{
   expect(TRAINING_LESSONS.length).toBe(20);expect(TRAINING_VOCAB.length).toBe(40);expect(TRAINING_WRITING_TASKS.length).toBe(17);expect(SPEAKING_SETS.length).toBe(12);
   for(const list of [TRAINING_LESSONS,TRAINING_VOCAB,TRAINING_WRITING_TASKS,SPEAKING_SETS])expect(new Set(list.map(x=>x.id)).size).toBe(list.length);

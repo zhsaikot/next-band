@@ -15,6 +15,7 @@ export function useVocabularyAudio(){
   const [error,setError]=useState('');
   const stop=useCallback(()=>{
     seq.current++;
+    if(typeof window.speechSynthesis!=='undefined')window.speechSynthesis.cancel();
     if(active.current){try{active.current.stop();}catch{/* already ended */}active.current.disconnect();active.current=null;}
     setPlaying(null);
   },[]);
@@ -50,6 +51,20 @@ export function useVocabularyAudio(){
       source.start(0,clip.start,Math.min(clip.duration,buffer.duration-clip.start));
     }catch{if(seq.current===request){setPlaying(null);setError('Could not play pronunciation. Try again when audio is available.');}}
   },[playing,stop]);
-  useEffect(()=>()=>{seq.current++;if(active.current){try{active.current.stop();}catch{/* already ended */}active.current.disconnect();active.current=null;}if(context.current){context.current.close().catch(()=>{});context.current=null;}sources.current.clear();},[]);
-  return {play,playing,error,stop};
+  const playText=useCallback((id:string,text:string)=>{
+    if(playing===id){stop();return;}
+    stop();setError('');
+    const request=seq.current;
+    const synth=window.speechSynthesis;
+    if(!synth||typeof SpeechSynthesisUtterance==='undefined'){setError('Device pronunciation is unavailable.');return;}
+    const voices=synth.getVoices().filter(v=>v.localService&&v.lang.toLowerCase().startsWith('en'));
+    const voice=voices.find(v=>v.lang.toLowerCase()==='en-gb')??voices[0];
+    if(!voice){setError('No local English voice is available on this device. Try a device with English speech enabled.');return;}
+    const u=new SpeechSynthesisUtterance(text);u.voice=voice;u.lang=voice.lang;u.rate=.9;
+    u.onend=()=>{if(seq.current===request)setPlaying(null);};
+    u.onerror=()=>{if(seq.current===request){setPlaying(null);setError('Device pronunciation is unavailable.');}};
+    try{setPlaying(id);synth.speak(u);}catch{setPlaying(null);setError('Device pronunciation is unavailable.');}
+  },[playing,stop]);
+  useEffect(()=>{window.speechSynthesis?.getVoices();return ()=>{if(typeof window.speechSynthesis!=='undefined')window.speechSynthesis.cancel();seq.current++;if(active.current){try{active.current.stop();}catch{/* already ended */}active.current.disconnect();active.current=null;}if(context.current){context.current.close().catch(()=>{});context.current=null;}sources.current.clear();};},[]);
+  return {play,playText,playing,error,stop};
 }

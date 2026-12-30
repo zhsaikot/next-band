@@ -3,6 +3,7 @@ import { ArrowRight, CheckCircle2, Info, ShieldCheck } from 'lucide-react';
 import { isDueToday } from '@nextband/domain';
 import { Badge, Button, Card } from '@nextband/ui';
 import { ASSETS_3D } from '../../assets/3d/index.ts';
+import { VOCAB_CATALOG } from '../../app/vocabulary.ts';
 import { useAppStore } from '../../app/store.tsx';
 
 interface CoachMessage {
@@ -13,7 +14,7 @@ interface CoachMessage {
 }
 
 export const AICoachPage: React.FC = () => {
-  const { reviewItems, vocabCards, showBn, profile } = useAppStore();
+  const { reviewItems, vocabCards, dailyVocabulary, showBn, profile } = useAppStore();
   const dueMistakes = reviewItems.filter((r) => isDueToday(r));
   const dueVocab = vocabCards.filter((v) => isDueToday(v));
 
@@ -69,7 +70,7 @@ export const AICoachPage: React.FC = () => {
   };
 
   const handleVocabTip = () => {
-    const card = dueVocab[0] ?? vocabCards[0];
+    const card = dueVocab[0] ?? VOCAB_CATALOG.find(c=>dailyVocabulary.ids.includes(c.id)&&!dailyVocabulary.completedIds.includes(c.id)) ?? vocabCards[0];
     if (!card) return;
     pushPair(
       'Teach me one due vocabulary word',

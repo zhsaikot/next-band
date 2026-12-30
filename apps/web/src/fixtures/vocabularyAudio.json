@@ -438,5 +438,1226 @@
       "start": 20.54803,
       "duration": 2.27048
     }
+  },
+  "vocab-increase": {
+    "file": "uk-daily-01.mp3",
+    "word": {
+      "start": 0.0,
+      "duration": 1.27202
+    },
+    "example": {
+      "start": 1.602,
+      "duration": 2.76971
+    }
+  },
+  "vocab-decrease": {
+    "file": "uk-daily-01.mp3",
+    "word": {
+      "start": 4.70168,
+      "duration": 1.31846
+    },
+    "example": {
+      "start": 6.35011,
+      "duration": 2.68844
+    }
+  },
+  "vocab-improve": {
+    "file": "uk-daily-01.mp3",
+    "word": {
+      "start": 9.36853,
+      "duration": 1.15592
+    },
+    "example": {
+      "start": 10.85442,
+      "duration": 2.68844
+    }
+  },
+  "vocab-reduce": {
+    "file": "uk-daily-01.mp3",
+    "word": {
+      "start": 13.87283,
+      "duration": 1.1327
+    },
+    "example": {
+      "start": 15.33551,
+      "duration": 2.81615
+    }
+  },
+  "vocab-require": {
+    "file": "uk-daily-01.mp3",
+    "word": {
+      "start": 18.48163,
+      "duration": 1.16753
+    },
+    "example": {
+      "start": 19.97914,
+      "duration": 2.74649
+    }
+  },
+  "vocab-achieve": {
+    "file": "uk-daily-01.mp3",
+    "word": {
+      "start": 23.0556,
+      "duration": 1.06304
+    },
+    "example": {
+      "start": 24.44862,
+      "duration": 2.86259
+    }
+  },
+  "vocab-challenge": {
+    "file": "uk-daily-01.mp3",
+    "word": {
+      "start": 27.64118,
+      "duration": 1.02821
+    },
+    "example": {
+      "start": 28.99937,
+      "duration": 2.70005
+    }
+  },
+  "vocab-solution": {
+    "file": "uk-daily-01.mp3",
+    "word": {
+      "start": 32.02939,
+      "duration": 1.23719
+    },
+    "example": {
+      "start": 33.59655,
+      "duration": 3.07156
+    }
+  },
+  "vocab-opportunity": {
+    "file": "uk-daily-01.mp3",
+    "word": {
+      "start": 36.9981,
+      "duration": 1.37651
+    },
+    "example": {
+      "start": 38.70458,
+      "duration": 3.24571
+    }
+  },
+  "vocab-support": {
+    "file": "uk-daily-01.mp3",
+    "word": {
+      "start": 42.28027,
+      "duration": 1.07465
+    },
+    "example": {
+      "start": 43.6849,
+      "duration": 2.43302
+    }
+  },
+  "vocab-essential": {
+    "file": "uk-daily-01.mp3",
+    "word": {
+      "start": 46.44789,
+      "duration": 1.22558
+    },
+    "example": {
+      "start": 48.00345,
+      "duration": 2.57234
+    }
+  },
+  "vocab-available": {
+    "file": "uk-daily-01.mp3",
+    "word": {
+      "start": 50.90576,
+      "duration": 1.30685
+    },
+    "example": {
+      "start": 52.54259,
+      "duration": 2.32853
+    }
+  },
+  "vocab-affordable": {
+    "file": "uk-daily-02.mp3",
+    "word": {
+      "start": 0.0,
+      "duration": 1.34168
+    },
+    "example": {
+      "start": 1.67166,
+      "duration": 2.94385
+    }
+  },
+  "vocab-appropriate": {
+    "file": "uk-daily-02.mp3",
+    "word": {
+      "start": 4.94549,
+      "duration": 1.39973
+    },
+    "example": {
+      "start": 6.67519,
+      "duration": 3.12961
+    }
+  },
+  "vocab-effective": {
+    "file": "uk-daily-02.mp3",
+    "word": {
+      "start": 10.13478,
+      "duration": 1.17914
+    },
+    "example": {
+      "start": 11.6439,
+      "duration": 3.38503
+    }
+  },
+  "vocab-compare": {
+    "file": "uk-daily-02.mp3",
+    "word": {
+      "start": 15.35891,
+      "duration": 1.17914
+    },
+    "example": {
+      "start": 16.86803,
+      "duration": 3.21088
+    }
+  },
+  "vocab-describe": {
+    "file": "uk-daily-02.mp3",
+    "word": {
+      "start": 20.40889,
+      "duration": 1.26041
+    },
+    "example": {
+      "start": 21.99927,
+      "duration": 3.10639
+    }
+  },
+  "vocab-explain": {
+    "file": "uk-daily-02.mp3",
+    "word": {
+      "start": 25.43565,
+      "duration": 1.2488
+    },
+    "example": {
+      "start": 27.01442,
+      "duration": 2.51429
+    }
+  },
+  "vocab-identify": {
+    "file": "uk-daily-02.mp3",
+    "word": {
+      "start": 29.85868,
+      "duration": 1.29524
+    },
+    "example": {
+      "start": 31.4839,
+      "duration": 2.96707
+    }
+  },
+  "vocab-suggest": {
+    "file": "uk-daily-02.mp3",
+    "word": {
+      "start": 34.78095,
+      "duration": 1.03982
+    },
+    "example": {
+      "start": 36.15075,
+      "duration": 2.72327
+    }
+  },
+  "vocab-demand": {
+    "file": "uk-daily-02.mp3",
+    "word": {
+      "start": 39.20399,
+      "duration": 1.09787
+    },
+    "example": {
+      "start": 40.63184,
+      "duration": 2.45624
+    }
+  },
+  "vocab-supply": {
+    "file": "uk-daily-02.mp3",
+    "word": {
+      "start": 43.41805,
+      "duration": 1.07465
+    },
+    "example": {
+      "start": 44.82268,
+      "duration": 2.92063
+    }
+  },
+  "vocab-income": {
+    "file": "uk-daily-02.mp3",
+    "word": {
+      "start": 48.07329,
+      "duration": 1.0166
+    },
+    "example": {
+      "start": 49.41986,
+      "duration": 2.79293
+    }
+  },
+  "vocab-expense": {
+    "file": "uk-daily-02.mp3",
+    "word": {
+      "start": 52.54277,
+      "duration": 1.20236
+    },
+    "example": {
+      "start": 54.0751,
+      "duration": 2.82776
+    }
+  },
+  "vocab-resource": {
+    "file": "uk-daily-03.mp3",
+    "word": {
+      "start": 0.0,
+      "duration": 1.12109
+    },
+    "example": {
+      "start": 1.45107,
+      "duration": 2.72327
+    }
+  },
+  "vocab-develop": {
+    "file": "uk-daily-03.mp3",
+    "word": {
+      "start": 4.50431,
+      "duration": 1.10948
+    },
+    "example": {
+      "start": 5.94376,
+      "duration": 3.12961
+    }
+  },
+  "vocab-encourage": {
+    "file": "uk-daily-03.mp3",
+    "word": {
+      "start": 9.40336,
+      "duration": 1.22558
+    },
+    "example": {
+      "start": 10.95891,
+      "duration": 2.95546
+    }
+  },
+  "vocab-provide": {
+    "file": "uk-daily-03.mp3",
+    "word": {
+      "start": 14.24435,
+      "duration": 1.14431
+    },
+    "example": {
+      "start": 15.71864,
+      "duration": 3.0019
+    }
+  },
+  "vocab-protect": {
+    "file": "uk-daily-03.mp3",
+    "word": {
+      "start": 19.05052,
+      "duration": 1.12109
+    },
+    "example": {
+      "start": 20.50159,
+      "duration": 2.66522
+    }
+  },
+  "vocab-prevent": {
+    "file": "uk-daily-03.mp3",
+    "word": {
+      "start": 23.49678,
+      "duration": 1.09787
+    },
+    "example": {
+      "start": 24.92463,
+      "duration": 2.82776
+    }
+  },
+  "vocab-frequent": {
+    "file": "uk-daily-03.mp3",
+    "word": {
+      "start": 28.08236,
+      "duration": 1.15592
+    },
+    "example": {
+      "start": 29.56825,
+      "duration": 3.24571
+    }
+  },
+  "vocab-gradual": {
+    "file": "uk-daily-03.mp3",
+    "word": {
+      "start": 33.14395,
+      "duration": 1.14431
+    },
+    "example": {
+      "start": 34.61823,
+      "duration": 2.54912
+    }
+  },
+  "vocab-steady": {
+    "file": "uk-daily-03.mp3",
+    "word": {
+      "start": 37.49732,
+      "duration": 1.09787
+    },
+    "example": {
+      "start": 38.92517,
+      "duration": 3.54757
+    }
+  },
+  "vocab-rapid": {
+    "file": "uk-daily-03.mp3",
+    "word": {
+      "start": 42.80272,
+      "duration": 1.09787
+    },
+    "example": {
+      "start": 44.23057,
+      "duration": 3.08317
+    }
+  },
+  "vocab-considerable": {
+    "file": "uk-daily-03.mp3",
+    "word": {
+      "start": 47.64372,
+      "duration": 1.41134
+    },
+    "example": {
+      "start": 49.38503,
+      "duration": 3.02512
+    }
+  },
+  "vocab-urban": {
+    "file": "uk-daily-03.mp3",
+    "word": {
+      "start": 52.74014,
+      "duration": 1.03982
+    },
+    "example": {
+      "start": 54.10993,
+      "duration": 3.50113
+    }
+  },
+  "vocab-rural": {
+    "file": "uk-daily-04.mp3",
+    "word": {
+      "start": 0.0,
+      "duration": 1.00499
+    },
+    "example": {
+      "start": 1.33497,
+      "duration": 3.61723
+    }
+  },
+  "vocab-population": {
+    "file": "uk-daily-04.mp3",
+    "word": {
+      "start": 5.28218,
+      "duration": 1.42295
+    },
+    "example": {
+      "start": 7.0351,
+      "duration": 2.51429
+    }
+  },
+  "vocab-infrastructure": {
+    "file": "uk-daily-04.mp3",
+    "word": {
+      "start": 9.87937,
+      "duration": 1.58549
+    },
+    "example": {
+      "start": 11.79483,
+      "duration": 3.60562
+    }
+  },
+  "vocab-congestion": {
+    "file": "uk-daily-04.mp3",
+    "word": {
+      "start": 15.73043,
+      "duration": 1.35329
+    },
+    "example": {
+      "start": 17.4137,
+      "duration": 2.78132
+    }
+  },
+  "vocab-consume": {
+    "file": "uk-daily-04.mp3",
+    "word": {
+      "start": 20.52499,
+      "duration": 1.20236
+    },
+    "example": {
+      "start": 22.05732,
+      "duration": 3.28054
+    }
+  },
+  "vocab-conserve": {
+    "file": "uk-daily-04.mp3",
+    "word": {
+      "start": 25.66785,
+      "duration": 1.21397
+    },
+    "example": {
+      "start": 27.21179,
+      "duration": 2.90902
+    }
+  },
+  "vocab-pollution": {
+    "file": "uk-daily-04.mp3",
+    "word": {
+      "start": 30.45079,
+      "duration": 1.26041
+    },
+    "example": {
+      "start": 32.04118,
+      "duration": 2.99029
+    }
+  },
+  "vocab-renewable": {
+    "file": "uk-daily-04.mp3",
+    "word": {
+      "start": 35.36145,
+      "duration": 1.30685
+    },
+    "example": {
+      "start": 36.99828,
+      "duration": 2.95546
+    }
+  },
+  "vocab-habitat": {
+    "file": "uk-daily-04.mp3",
+    "word": {
+      "start": 40.28372,
+      "duration": 1.15592
+    },
+    "example": {
+      "start": 41.76961,
+      "duration": 3.18766
+    }
+  },
+  "vocab-literacy": {
+    "file": "uk-daily-04.mp3",
+    "word": {
+      "start": 45.28726,
+      "duration": 1.26041
+    },
+    "example": {
+      "start": 46.87764,
+      "duration": 3.29215
+    }
+  },
+  "vocab-curriculum": {
+    "file": "uk-daily-04.mp3",
+    "word": {
+      "start": 50.49977,
+      "duration": 1.38812
+    },
+    "example": {
+      "start": 52.21787,
+      "duration": 3.54757
+    }
+  },
+  "vocab-qualification": {
+    "file": "uk-daily-04.mp3",
+    "word": {
+      "start": 56.09542,
+      "duration": 1.39973
+    },
+    "example": {
+      "start": 57.82512,
+      "duration": 3.02512
+    }
+  },
+  "vocab-competence": {
+    "file": "uk-daily-05.mp3",
+    "word": {
+      "start": 0.0,
+      "duration": 1.22558
+    },
+    "example": {
+      "start": 1.55556,
+      "duration": 2.51429
+    }
+  },
+  "vocab-feedback": {
+    "file": "uk-daily-05.mp3",
+    "word": {
+      "start": 4.39982,
+      "duration": 1.20236
+    },
+    "example": {
+      "start": 5.93215,
+      "duration": 2.61878
+    }
+  },
+  "vocab-employment": {
+    "file": "uk-daily-05.mp3",
+    "word": {
+      "start": 8.88091,
+      "duration": 1.26041
+    },
+    "example": {
+      "start": 10.47129,
+      "duration": 3.21088
+    }
+  },
+  "vocab-productivity": {
+    "file": "uk-daily-05.mp3",
+    "word": {
+      "start": 14.01215,
+      "duration": 1.45778
+    },
+    "example": {
+      "start": 15.79991,
+      "duration": 2.65361
+    }
+  },
+  "vocab-investment": {
+    "file": "uk-daily-05.mp3",
+    "word": {
+      "start": 18.78349,
+      "duration": 1.34168
+    },
+    "example": {
+      "start": 20.45515,
+      "duration": 3.71011
+    }
+  },
+  "vocab-expenditure": {
+    "file": "uk-daily-05.mp3",
+    "word": {
+      "start": 24.49524,
+      "duration": 1.56227
+    },
+    "example": {
+      "start": 26.38748,
+      "duration": 2.65361
+    }
+  },
+  "vocab-revenue": {
+    "file": "uk-daily-05.mp3",
+    "word": {
+      "start": 29.37107,
+      "duration": 1.12109
+    },
+    "example": {
+      "start": 30.82213,
+      "duration": 3.01351
+    }
+  },
+  "vocab-innovation": {
+    "file": "uk-daily-05.mp3",
+    "word": {
+      "start": 34.16562,
+      "duration": 1.33007
+    },
+    "example": {
+      "start": 35.82567,
+      "duration": 2.74649
+    }
+  },
+  "vocab-automate": {
+    "file": "uk-daily-05.mp3",
+    "word": {
+      "start": 38.90213,
+      "duration": 1.2488
+    },
+    "example": {
+      "start": 40.48091,
+      "duration": 2.74649
+    }
+  },
+  "vocab-digital": {
+    "file": "uk-daily-05.mp3",
+    "word": {
+      "start": 43.55737,
+      "duration": 1.16753
+    },
+    "example": {
+      "start": 45.05488,
+      "duration": 3.38503
+    }
+  },
+  "vocab-privacy": {
+    "file": "uk-daily-05.mp3",
+    "word": {
+      "start": 48.76989,
+      "duration": 1.16753
+    },
+    "example": {
+      "start": 50.26739,
+      "duration": 2.71166
+    }
+  },
+  "vocab-security": {
+    "file": "uk-daily-05.mp3",
+    "word": {
+      "start": 53.30902,
+      "duration": 1.3649
+    },
+    "example": {
+      "start": 55.0039,
+      "duration": 3.55918
+    }
+  },
+  "vocab-nutrition": {
+    "file": "uk-daily-06.mp3",
+    "word": {
+      "start": 0.0,
+      "duration": 1.21397
+    },
+    "example": {
+      "start": 1.54395,
+      "duration": 2.83937
+    }
+  },
+  "vocab-physical": {
+    "file": "uk-daily-06.mp3",
+    "word": {
+      "start": 4.71329,
+      "duration": 1.12109
+    },
+    "example": {
+      "start": 6.16435,
+      "duration": 2.86259
+    }
+  },
+  "vocab-mental": {
+    "file": "uk-daily-06.mp3",
+    "word": {
+      "start": 9.35692,
+      "duration": 1.07465
+    },
+    "example": {
+      "start": 10.76154,
+      "duration": 2.49107
+    }
+  },
+  "vocab-treatment": {
+    "file": "uk-daily-06.mp3",
+    "word": {
+      "start": 13.58259,
+      "duration": 1.14431
+    },
+    "example": {
+      "start": 15.05687,
+      "duration": 2.83937
+    }
+  },
+  "vocab-prevention": {
+    "file": "uk-daily-06.mp3",
+    "word": {
+      "start": 18.22621,
+      "duration": 1.26041
+    },
+    "example": {
+      "start": 19.8166,
+      "duration": 3.37342
+    }
+  },
+  "vocab-equity": {
+    "file": "uk-daily-06.mp3",
+    "word": {
+      "start": 23.52,
+      "duration": 1.03982
+    },
+    "example": {
+      "start": 24.8898,
+      "duration": 2.58395
+    }
+  },
+  "vocab-inequality": {
+    "file": "uk-daily-06.mp3",
+    "word": {
+      "start": 27.80372,
+      "duration": 1.51583
+    },
+    "example": {
+      "start": 29.64952,
+      "duration": 3.18766
+    }
+  },
+  "vocab-integration": {
+    "file": "uk-daily-06.mp3",
+    "word": {
+      "start": 33.16717,
+      "duration": 1.34168
+    },
+    "example": {
+      "start": 34.83882,
+      "duration": 2.71166
+    }
+  },
+  "vocab-migration": {
+    "file": "uk-daily-06.mp3",
+    "word": {
+      "start": 37.88045,
+      "duration": 1.34168
+    },
+    "example": {
+      "start": 39.55211,
+      "duration": 3.15283
+    }
+  },
+  "vocab-demographic": {
+    "file": "uk-daily-06.mp3",
+    "word": {
+      "start": 43.03492,
+      "duration": 1.22558
+    },
+    "example": {
+      "start": 44.59048,
+      "duration": 2.92063
+    }
+  },
+  "vocab-evaluate": {
+    "file": "uk-daily-06.mp3",
+    "word": {
+      "start": 47.84109,
+      "duration": 1.33007
+    },
+    "example": {
+      "start": 49.50113,
+      "duration": 2.96707
+    }
+  },
+  "vocab-analyse": {
+    "file": "uk-daily-06.mp3",
+    "word": {
+      "start": 52.79819,
+      "duration": 1.20236
+    },
+    "example": {
+      "start": 54.33052,
+      "duration": 2.81615
+    }
+  },
+  "vocab-interpret": {
+    "file": "uk-daily-07.mp3",
+    "word": {
+      "start": 0.0,
+      "duration": 1.23719
+    },
+    "example": {
+      "start": 1.56717,
+      "duration": 3.44308
+    }
+  },
+  "vocab-evidence": {
+    "file": "uk-daily-07.mp3",
+    "word": {
+      "start": 5.34023,
+      "duration": 1.08626
+    },
+    "example": {
+      "start": 6.75646,
+      "duration": 3.21088
+    }
+  },
+  "vocab-methodology": {
+    "file": "uk-daily-07.mp3",
+    "word": {
+      "start": 10.29732,
+      "duration": 1.43456
+    },
+    "example": {
+      "start": 12.06186,
+      "duration": 3.41986
+    }
+  },
+  "vocab-correlation": {
+    "file": "uk-daily-07.mp3",
+    "word": {
+      "start": 15.8117,
+      "duration": 1.31846
+    },
+    "example": {
+      "start": 17.46014,
+      "duration": 3.89587
+    }
+  },
+  "vocab-causation": {
+    "file": "uk-daily-07.mp3",
+    "word": {
+      "start": 21.68599,
+      "duration": 1.27202
+    },
+    "example": {
+      "start": 23.28798,
+      "duration": 3.16444
+    }
+  },
+  "vocab-hypothesis": {
+    "file": "uk-daily-07.mp3",
+    "word": {
+      "start": 26.7824,
+      "duration": 1.46939
+    },
+    "example": {
+      "start": 28.58177,
+      "duration": 3.75655
+    }
+  },
+  "vocab-valid": {
+    "file": "uk-daily-07.mp3",
+    "word": {
+      "start": 32.6683,
+      "duration": 1.07465
+    },
+    "example": {
+      "start": 34.07293,
+      "duration": 3.44308
+    }
+  },
+  "vocab-explicit": {
+    "file": "uk-daily-07.mp3",
+    "word": {
+      "start": 37.84599,
+      "duration": 1.38812
+    },
+    "example": {
+      "start": 39.56408,
+      "duration": 3.3502
+    }
+  },
+  "vocab-implement": {
+    "file": "uk-daily-07.mp3",
+    "word": {
+      "start": 43.24426,
+      "duration": 1.22558
+    },
+    "example": {
+      "start": 44.79982,
+      "duration": 3.32698
+    }
+  },
+  "vocab-regulate": {
+    "file": "uk-daily-07.mp3",
+    "word": {
+      "start": 48.45678,
+      "duration": 1.23719
+    },
+    "example": {
+      "start": 50.02395,
+      "duration": 2.78132
+    }
+  },
+  "vocab-facilitate": {
+    "file": "uk-daily-07.mp3",
+    "word": {
+      "start": 53.13524,
+      "duration": 1.34168
+    },
+    "example": {
+      "start": 54.80689,
+      "duration": 3.44308
+    }
+  },
+  "vocab-mitigate": {
+    "file": "uk-daily-07.mp3",
+    "word": {
+      "start": 58.57995,
+      "duration": 1.19075
+    },
+    "example": {
+      "start": 60.10068,
+      "duration": 3.33859
+    }
+  },
+  "vocab-resilience": {
+    "file": "uk-daily-08.mp3",
+    "word": {
+      "start": 0.0,
+      "duration": 1.33007
+    },
+    "example": {
+      "start": 1.66005,
+      "duration": 3.53596
+    }
+  },
+  "vocab-vulnerable": {
+    "file": "uk-daily-08.mp3",
+    "word": {
+      "start": 5.52599,
+      "duration": 1.28363
+    },
+    "example": {
+      "start": 7.13959,
+      "duration": 2.73488
+    }
+  },
+  "vocab-scarcity": {
+    "file": "uk-daily-08.mp3",
+    "word": {
+      "start": 10.20444,
+      "duration": 1.2488
+    },
+    "example": {
+      "start": 11.78322,
+      "duration": 3.4663
+    }
+  },
+  "vocab-deplete": {
+    "file": "uk-daily-08.mp3",
+    "word": {
+      "start": 15.5795,
+      "duration": 1.12109
+    },
+    "example": {
+      "start": 17.03057,
+      "duration": 2.82776
+    }
+  },
+  "vocab-biodiversity": {
+    "file": "uk-daily-08.mp3",
+    "word": {
+      "start": 20.1883,
+      "duration": 1.63193
+    },
+    "example": {
+      "start": 22.1502,
+      "duration": 3.22249
+    }
+  },
+  "vocab-ecosystem": {
+    "file": "uk-daily-08.mp3",
+    "word": {
+      "start": 25.70268,
+      "duration": 1.55066
+    },
+    "example": {
+      "start": 27.58331,
+      "duration": 3.118
+    }
+  },
+  "vocab-emission": {
+    "file": "uk-daily-08.mp3",
+    "word": {
+      "start": 31.03129,
+      "duration": 1.07465
+    },
+    "example": {
+      "start": 32.43592,
+      "duration": 2.93224
+    }
+  },
+  "vocab-derive": {
+    "file": "uk-daily-08.mp3",
+    "word": {
+      "start": 35.69814,
+      "duration": 1.1327
+    },
+    "example": {
+      "start": 37.16082,
+      "duration": 3.05995
+    }
+  },
+  "vocab-establish": {
+    "file": "uk-daily-08.mp3",
+    "word": {
+      "start": 40.55075,
+      "duration": 1.23719
+    },
+    "example": {
+      "start": 42.11791,
+      "duration": 3.2341
+    }
+  },
+  "vocab-consolidate": {
+    "file": "uk-daily-08.mp3",
+    "word": {
+      "start": 45.682,
+      "duration": 1.45778
+    },
+    "example": {
+      "start": 47.46975,
+      "duration": 3.19927
+    }
+  },
+  "vocab-optimise": {
+    "file": "uk-daily-08.mp3",
+    "word": {
+      "start": 50.999,
+      "duration": 1.29524
+    },
+    "example": {
+      "start": 52.62422,
+      "duration": 2.82776
+    }
+  },
+  "vocab-feasible": {
+    "file": "uk-daily-08.mp3",
+    "word": {
+      "start": 55.78195,
+      "duration": 1.17914
+    },
+    "example": {
+      "start": 57.29107,
+      "duration": 2.8742
+    }
+  },
+  "vocab-incentive": {
+    "file": "uk-daily-09.mp3",
+    "word": {
+      "start": 0.0,
+      "duration": 1.27202
+    },
+    "example": {
+      "start": 1.602,
+      "duration": 3.09478
+    }
+  },
+  "vocab-disparity": {
+    "file": "uk-daily-09.mp3",
+    "word": {
+      "start": 5.02676,
+      "duration": 1.38812
+    },
+    "example": {
+      "start": 6.74485,
+      "duration": 3.5824
+    }
+  },
+  "vocab-welfare": {
+    "file": "uk-daily-09.mp3",
+    "word": {
+      "start": 10.65723,
+      "duration": 0.99338
+    },
+    "example": {
+      "start": 11.98059,
+      "duration": 3.10639
+    }
+  },
+  "vocab-accountability": {
+    "file": "uk-daily-09.mp3",
+    "word": {
+      "start": 15.41696,
+      "duration": 1.57388
+    },
+    "example": {
+      "start": 17.32082,
+      "duration": 3.38503
+    }
+  },
+  "vocab-transparency": {
+    "file": "uk-daily-09.mp3",
+    "word": {
+      "start": 21.03583,
+      "duration": 1.60871
+    },
+    "example": {
+      "start": 22.97451,
+      "duration": 2.97868
+    }
+  },
+  "vocab-ambiguous": {
+    "file": "uk-daily-09.mp3",
+    "word": {
+      "start": 26.28317,
+      "duration": 1.31846
+    },
+    "example": {
+      "start": 27.93161,
+      "duration": 3.18766
+    }
+  },
+  "vocab-coherent": {
+    "file": "uk-daily-09.mp3",
+    "word": {
+      "start": 31.44925,
+      "duration": 1.3649
+    },
+    "example": {
+      "start": 33.14413,
+      "duration": 3.22249
+    }
+  },
+  "vocab-concise": {
+    "file": "uk-daily-09.mp3",
+    "word": {
+      "start": 36.6966,
+      "duration": 1.17914
+    },
+    "example": {
+      "start": 38.20571,
+      "duration": 2.90902
+    }
+  },
+  "vocab-contradict": {
+    "file": "uk-daily-09.mp3",
+    "word": {
+      "start": 41.44472,
+      "duration": 1.22558
+    },
+    "example": {
+      "start": 43.00027,
+      "duration": 3.25732
+    }
+  },
+  "vocab-justify": {
+    "file": "uk-daily-09.mp3",
+    "word": {
+      "start": 46.58757,
+      "duration": 1.34168
+    },
+    "example": {
+      "start": 48.25923,
+      "duration": 3.08317
+    }
+  },
+  "vocab-comprehensive": {
+    "file": "uk-daily-09.mp3",
+    "word": {
+      "start": 51.67238,
+      "duration": 1.49261
+    },
+    "example": {
+      "start": 53.49497,
+      "duration": 3.48952
+    }
+  },
+  "vocab-empirical": {
+    "file": "uk-daily-09.mp3",
+    "word": {
+      "start": 57.31447,
+      "duration": 1.27202
+    },
+    "example": {
+      "start": 58.91646,
+      "duration": 3.45469
+    }
+  },
+  "vocab-systematic": {
+    "file": "uk-daily-10.mp3",
+    "word": {
+      "start": 0.0,
+      "duration": 1.41134
+    },
+    "example": {
+      "start": 1.74132,
+      "duration": 3.71011
+    }
+  },
+  "vocab-prevalent": {
+    "file": "uk-daily-10.mp3",
+    "word": {
+      "start": 5.78141,
+      "duration": 1.1327
+    },
+    "example": {
+      "start": 7.24408,
+      "duration": 3.0019
+    }
+  },
+  "vocab-inevitable": {
+    "file": "uk-daily-10.mp3",
+    "word": {
+      "start": 10.57596,
+      "duration": 1.21397
+    },
+    "example": {
+      "start": 12.11991,
+      "duration": 3.51274
+    }
   }
 }

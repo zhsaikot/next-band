@@ -1,0 +1,24 @@
+# Vocabulary Studio 2.0
+## Independent learning systems
+- The Dictionary is a broad reference, not the daily study queue. Pinned Open English WordNet 2026 supplies English definitions, sense-specific synonyms, antonyms, source IPA and examples where present. Ankur/Ridmik supplies separate word-level Bangla glosses. These translations are not automatically linked to senses and may include older spellings. Missing data is explicitly shown; no guessed translations, examples, IPA, or claims of Oxford content.
+- The generated dictionary has 132,391 searchable records with definitions or Bangla glosses (127,365 English definitions, 13,505 Bangla glosses; overlapping counts), plus 3,712 search references for source-listed inflections. Case variants are labelled. Relevant original NextBand study meanings are shown separately, not blended into another source's senses. This is a broad English lexical reference, not a claim of every English word or complete Bangla coverage.
+- All 40 existing stable learning IDs and reviewed/scheduled records are retained; 111 original bilingual study cards expand the curated pool to 151 (30 complete five-word study days + one remaining card for a fresh learner). Definitions, usage examples, Bangla sentence translations and collocations are original study content. Explicit GB source IPA is used for new cards only when unambiguous; no invented phonetics. 302 AI-synthesised UK voice clips in 18 sprites, including contextual phrases for stress-sensitive “increase/decrease”. No recordings from Oxford or IELTS. Some device English voices are also available for broad dictionary entries; labels distinguish device speech and bundled audio. Speech availability varies by device.
+- Daily 5 counts newly studied words only. The five assigned IDs and completed IDs stay fixed within the Asia/Dhaka calendar day. Each completed new card enters spaced repetition tomorrow (24 hours after learning); missed unlearned cards remain eligible. Due reviews and quick quizzes are separate and never increment the new-word goal or invent band scores. The pool's exhaustion is explicit rather than recycling known words as new.
+- Legacy default placeholder dates (all 40 initially due at year 2000) are removed for cards never studied, not interpreted as real completed learning; real deadlines, reviews, independent unknown legacy IDs, results and drafts are preserved. Old cards remain accessible from the study bank.
+- Saved words are capped at 500 per local learner, with compact snapshots of selected entries for offline use, collection names, search, multiple-choice quizzes when distinct saved definitions are available, and flashcard recall otherwise. Looking up or bookmarking a word does not schedule it. Saved quiz results are practice feedback; no fabricated mastery.
+- Daily 5 has independent adaptive-plan task activity; existing review history stays intact. Learner storage remains local, account-specific (no production auth, no Supabase, no cloud sync). The storage write path now preserves state on a failed write and reads latest same-account data before mutation; tabs receive storage events. Export is still archive-only, not a restore mechanism.
+
+## Reproducible static data build
+From repository root, with Python 3, Git and Node.js installed:
+```sh
+npm ci
+python -m pip install PyYAML==6.0.3
+npm run dictionary:prepare
+npm test
+npm run build
+```
+GitHub Actions executes dictionary preparation before test/build. Source repositories are fetched at immutable commit IDs, verified clean, parsed into 690 prefix shards. The generated files and source checkouts are ignored by Git, so developers don't accidentally commit the full source dataset. For offline rebuilds, pass `--source-dir <verified checkouts>` to the Python script. Build fails clearly when dictionary data is missing. Generation never calls a runtime API or uses learner data.
+- English sources: https://github.com/globalwordnet/english-wordnet/tree/31eff7383c1e4e23e795047ee6ffa5299cc21155 — CC BY 4.0 / Princeton WordNet license.
+- Bangla source: https://github.com/rafi-kamal/Bangla-Dictionary/tree/fcff400f2c18d4ef28cf0b9972a0b6b50eb3dde7 — GPL v2 data; original source words and credits/license copied alongside generated data. The records only contain the source word-level glosses.
+- Runtime uses one relevant shard per prefix; page-size results avoid rendering all matches. Only the manifest is precached. Up to 24 visited shards can remain available offline after service worker installation; saved snapshots and bundled study audio work offline. Uncached broad lookups need internet and show explicit unavailability. Cache is scoped to NextBand and a release-specific worker.
+- Further growth: expand original, reviewed beginner-to-advanced IELTS lesson pool over time. Do not auto-schedule 132k unreviewed reference words or promise a year's fresh lessons until at least 1,825 qualifying entries exist.

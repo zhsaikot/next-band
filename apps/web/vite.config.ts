@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defineConfig, type Plugin } from 'vite';
@@ -15,6 +15,7 @@ function nextBandPwa(): Plugin {
     enforce: 'post',
     generateBundle(_options, bundle) {
       const publicDir = join(root, 'public');
+      if(!existsSync(join(publicDir,'dictionary/manifest.json')))throw Error('Dictionary assets missing. Run python -m pip install PyYAML==6.0.3 and npm run dictionary:prepare before building.');
       const publicFiles: string[] = [];
       function walk(dir: string) {
         for (const entry of readdirSync(dir, { withFileTypes: true })) {
@@ -25,7 +26,7 @@ function nextBandPwa(): Plugin {
       }
       walk(publicDir);
       const files = [...new Set(['index.html', ...Object.keys(bundle), ...publicFiles])]
-        .filter(file => !file.endsWith('.map') && !file.endsWith('.txt'))
+        .filter(file => !file.endsWith('.map') && !file.endsWith('.txt') && (!file.startsWith('dictionary/') || file === 'dictionary/manifest.json'))
         .sort();
       const template = readFileSync(join(root, 'pwa-worker.js'), 'utf8');
       const hash = createHash('sha256').update(template);

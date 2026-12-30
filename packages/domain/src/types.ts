@@ -186,6 +186,7 @@ export interface VocabCard {
   intervalDays: number;
   dueAt: string;
   /** Added by Vocabulary Studio; absent in earlier local records. */
+  learnedAt?: string;
   lastReviewedAt?: string;
   reviewCount?: number;
   lastOutcome?: 'again' | 'good' | 'easy';

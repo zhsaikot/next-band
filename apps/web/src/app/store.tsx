@@ -1,4 +1,4 @@
-import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import {
   addDaysIso,
   getDhakaDateKey,
@@ -9,12 +9,10 @@ import {
   type UserProfile,
   type VocabCard,
 } from '@nextband/domain';
-import {
-  TRAINING_VOCAB,
-} from '../fixtures/trainingContent.ts';
 import { getSet } from "../fixtures/contentBank.ts";
 import { family } from "./training.ts";
-import { applyVocabularyReview, vocabularyGoal, mergeVocabularyCatalog } from "./vocabulary.ts";
+import { applyVocabularyReview, vocabularyGoal, migrateLearnerVocabulary, getDailyVocabulary, learnDailyVocabulary, type DailyVocabularyHistory, type DailyVocabularySession } from './vocabulary.ts';
+import { DEFAULT_COLLECTION, SAVED_WORD_LIMIT, snapshotEntry, type DictionaryEntry, type SavedVocabulary } from './dictionary.ts';
 
 import { studyKey, type AccountIdentity } from './demoAuth.ts';
 
@@ -51,6 +49,8 @@ interface PersistedState {
   speakingCompletedIds: string[];
   reviewItems: ReviewItem[];
   vocabCards: VocabCard[];
+  dailyVocabularyHistory: DailyVocabularyHistory;
+  savedVocabulary: SavedVocabulary[];
   /** Keyed by Asia/Dhaka YYYY-MM-DD date so daily counters reset cleanly without losing history. */
   dailyLogs: Record<string, DailyLogEntry>;
   writingDrafts: Record<string, WritingDraftRecord>;
@@ -87,7 +87,9 @@ const DEFAULT_STATE: PersistedState = {
   seenSetIds: [],
   speakingCompletedIds: [],
   reviewItems: [],
-  vocabCards: TRAINING_VOCAB,
+  vocabCards: [],
+  dailyVocabularyHistory: {},
+  savedVocabulary: [],
   dailyLogs: {},
   writingDrafts: {},
   speakingSessionCount: 0,
@@ -128,7 +130,9 @@ function loadState(storageKey:string,account:AccountIdentity): PersistedState {
       speakingCompletedIds: parsed.speakingCompletedIds ?? [],
       readingDrafts: {...(parsed.activeDraft?{[parsed.activeDraft.setId]:parsed.activeDraft}:{}),...(parsed.readingDrafts??{})},
       seenSetIds: Array.from(new Set([...(parsed.seenSetIds??[]),...(parsed.attempts??[]).map(family),...(parsed.activeDraft?[parsed.activeDraft.setId]:[])])),
-      vocabCards: mergeVocabularyCatalog(parsed.vocabCards??[],TRAINING_VOCAB),
+      vocabCards: migrateLearnerVocabulary(parsed.vocabCards??[]),
+      dailyVocabularyHistory: parsed.dailyVocabularyHistory??{},
+      savedVocabulary: Array.isArray(parsed.savedVocabulary)?parsed.savedVocabulary:[],
       reviewItems: (parsed.reviewItems??[]).map(r=>({...r,prompt:r.prompt.match(/^Question \d+$/)?getSet(r.setId)?.questions.find(q=>q.id===r.questionId)?.prompt??r.prompt:r.prompt})) ,
     };
   } catch {
@@ -136,16 +140,14 @@ function loadState(storageKey:string,account:AccountIdentity): PersistedState {
   }
 }
 
-function persistStateImmediate(storageKey:string,next: PersistedState) {
-  try {
-    localStorage.setItem(storageKey, JSON.stringify(next));
-  } catch {
-    // Ignore storage quota errors in restricted environments
-  }
+function persistStateImmediate(storageKey:string,next: PersistedState):boolean {
+  try { localStorage.setItem(storageKey, JSON.stringify(next));return true; }
+  catch { return false; }
 }
 
 interface AppStoreContextValue extends PersistedState {
   todayKey: string;
+  storageError: boolean;
   studyMinutesToday: number;
   completedTaskIdsToday: string[];
   showBn: boolean;
@@ -160,6 +162,10 @@ interface AppStoreContextValue extends PersistedState {
   updateReviewTag: (reviewId: string, errorTag: ErrorTag) => void;
   completeReviewItem: (reviewId: string, outcome: 'again' | 'good' | 'easy') => void;
   reviewVocabCard: (cardId: string, outcome: 'again' | 'good' | 'easy') => void;
+  dailyVocabulary: DailyVocabularySession;
+  learnVocabCard: (cardId:string)=>void;
+  toggleSavedVocabulary: (entry:DictionaryEntry)=>void;
+  moveSavedVocabulary: (key:string,collection:string)=>void;
   saveWritingDraft: (record: WritingDraftRecord) => void;
   incrementSpeakingSessions: (minutes?: number, promptId?:string) => void;
   exportDataJson: () => string;
@@ -171,6 +177,8 @@ const AppStoreContext = createContext<AppStoreContextValue | null>(null);
 export const AppStoreProvider: React.FC<{ children: React.ReactNode;account:AccountIdentity }> = ({ children,account }) => {
   const storageKey=studyKey(account.id);
   const [state, setState] = useState<PersistedState>(()=>loadState(storageKey,account));
+  const stateRef=useRef(state);
+  const [storageError,setStorageError]=useState(false);
   const [todayKey, setTodayKey] = useState<string>(() => getDhakaDateKey());
 
   // Re-check Dhaka calendar day periodically & when tab regains focus
@@ -190,8 +198,15 @@ export const AppStoreProvider: React.FC<{ children: React.ReactNode;account:Acco
   }, []);
 
   useEffect(() => {
-    persistStateImmediate(storageKey,state);
-  }, [state,storageKey]);
+    setStorageError(!persistStateImmediate(storageKey,stateRef.current));
+    const synchronize=(event:StorageEvent)=>{
+      if(event.key!==storageKey)return;
+      const next=loadState(storageKey,account);
+      stateRef.current=next;setState(next);
+    };
+    window.addEventListener('storage',synchronize);
+    return ()=>window.removeEventListener('storage',synchronize);
+  }, [storageKey]);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', state.profile.theme);
@@ -203,11 +218,11 @@ export const AppStoreProvider: React.FC<{ children: React.ReactNode;account:Acco
 
   const mutateWithPersist = useCallback(
     (updater: (prev: PersistedState) => PersistedState) => {
-      setState((prev) => {
-        const next = updater(prev);
-        persistStateImmediate(storageKey,next);
-        return next;
-      });
+      let prev=stateRef.current;
+      try { if(localStorage.getItem(storageKey)!==null)prev=loadState(storageKey,account); } catch {/* storage failure is handled below */}
+      const next=updater(prev);
+      if(!persistStateImmediate(storageKey,next)){setStorageError(true);return;}
+      setStorageError(false);stateRef.current=next;setState(next);
     },
     [storageKey],
   );
@@ -415,6 +430,27 @@ export const AppStoreProvider: React.FC<{ children: React.ReactNode;account:Acco
     [mutateWithPersist],
   );
 
+  const learnVocabCard=useCallback((id:string)=>{
+    mutateWithPersist(prev=>{
+      const result=learnDailyVocabulary(prev.vocabCards,prev.dailyVocabularyHistory,id);
+      if(!result)return prev;
+      return {...prev,vocabCards:result.cards,dailyVocabularyHistory:result.history,
+        dailyLogs:appendDailyLog(prev.dailyLogs,1,result.session.completedIds.length===result.session.ids.length?'task-vocabulary':undefined)};
+    });
+  },[mutateWithPersist]);
+  const toggleSavedVocabulary=useCallback((entry:DictionaryEntry)=>{
+    mutateWithPersist(prev=>{
+      const exists=prev.savedVocabulary.some(s=>s.entry.key===entry.key);
+      if(exists)return {...prev,savedVocabulary:prev.savedVocabulary.filter(s=>s.entry.key!==entry.key)};
+      if(prev.savedVocabulary.length>=SAVED_WORD_LIMIT)return prev;
+      return {...prev,savedVocabulary:[...prev.savedVocabulary,{entry:snapshotEntry(entry),collection:DEFAULT_COLLECTION,savedAt:new Date().toISOString()}]};
+    });
+  },[mutateWithPersist]);
+  const moveSavedVocabulary=useCallback((key:string,collection:string)=>{
+    const name=collection.trim().slice(0,40)||DEFAULT_COLLECTION;
+    mutateWithPersist(prev=>({...prev,savedVocabulary:prev.savedVocabulary.map(s=>s.entry.key===key?{...s,collection:name}:s)}));
+  },[mutateWithPersist]);
+
   const saveWritingDraft = useCallback(
     (record: WritingDraftRecord) => {
       mutateWithPersist((prev) => ({
@@ -443,8 +479,9 @@ export const AppStoreProvider: React.FC<{ children: React.ReactNode;account:Acco
   const exportDataJson = () => JSON.stringify(state, null, 2);
 
   const resetDemoData = () => {
-    localStorage.removeItem(storageKey);
-    setState(defaultFor(account));
+    const next=defaultFor(account);
+    if(!persistStateImmediate(storageKey,next)){setStorageError(true);return;}
+    stateRef.current=next;setState(next);setStorageError(false);
   };
 
   const todayEntry = state.dailyLogs[todayKey] ?? { minutes: 0, completedTaskIds: [] };
@@ -457,6 +494,7 @@ export const AppStoreProvider: React.FC<{ children: React.ReactNode;account:Acco
       value={{
         ...state,
         todayKey,
+        storageError,
         studyMinutesToday,
         completedTaskIdsToday,
         showBn,
@@ -471,6 +509,8 @@ export const AppStoreProvider: React.FC<{ children: React.ReactNode;account:Acco
         updateReviewTag,
         completeReviewItem,
         reviewVocabCard,
+        dailyVocabulary:getDailyVocabulary(state.vocabCards,state.dailyVocabularyHistory,todayKey),
+        learnVocabCard,toggleSavedVocabulary,moveSavedVocabulary,
         saveWritingDraft,
         incrementSpeakingSessions,
         exportDataJson,
